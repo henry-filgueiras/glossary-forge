@@ -1,0 +1,37 @@
+import { normalise, express, mutate, distance, Rng, hash } from './genome.js';
+export { sections } from './codex.js';
+import { makeScript, encode, setText, glyphSvg } from './script.js';
+import { makeLanguage, samples } from './language.js';
+import { makeInsignia } from './insignia.js';
+import { check } from './checks.js';
+export * from './genome.js'; export { encode, decode, setText, glyphSvg, itemName } from './script.js'; export { codex } from './codex.js';
+export function build(genome, { checks = true } = {}) {
+  const g = normalise(genome), { p, notes } = express(g), L = makeLanguage(g, p), S = makeScript(g, p, L), sm = samples(L), I = makeInsignia(g, p, S, L);
+  const c = { g, p, notes, L, S, I, samples: sm };
+  c.write = (words, o) => setText(S, words.map(w => w.stop || w.digits ? w : { cells: encode(S, L, w.f || w, o) }), o);
+  c.glyph = (id, size) => glyphSvg(S, id, size);
+  if (checks) Object.assign(c, check(c));
+  return c;
+}
+// n valid children. Invalid mutants are thrown away and counted, never shown.
+export function brood(g, { n = 8, locks = [], rate = 2, salt = 0 } = {}) {
+  const r = new Rng(hash(JSON.stringify(g) + salt)), kids = []; let rejected = 0;
+  for (let t = 0; t < n * 12 && kids.length < n; t++) {
+    const m = mutate(g, r, { locks, rate }); if (!m.log.length) continue;
+    const c = build(m.genome); if (!c.valid) { rejected++; continue; } kids.push({ ...m, c });
+  }
+  return { kids, rejected };
+}
+// Unattended search: keeps the best scorers that are also unlike each other.
+export function evolve(g, { gens = 6, pop = 6, locks = [], rate = 2, novelty = .4 } = {}) {
+  let front = [{ genome: normalise(g), c: build(g), log: [] }]; const history = [];
+  for (let i = 0; i < gens; i++) {
+    const cand = [...front]; for (const f of front) cand.push(...brood(f.genome, { n: Math.ceil(pop * 2 / front.length), locks, rate, salt: i }).kids);
+    const next = []; while (next.length < pop && cand.length) {
+      const val = x => (x.c.valid ? x.c.score : -1) + novelty * Math.min(.5, ...next.map(y => distance(x.genome, y.genome)));
+      cand.sort((a, b) => val(b) - val(a)); next.push(cand.shift());
+    }
+    front = next; history.push({ gen: i + 1, best: Math.max(...front.map(f => f.c.score)), mean: front.reduce((s, f) => s + f.c.score, 0) / front.length });
+  }
+  return { front, history };
+}

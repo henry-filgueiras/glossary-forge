@@ -1,0 +1,278 @@
+// Letters are strokes on a 3 x 4 node grid. The medium decides which strokes are legal.
+import { stream } from './genome.js';
+const COLS = 3, ROWS = 4, U = .3; // grid step in em
+export const EM_H = (ROWS - 1) * U;
+export const MIN_DIST = .24;
+
+export function legal(medium, dx, dy) {
+  if (!dx && !dy) return false;
+  if (medium === 'carved') return dy !== 0;
+  if (medium === 'woven') return !dx || !dy || Math.abs(dx) === Math.abs(dy);
+  return true;
+}
+export const illegalStrokes = (medium, strokes) => strokes.filter(s => !s.dot && (!legal(medium, s.b[0] - s.a[0], s.b[1] - s.a[1]) || (s.bend && (medium === 'carved' || medium === 'woven'))));
+
+function moves(medium) {
+  const out = [];
+  for (let dx = -2; dx <= 2; dx++) for (let dy = -3; dy <= 3; dy++) if (legal(medium, dx, dy)) out.push([dx, dy]);
+  return out;
+}
+const inside = ([x, y]) => x >= 0 && x < COLS && y >= 0 && y < ROWS;
+const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+function overlaps(s, t) {
+  if (s.dot || t.dot) return false;
+  if ((same(s.a, t.a) && same(s.b, t.b)) || (same(s.a, t.b) && same(s.b, t.a))) return (s.bend || 0) === (t.bend || 0) || !s.bend === !t.bend;
+  if (s.bend || t.bend) return false;
+  const d = [s.b[0] - s.a[0], s.b[1] - s.a[1]], c = q => d[0] * (q[1] - s.a[1]) - d[1] * (q[0] - s.a[0]);
+  if (c(t.a) || c(t.b)) return false;
+  const L = d[0] ** 2 + d[1] ** 2, u = q => (d[0] * (q[0] - s.a[0]) + d[1] * (q[1] - s.a[1])) / L;
+  const [lo, hi] = [u(t.a), u(t.b)].sort((a, b) => a - b);
+  return Math.min(1, hi) - Math.max(0, lo) > 1e-6;
+}
+export function sample(s, n = 8) {
+  if (s.dot) return [s.dot];
+  const [a, b] = [s.a, s.b], out = [];
+  if (!s.bend) { for (let i = 0; i <= n; i++) out.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); return out; }
+  const c = [(a[0] + b[0]) / 2 - (b[1] - a[1]) * s.bend, (a[1] + b[1]) / 2 + (b[0] - a[0]) * s.bend];
+  for (let i = 0; i <= n; i++) { const t = i / n, m = 1 - t; out.push([m * m * a[0] + 2 * m * t * c[0] + t * t * b[0], m * m * a[1] + 2 * m * t * c[1] + t * t * b[1]]); }
+  return out;
+}
+const extent = strokes => {
+  const e = [9, 9, -9, -9];
+  for (const s of strokes) for (const [x, y] of sample(s)) { e[0] = Math.min(e[0], x); e[1] = Math.min(e[1], y); e[2] = Math.max(e[2], x); e[3] = Math.max(e[3], y); }
+  return e;
+};
+const bendOf = (r, curve) => r.chance(curve) ? r.pick([-.55, .55, -.35, .35]) : 0;
+
+export function makeMotif(g, p) {
+  const r = stream(g, 'motif'), M = moves(p['script.medium']);
+  for (let t = 0; t < 200; t++) {
+    let at = [r.int(COLS), r.int(ROWS)]; const strokes = [];
+    for (let i = 0; i < 3; i++) {
+      const [dx, dy] = r.pick(M), b = [at[0] + dx, at[1] + dy], s = { a: at, b, bend: bendOf(r, p['script.curve']) };
+      if (!inside(b) || Math.abs(dx) + Math.abs(dy) > 3 || strokes.some(q => overlaps(q, s))) break;
+      strokes.push(s); at = b;
+    }
+    const e = strokes.length && extent(strokes);
+    if (strokes.length === 3 && e[2] - e[0] >= 1 && e[3] - e[1] >= 1 && e[0] > -.6 && e[2] < 2.6) return strokes;
+  }
+  return [{ a: [0, 3], b: [0, 1], bend: 0 }, { a: [0, 1], b: [1, 0], bend: 0 }, { a: [1, 0], b: [2, 1], bend: 0 }]; // legal in every medium
+}
+function walk(r, p, motif, n, start = []) {
+  const M = moves(p['script.medium']), strokes = [...start];
+  const vocab = motif.map(s => ({ d: [s.b[0] - s.a[0], s.b[1] - s.a[1]], bend: s.bend }));
+  const nodes = strokes.filter(s => !s.dot).flatMap(s => [s.a, s.b]);
+  let at = nodes.length ? r.pick(nodes) : [r.int(COLS), r.int(ROWS)];
+  for (let t = 0; t < 60 && strokes.length < n + start.length; t++) {
+    if (nodes.length && r.chance(.35)) at = r.pick(nodes);
+    let d, bend;
+    if (r.chance(p['script.motif'])) {
+      const v = r.pick(vocab), fx = r.pick([1, -1]), fy = r.pick([1, -1]);
+      d = [v.d[0] * fx, v.d[1] * fy]; bend = v.bend * fx * fy;
+    } else { d = r.pick(M); bend = bendOf(r, p['script.curve']); }
+    const b = [at[0] + d[0], at[1] + d[1]], s = { a: at, b, bend: bend || 0 };
+    if (!inside(b) || strokes.some(q => overlaps(q, s))) continue;
+    const e = extent([s]); if (e[0] < -.7 || e[2] > 2.7 || e[1] < -.5 || e[3] > 3.5) continue;
+    strokes.push(s); nodes.push(at, b); at = b;
+  }
+  return strokes;
+}
+function letter(r, p, motif, n) {
+  let best;
+  for (let i = 0; i < 12; i++) {
+    best = walk(r, p, motif, n);
+    const e = extent(best); if (best.length && e[3] - e[1] >= 2 && e[2] - e[0] >= .8) return best;
+  }
+  return best;
+}
+// Voicing is always the same visible sign: a dot, or a nick where dots cannot be cut.
+function voiceMark(strokes, medium) {
+  const pts = strokes.flatMap(s => sample(s, 12)); let best, bd = -1;
+  for (const x of [0, .5, 1, 1.5, 2]) for (const y of [.5, 1, 1.5, 2, 2.5]) {
+    const d = Math.min(...pts.map(q => Math.hypot(q[0] - x, q[1] - y)));
+    if (d > bd + 1e-9) { bd = d; best = [x, y]; }
+  }
+  return medium === 'carved' ? { a: [best[0], best[1] - .3], b: [best[0], best[1] + .3], bend: 0, small: 1 } : { dot: best };
+}
+const RW = 14, RH = 18;
+export function raster(strokes, w = RW, h = RH) {
+  const g = new Float64Array(w * h);
+  for (const s of strokes) {
+    const L = s.dot ? 0 : Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), P = sample(s, Math.max(2, Math.ceil(L * 8))), k = s.dot ? 5 : 1;
+    for (const [x, y] of P) {
+      const u = (x + .8) / 3.6 * (w - 1), v = (y + .8) / 4.6 * (h - 1), i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j;
+      for (const [a, b, c] of [[0, 0, (1 - fu) * (1 - fv)], [1, 0, fu * (1 - fv)], [0, 1, (1 - fu) * fv], [1, 1, fu * fv]])
+        if (i + a >= 0 && i + a < w && j + b >= 0 && j + b < h) g[(j + b) * w + i + a] += c * k;
+    }
+  }
+  const o = new Float64Array(w * h); let n = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let q = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if (x + a >= 0 && x + a < w && y + b >= 0 && y + b < h) q += Math.min(1.5, g[(y + b) * w + x + a]) * (a && b ? .25 : a || b ? .5 : 1);
+    o[y * w + x] = q; n += q * q;
+  }
+  n = Math.sqrt(n) || 1; for (let i = 0; i < o.length; i++) o[i] /= n;
+  return o;
+}
+export const dist = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) d += a[i] * b[i]; return 1 - d; };
+
+export const itemName = (id, kind) => kind === 'carrier' ? 'carrier' : kind === 'digit' ? 'digit' + id.slice(1) : kind === 'mark' ? 'mark:' + id : id; // the X in reroll letters:X
+export function makeScript(g, p, inv) {
+  const medium = p['script.medium'], motif = makeMotif(g, p), glyphs = new Map(), pool = [], markPool = [];
+  const n = k => Math.max(1, Math.round(p['script.strokes'] + k));
+  // Letters the user has redrawn are placed last, so they work around the others and not the reverse.
+  const queue = [], redrawn = q => g.salts['letters:' + itemName(q[0], q[1])] ? 1 : 0;
+  const add = (...a) => queue.push(a);
+  const place = (id, kind, make, extra = {}, P = pool) => {
+    let best, bd = -1, tries = 0;
+    for (; tries < 220; tries++) {
+      const st = make(tries), ra = raster(st), d = Math.min(1, ...P.map(q => dist(q.ra, ra)));
+      if (st.length && d > bd) { bd = d; best = { st, ra }; }
+      if (st.length && d >= MIN_DIST) break;
+    }
+    P.push({ id, ra: best.ra }); glyphs.set(id, { id, kind, strokes: best.st, tries, ...extra });
+  };
+  const free = (id, k) => t => letter(keyed(g, 'letters', id, t), t > 12 ? { ...p, 'script.motif': p['script.motif'] * Math.max(0, 1 - (t - 12) / 20) } : p, motif, n(k) + (t > 30) + (t > 90)); // motif yields when it crowds letters together
+  // Related sounds share a skeleton (place) and an added stroke (manner), as often as coherence says.
+  const skel = {}, skeleton = pl => skel[pl] ||= letter(keyed(g, 'skeletons', pl, 0), p, motif, n(-1));
+  for (const c of inv.consonants) {
+    const derived = keyed(g, 'letters', 'mode:' + c.id, 0).chance(p['script.coherence']);
+    add(c.id, 'consonant', t => {
+      if (!derived || t > 15) return free(c.id, 0)(t);
+      const base = skeleton(c.place), r = keyed(g, 'skeletons', 'manner:' + c.manner, t);
+      const st = c.manner === 'stop' && !t ? [...base] : walk(r, p, motif, 1 + (t > 8 ? 1 : 0), base);
+      return c.voiced ? [...st, voiceMark(st, medium)] : st;
+    }, { derived, sound: c });
+  }
+  const marks = p['script.type'] === 'abugida' || p['script.type'] === 'abjad';
+  const inherent = p['script.type'] === 'abugida' ? 'a' : null;
+  const mark = (id, extra) => add(id, 'mark', t => {
+    const r = keyed(g, 'letters', 'mark:' + id, t), k = 1 + r.int(t > 12 ? 3 : 2), out = [], M = moves(medium).filter(m => Math.abs(m[0]) <= 2 && Math.abs(m[1]) <= 2);
+    if (medium !== 'carved' && r.chance(.3)) out.push({ dot: [r.pick([.5, 1.5]), 1.5] });
+    let at = [r.int(3), 1 + r.int(2)];
+    for (let i = 0; i < 20 && out.length < k; i++) { const d = r.pick(M), b = [at[0] + d[0], at[1] + d[1]]; const s = { a: at, b, bend: bendOf(r, p['script.curve']) }; if (b[0] >= 0 && b[0] < 3 && b[1] >= 0 && b[1] <= 2 && !out.some(q => overlaps(q, s))) { out.push(s); at = b; } }
+    return out;
+  }, extra, markPool);
+  for (const v of inv.vowels) {
+    if (!marks) add(v.id, 'vowel', free(v.id, p['script.type'] === 'block' ? -1 : -.5), { sound: v });
+    else if (v.id !== inherent) mark(v.id, { sound: v, below: keyed(g, 'letters', 'pos:' + v.id, 0).chance(.3) });
+  }
+  if (marks || p['script.type'] === 'block') add('∅', 'carrier', free('carrier', -1));
+  if (inherent) mark('×', { below: true });
+  for (let i = 0; i < p['grammar.base']; i++) add('#' + i, 'digit', free('digit' + i, -.75));
+  for (const q of [...queue].sort((a, b) => redrawn(a) - redrawn(b))) place(...q);
+  const inOrder = queue.map(q => glyphs.get(q[0])); glyphs.clear(); for (const q of inOrder) glyphs.set(q.id, q);
+  const sorted = []; for (const P of [pool, markPool]) for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) sorted.push([dist(P[i].ra, P[j].ra), P[j].id, P[i].id]);
+  sorted.sort((a, b) => a[0] - b[0]);
+  const S = { type: p['script.type'], dir: p['script.direction'], p, motif, glyphs, pairs: sorted, inherent, pool, interpunct: medium === 'carved' };
+  for (const gl of glyphs.values()) finish(gl, p);
+  S.stop = { d: outline(motif, p) };
+  return S;
+}
+// Salts work per family ('letters') and per item ('letters:k'), so one glyph can be redrawn alone.
+const keyed = (g, path, id, t) => stream({ seed: `${g.seed}|${id}|${t}|${g.salts[path + ':' + id] || 0}`, salts: { [path]: g.salts[path] || 0 } }, path);
+
+// ---- strokes to outlines (units: 100 per em)
+const area = P => P.reduce((s, [x, y], i) => { const [a, b] = P[(i + 1) % P.length]; return s + x * b - a * y; }, 0);
+const poly = P => { if (area(P) < 0) P = [...P].reverse(); return 'M' + P.map(([x, y]) => `${+x.toFixed(1)} ${+y.toFixed(1)}`).join('L') + 'Z'; };
+const disc = (x, y, r) => poly(Array.from({ length: 12 }, (_, i) => [x + r * Math.cos(i * Math.PI / 6), y + r * Math.sin(i * Math.PI / 6)]));
+export function outline(strokes, p) {
+  const med = p['script.medium'], W = p['script.weight'] * 100, c = p['script.contrast'], nib = p['script.nib'] * Math.PI / 180, sk = Math.tan(p['script.slant'] * Math.PI / 180);
+  const T = ([x, y]) => [x * U * 100 - (y * U * 100 - EM_H * 50) * sk, y * U * 100], out = [], deg = {};
+  const key = q => q.map(v => v.toFixed(2)).join();
+  for (const s of strokes) if (!s.dot) for (const q of [s.a, s.b]) deg[key(q)] = (deg[key(q)] || 0) + 1;
+  for (const s of strokes) {
+    if (s.dot) { const [x, y] = T(s.dot), r = W * .85 + 1; out.push(med === 'woven' ? poly([[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]]) : disc(x, y, r)); continue; }
+    let P = sample(s, s.bend ? 14 : 6).map(T); const L = [], R = [], m = P.length - 1;
+    if (med === 'woven') { const a = P[0], b = P[m], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ex = (b[0] - a[0]) / l * W / 2, ey = (b[1] - a[1]) / l * W / 2; P = [...P]; P[0] = [a[0] - ex, a[1] - ey]; P[m] = [b[0] + ex, b[1] + ey]; }
+    let w0, w1, last;
+    P.forEach((q, i) => {
+      const a = P[Math.max(0, i - 1)], b = P[Math.min(m, i + 1)], th = Math.atan2(b[1] - a[1], b[0] - a[0]), t = i / m; last = th;
+      let w = W;
+      if (med === 'reed') w = W * (1 - c * .75 + c * .95 * Math.abs(Math.sin(th + nib)));
+      else if (med === 'brush') w = W * (1 + c * .45 * (1 - t) - c * .65 * t * t);
+      else if (med === 'carved') w = W * (1 + c * .6 - c * 1.2 * t);
+      w = Math.max(w, 2.4); if (!i) w0 = w; w1 = w;
+      const nx = -Math.sin(th) * w / 2, ny = Math.cos(th) * w / 2; L.push([q[0] + nx, q[1] + ny]); R.push([q[0] - nx, q[1] - ny]);
+    });
+    out.push(poly([...L, ...R.reverse()]));
+    if (med === 'reed' || med === 'brush') { out.push(disc(...P[0], w0 / 2)); out.push(disc(...P[m], w1 / 2)); }
+    if (p['script.terminal'] !== 'plain' && !s.small) for (const [q, e, i] of [[s.a, P[0], 0], [s.b, P[m], m]]) if (deg[key(q)] === 1) {
+      if (p['script.terminal'] === 'dot') out.push(med === 'carved' || med === 'woven' ? poly([[e[0], e[1] - W], [e[0] + W, e[1]], [e[0], e[1] + W], [e[0] - W, e[1]]]) : disc(...e, W * .95));
+      else { const o = P[i ? m - 1 : 1], th = Math.atan2(e[1] - o[1], e[0] - o[0]) + Math.PI / 2, h = W * 1.25, k = Math.max(1.3, W * .28), X = Math.cos(th), Y = Math.sin(th); out.push(poly([[e[0] + X * h - Y * k, e[1] + Y * h + X * k], [e[0] - X * h - Y * k, e[1] - Y * h + X * k], [e[0] - X * h + Y * k, e[1] - Y * h - X * k], [e[0] + X * h + Y * k, e[1] + Y * h - X * k]])); }
+    }
+  }
+  return out.join('');
+}
+function finish(gl, p) { const e = extent(gl.strokes); gl.x0 = e[0] * U * 100; gl.w = (e[2] - e[0]) * U * 100; gl.d = outline(gl.strokes, p); }
+
+// ---- encoding. A written word is a list of cells: { base, marks } or { on, v, co }.
+export function encode(S, lang, word, { pointed = false } = {}) {
+  const ph = [...word], isV = c => lang.vset.has(c), cells = [];
+  if (S.type === 'alphabet') return ph.map(c => ({ base: c, marks: [] }));
+  if (S.type === 'block') return lang.syllabify(word).map(s => ({ on: s.on.length ? s.on : ['∅'], v: s.v, co: s.co }));
+  for (let i = 0; i < ph.length; i++) {
+    if (isV(ph[i])) cells.push({ base: '∅', marks: S.type === 'abjad' ? [ph[i]] : ph[i] === S.inherent ? [] : [ph[i]] });
+    else {
+      const v = isV(ph[i + 1]) ? ph[++i] : null, base = v ? ph[i - 1] : ph[i];
+      if (S.type === 'abugida') cells.push({ base, marks: v === S.inherent ? [] : [v || '×'] });
+      else cells.push({ base, marks: v && pointed ? [v] : [] });
+    }
+  }
+  return cells;
+}
+export function decode(S, cells) {
+  return cells.map(c => {
+    if (c.on) return c.on.filter(x => x !== '∅').join('') + c.v + c.co.join('');
+    const b = c.base === '∅' ? '' : c.base, m = c.marks[0];
+    if (S.type === 'abugida') return b + (m === '×' ? '' : m || S.inherent);
+    return b + (m || '');
+  }).join('');
+}
+// ---- setting. words: [{cells} | {digits:[..]} | {stop:true}]. Returns {svg,w,h} with currentColor fill.
+const GAP = 18;
+function cell(S, c) { // -> {w, h, d:[[path, tx, ty, sx, sy]]}
+  const G = id => S.glyphs.get(id), d = [];
+  if (c.on) {
+    const H = c.co.length ? .56 : .92, vx = 44, put = (ids, x, y, w, h) => ids.forEach((id, i) => { const gl = G(id), cw = w / ids.length, sx = Math.min(cw * .82 / Math.max(gl.w, 30), h / 90); d.push([gl.d, x + cw * i - gl.x0 * sx, y, sx, h / 90]); });
+    put(c.on, 0, 0, vx, H * 90); put([c.v], vx + 5, 0, 36, H * 90); if (c.co.length) put(c.co, 14, H * 90 + 10, 54, 90 - H * 90 - 8);
+    return { w: 82, h: 94, d };
+  }
+  const gl = G(c.base); d.push([gl.d, -gl.x0, 0, 1, 1]);
+  let w = gl.w;
+  for (const m of c.marks) { const q = G(m), k = .46, x = w / 2 - (q.x0 + q.w / 2) * k; d.push([q.d, x, q.below ? 100 : -39, k, k]); }
+  return { w: Math.max(w, 14), h: 90, d };
+}
+export function setText(S, words, { size = 40, width = 600, height = 360 } = {}) {
+  const k = size / 100, vert = S.dir === 'ttb', hasMarks = S.type === 'abugida' || S.type === 'abjad', items = [];
+  const lineH = hasMarks ? 196 : 138, top = hasMarks ? 46 : 12, bar = S.p['script.headline'], W = S.p['script.weight'] * 100;
+  for (const w of words) {
+    if (w.stop) { items.push({ cells: [{ w: 27, h: 40, d: [[S.stop.d, 0, vert ? 0 : 25, .42, .42]] }], stop: 1 }); continue; }
+    items.push({ digits: !!w.digits, cells: w.digits ? w.digits.map(i => cell(S, { base: '#' + i, marks: [] })) : w.cells.map(c => cell(S, c)) });
+  }
+  const adv = c => vert ? c.h + (hasMarks ? 78 : 34) : c.w + GAP, space = vert ? 34 : 34, max = (vert ? height : width) / k - 8;
+  const lines = [[]]; let x = 0;
+  for (const it of items) { const L = it.cells.reduce((s, c) => s + adv(c), 0); if (x && x + L > max && !it.stop) { lines.push([]); x = 0; } lines.at(-1).push({ it, x, L }); x += L + space; }
+  const long = Math.max(20, ...lines.map(l => l.at(-1) ? l.at(-1).x + l.at(-1).L : 0)), colW = 118;
+  const TW = vert ? lines.length * colW : long + 12, TH = vert ? long + (hasMarks ? 60 : 24) : lines.length * lineH, out = [];
+  const put = (d, X, Y, sx, sy) => out.push(`<path d="${d}" transform="matrix(${+(sx * k).toFixed(4)} 0 0 ${+(sy * k).toFixed(4)} ${+(X * k).toFixed(2)} ${+(Y * k).toFixed(2)})"/>`);
+  lines.forEach((l, li) => {
+    for (const { it, x, L } of l) {
+      let u = x;
+      for (const c of it.cells) {
+        const X = vert ? TW - (li + 1) * colW + (colW - c.w) / 2 : S.dir === 'rtl' ? TW - 6 - u - c.w : 6 + u, Y = vert ? u + (hasMarks ? 48 : 14) : li * lineH + top;
+        for (const [d, dx, dy, sx, sy] of c.d) put(d, X + dx, Y + dy, sx, sy);
+        u += adv(c);
+      }
+      if (bar !== 'none' && !it.stop && !it.digits) { const X = S.dir === 'rtl' ? TW - 6 - x - L + GAP : 6 + x, Y = li * lineH + top + (bar === 'top' ? 0 : 90); put(poly([[-5, -W / 2], [L - GAP + 5, -W / 2], [L - GAP + 5, W / 2], [-5, W / 2]]), X, Y, 1, 1); }
+      if (S.interpunct && !it.stop && l.at(-1).it !== it) { const e = x + L + (vert ? 8 : 10); put('M0 -5L5 0L0 5L-5 0Z', vert ? TW - (li + .5) * colW : S.dir === 'rtl' ? TW - 6 - e : 6 + e, vert ? e : li * lineH + top + 48, 1, 1); }
+    }
+  });
+  const w = Math.ceil(TW * k), h = Math.ceil(TH * k);
+  return { w, h, inner: out.join(''), svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="currentColor">${out.join('')}</svg>` };
+}
+export function glyphSvg(S, id, size = 64) {
+  const gl = S.glyphs.get(id), m = gl.kind === 'mark', pad = 16, w = 60 + pad * 2, h = 90 + pad * 2;
+  const ghost = m ? `<path d="${S.glyphs.get('∅').d}" opacity=".16" transform="translate(${pad + 30 - S.glyphs.get('∅').x0 - S.glyphs.get('∅').w / 2} ${gl.below ? 0 : 44}) scale(1 .85)"/>` : '';
+  const t = m ? `translate(${pad + 30 - (gl.x0 + gl.w / 2) * .6} ${gl.below ? 82 : 4}) scale(.6)` : `translate(${pad + 30 - gl.x0 - gl.w / 2} ${pad})`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h + (m ? 8 : 0)}" height="${size}" fill="currentColor">${ghost}<path d="${gl.d}" transform="${t}"/></svg>`;
+}

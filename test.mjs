@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { check } from './src/checks.js';
+import { build, random, set, reroll, brood, normalise, codex } from './src/index.js';
+const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
+const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
+const shapes = c => Object.fromEntries([...c.S.glyphs].map(([k, v]) => [k, v.d]));
+const same = (a, b) => { const k = Object.keys(a).filter(x => x in b); return k.filter(x => a[x] === b[x]).length / k.length; };
+test('same genome, same output, also after a JSON round trip', () => { const g = random('det'); assert.equal(codex(build(g)), codex(build(JSON.parse(JSON.stringify(g))))); assert.deepEqual(shapes(build(g)), shapes(build(g))); });
+test(`${N} random seeds pass every hard check`, () => { for (let i = 0; i < N; i++) { const c = build(random('t' + i)); assert.ok(c.valid, `t${i}: ` + c.checks.filter(x => x.hard && !x.ok).map(x => x.id + ' ' + x.say)); } });
+test('grammar edits leave every letter and root alone', () => { for (let i = 0; i < 10; i++) { const g = random('loc' + i), a = build(g, { checks: false }), b = build(set(set(g, 'grammar.order', g.genes['grammar.order'] === 'VSO' ? 'SOV' : 'VSO'), 'grammar.plural', 'double'), { checks: false }); assert.deepEqual(shapes(a), shapes(b)); assert.deepEqual(a.L.words, b.L.words); } });
+test('hue edits leave everything but colour alone', () => { const g = random('hue'), a = build(g), b = build(set(g, 'culture.hue', (g.genes['culture.hue'] + 90) % 360)); assert.deepEqual(shapes(a), shapes(b)); assert.deepEqual(a.samples, b.samples); assert.notEqual(a.I.flag, b.I.flag); });
+test('redrawing a letter disturbs few others the first time and none after', () => {
+  let s = 0;
+  for (let i = 0; i < 40; i++) {
+    const g = random('one' + i), a = build(g, { checks: false }), id = a.L.consonants[2].id, g1 = reroll(g, 'letters:' + id), b = shapes(build(g1, { checks: false })), d = shapes(build(reroll(g1, 'letters:' + id), { checks: false }));
+    s += same(shapes(a), b) / 40; delete b[id]; delete d[id]; assert.deepEqual(b, d);
+  }
+  console.log(`      first redraw leaves ${(s * 100).toFixed(0)}% of letters untouched`); assert.ok(s > .85);
+});
+test('locks hold through mutation', () => { const g = random('lock'), { kids } = brood(g, { n: 8, locks: ['script', 'sound', 'words'] }); assert.equal(kids.length, 8); for (const k of kids) for (const key in g.genes) if (/^(script|sound)/.test(key)) assert.equal(k.genome.genes[key], g.genes[key]); });
+test('old genomes with missing genes load; bad values are refused', () => { const g = random('old'); delete g.genes['script.nib']; assert.deepEqual(normalise(g), random('old')); assert.throws(() => set(g, 'script.type', 'emoji')); assert.throws(() => set(g, 'nope', 1)); });
+// The checks must be able to fail, or passing them means nothing.
+test('checks catch planted faults', () => {
+  const plant = (id, f, g = random('bad')) => { const c = build(g); assert.ok(c.valid); f(c); const r = check(c); assert.deepEqual(r.checks.filter(x => x.hard && !x.ok).map(x => x.id), [id]); };
+  plant('letters are distinct', c => { c.S.pairs[0][0] = .05; });
+  plant('strokes suit the medium', c => { [...c.S.glyphs.values()][0].strokes.push({ a: [0, 1], b: [2, 1], bend: 0 }); }, set(random('bad'), 'script.medium', 'carved'));
+  plant('no two words sound alike', c => { c.L.words.water = c.L.words.river; });
+  plant('signs have contrast', c => { c.I.pal.light = c.I.pal.deep; });
+  plant('words obey the sound rules', c => { c.L.violations = () => ['planted']; });
+plant('writing reads back exactly', c => { const f = c.L.syllabify; c.L.syllabify = w => f(w).map(s => ({ ...s, co: [] })); }, set(set(random('bad'), 'script.type', 'block'), 'sound.coda', .8));
+});
+console.log(`${n} groups passed in ${((performance.now() - t0) / 1000).toFixed(1)} s`);

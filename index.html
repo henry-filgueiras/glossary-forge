@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Script and culture forge</title>
+<meta name="claude:search" content="A workbench that generates invented writing systems and the culture around them from one seed: letters, pronunciation, grammar, translated samples, flag, sigil, road sign and gateway. People breed mutants, lock parts, redraw single letters, adjust genes and read validation results. Bold flat page coloured by each culture's own palette. Also: conlang generator, fantasy alphabet maker, neography, world-building tool.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--deep:#26304a;--main:#445;--accent:#e9b872;--light:#f5f1ea;--dark:#14161c;--bg:light-dark(var(--light),var(--dark));--ink:light-dark(var(--dark),var(--light));--line:color-mix(in srgb,var(--ink) 22%,transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+h1,h2,.say{font-family:"Gentium Book Plus",Georgia,serif}h1{font-size:clamp(34px,8vw,56px);line-height:1.05;margin:0}h2{font-size:28px;line-height:1.1;margin:0 0 6px}p{margin:0 0 14px;max-width:68ch}
+svg{max-width:100%;height:auto;display:block}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button,select,.seed{min-height:44px;border:1.5px solid currentColor;border-radius:6px;background:transparent;padding:8px 14px;font-weight:600}
+button{cursor:pointer}button.go{background:var(--accent);color:var(--dark);border-color:var(--accent)}button:disabled{opacity:.45}select option{color:#111;background:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dim{opacity:.78}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>#hero{background:var(--deep);color:var(--light)}#text{margin:22px auto;min-height:170px}.seed{width:9.5em;font-weight:400}#en{font-size:18px;margin:0 auto 18px}#insig{background:var(--light);color:var(--deep);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3vw,36px);align-items:center}#insig svg{width:100%;max-height:210px}#insig div:first-child svg,.kid .b>svg{outline:1.5px solid currentColor}#frieze svg{width:100%;height:auto}@media(max-width:600px){#insig{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<header class="band" id="hero"><h1 id="name">Script and culture forge</h1><div id="sub" class="dim"></div><div id="text"></div><p id="en"></p>
+<div class="row"><button class="go" id="new">New culture</button><button id="undo">Undo</button><button id="nextSample">Next text</button><label class="row">Seed <input class="seed" id="seed" autocomplete="off" spellcheck="false" maxlength="40"></label></div></header>
+<div id="frieze"></div><div id="insig" class="band"></div>
+<style>#kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}.kid{padding:0;border:0;border-radius:8px;overflow:hidden;text-align:left;font-weight:400;display:flex;flex-direction:column}.kid .t{padding:14px;height:130px;overflow:hidden;flex:none}.kid .b{padding:10px 14px 12px;display:grid;grid-template-columns:54px 1fr;gap:10px;font-size:14px;line-height:1.35;flex:1}.lock[aria-pressed=true]{background:var(--ink);color:var(--bg)}</style>
+<section class="band"><h2>Breed</h2><p>Each card is a valid mutant of the culture above. Tap one to adopt it. Lock the parts you already like.</p>
+<div class="row" id="locks"></div><div class="row" style="margin-top:10px"><button class="go" id="more">More mutants</button><button id="evo">Evolve 4 generations</button><label class="row">Change <select id="rate"><option value="1">a little</option><option value="2" selected>some</option><option value="5">a lot</option></select></label></div>
+<div id="bmsg" class="dim" style="margin-top:10px" role="status"></div><div id="kids"></div></section>
+<style>#letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}#letters button{border-color:var(--line);display:grid;justify-items:center;padding:8px 4px;font-weight:400;font-size:13px;line-height:1.3;align-content:start;text-align:center}#letters svg{height:64px;width:auto}#letters b{font:700 19px "Gentium Book Plus",serif}</style>
+<section class="band"><h2>Letters and sounds</h2><p>Tap a letter to redraw it. A few others may shift the first time, to stay distinct from it.</p><div id="letters"></div><p id="stress" style="margin:14px auto 0"></p></section>
+<style>#dark{background:var(--deep);color:var(--light)}#samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px}#samples svg{margin:10px 0}.say{font-size:19px}.gl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:8px}.gl span{display:grid}.gl i{font:15px "Gentium Book Plus",serif}</style>
+<section class="band" id="dark"><h2>Writing samples</h2><p>Each word carries its pieces and their meanings. Capitals are grammatical marks.</p><div id="samples"></div></section>
+<style>#two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px}dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px}ul{padding-left:20px;margin:0}li{margin-bottom:8px}</style>
+<section class="band"><div id="two"><div><h2>Grammar</h2><dl id="grammar"></dl></div><div><h2>Limits</h2><ul id="limits"></ul></div></div></section>
+<style>#pres{display:grid;gap:12px}.pl{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 14px}.bar{height:22px;background:var(--line);align-self:center}.bar div{height:100%;background:var(--main)}.pl small{grid-column:2;font-size:14px}@media(max-width:600px){.pl{grid-template-columns:1fr}.pl small{grid-column:1}}#checks{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.ck{display:grid;grid-template-columns:52px 1fr;gap:10px}.ck b.no{background:var(--accent);color:var(--dark);text-align:center;height:24px;border-radius:4px}</style>
+<section class="band"><h2>Where identity shows up</h2><p id="ptxt"></p><div id="pres"></div></section>
+<section class="band" style="padding-top:0"><h2>Checks</h2><p id="ctxt"></p><div id="checks"></div></section>
+<style>#genes details{border-top:1.5px solid var(--line)}#genes summary{padding:12px 0;font-weight:700;font-size:18px;cursor:pointer;min-height:44px}.gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 26px;padding-bottom:20px}.gs label{display:grid;gap:4px;font-weight:600}.gs small{font-weight:400;font-size:14px;opacity:.8}.gs input{width:100%;height:44px;accent-color:var(--main);margin:0}textarea{width:100%;height:130px;background:transparent;border:1.5px solid var(--line);border-radius:6px;padding:10px;font:14px/1.4 ui-monospace,monospace}</style>
+<section class="band" id="genes" style="padding-top:0"><h2>Genes</h2><p>Every setting. Changing one leaves unrelated parts as they were.</p><div id="gl"></div></section>
+<section class="band" style="padding-top:0"><h2>Genome</h2><p>This text is the whole culture. The command-line tool reads the same format.</p><textarea id="json" spellcheck="false" aria-label="Genome JSON"></textarea><div class="row" style="margin-top:10px"><button id="load">Load edited genome</button><button id="cg">Copy genome</button><button id="cc">Copy codex</button><span id="msg" role="status"></span></div></section>
+<script type="module">
+import { build, random, set, reroll, brood, evolve, codex, sections, normalise, itemName, SCHEMA, GROUPS } from './src/index.js';
+const $ = i => document.getElementById(i), KEY = 'forge:v1';
+let g, c, past = [], locks = [], salt = 0, si = 2, kids = [], job = 0;
+const fluid = s => s.replace(/ width="\d+" height="\d+"/, '');
+const later = (msg, f) => { const id = ++job; $('bmsg').textContent = msg; setTimeout(() => id === job && f(), 30); };
+function go(next, keep) {
+  if (g && !keep) { past.push(g); past = past.slice(-60); }
+  g = normalise(next); c = build(g); salt = 0; draw(); breed();
+  try { localStorage.setItem(KEY, JSON.stringify(g)); } catch {}
+}
+function hero() {
+  const s = c.samples[si % c.samples.length], w = Math.min(1000, $('hero').clientWidth * .88);
+  $('text').innerHTML = c.write([...s.words, { stop: true }], { size: w < 500 ? 42 : 62, width: w, height: 330 }).svg; $('en').textContent = `${s.kind}: “${s.en}”`;
+}
+function draw() {
+  const { I, L, S, p } = c, st = document.documentElement.style;
+  for (const [k, v] of Object.entries({ deep: I.pal.deep, main: I.pal.main, accent: I.pal.accent, light: I.pal.light, dark: I.pal.ink })) st.setProperty('--' + k, v);
+  $('name').textContent = L.name; $('sub').textContent = `/${L.ipa(L.endonym)}/, “${L.endonymGloss}”. ${p['script.medium'][0].toUpperCase() + p['script.medium'].slice(1)} ${p['script.type']}, ${{ ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom' }[S.dir]}.`;
+  $('seed').value = g.seed; $('undo').disabled = !past.length; hero();
+  $('frieze').innerHTML = fluid(I.frieze); $('insig').innerHTML = [I.flag, I.sigil, I.gate, I.sign].map(x => `<div>${fluid(x)}</div>`).join('');
+  $('letters').innerHTML = [...S.glyphs.values()].map(q => `<button data-g="${q.id}">${c.glyph(q.id, 64)}<b>${q.id[0] === '#' ? q.id.slice(1) : q.id === '∅' || q.id === '×' ? '' : q.id}</b>${q.sound ? `/${q.sound.ipa}/<br>${q.sound.hint}` : q.kind === 'digit' ? 'digit' : q.id === '×' ? 'no vowel' : 'vowel holder'}</button>`).join('');
+  $('stress').textContent = `Stress falls on the ${{ initial: 'first', penult: 'second-to-last', final: 'last' }[p['sound.stress']]} syllable.`;
+  const sw = Math.min(520, innerWidth * .88);
+  $('samples').innerHTML = c.samples.map(s => `<div><b>${s.kind}</b><br>${s.en}${c.write([...s.words, { stop: true }], { size: 34, width: sw, height: 230 }).svg}<div class="say">${s.words.map(w => w.f).join(' ')}</div><div class="gl">${s.words.map(w => `<span><i>${w.morphs.map(m => m[0]).join('-')}</i>${w.morphs.map(m => m[1]).join('-')}</span>`).join('')}</div></div>`).join('');
+  const x = sections(c); $('grammar').innerHTML = x.grammar.map(([h, t]) => `<dt>${h}</dt><dd>${t}</dd>`).join(''); $('limits').innerHTML = x.limits.map(t => `<li>${t}</li>`).join('');
+  const o = c.presence; $('ptxt').textContent = `${Math.round(o.quiet * 100)}% of places show nothing at all. In simulated walks, a stranger choosing between this culture and five others is 95% sure after ${o.median} places (median). Bars show the chance that a place carries at least one cue.`;
+  $('pres').innerHTML = o.table.map(t => `<div class="pl"><b>${t.place}</b><div class="bar"><div style="width:${100 - t.nothing * 100}%"></div></div><small>${Object.entries(t.carriers).filter(q => q[1] > .02).sort((a, b) => b[1] - a[1]).map(q => `${q[0]} ${Math.round(q[1] * 100)}%`).join(', ') || 'almost never anything'}</small></div>`).join('');
+  $('ctxt').textContent = `${c.valid ? 'All hard checks pass.' : 'A hard check fails, so this culture would be rejected in breeding.'} Quality score ${c.score.toFixed(2)} of 1.`;
+  $('checks').innerHTML = c.checks.map(q => `<div class="ck"><b class="${q.ok ? '' : 'no'}">${q.ok ? 'Pass' : q.hard ? 'Fail' : 'Weak'}</b><div><b>${q.id}</b><br>${q.say}</div></div>`).join('');
+  const open = [...document.querySelectorAll('#gl details')].map(d => d.open);
+  $('gl').innerHTML = [...new Set(SCHEMA.map(s => s.key.split('.')[0]))].map((k, i) => `<details${open[i] ? ' open' : ''}><summary>${k[0].toUpperCase() + k.slice(1)}</summary><div class="gs">${SCHEMA.filter(s => s.key.startsWith(k + '.')).map(s => { const v = g.genes[s.key], id = 'g-' + s.key.replace('.', '-'), n = s.key.split('.')[1]; return `<label for="${id}"><span>${n}${s.kind === 'num' ? `: <output>${v}</output>` : ''}</span>${s.kind === 'num' ? `<input type="range" id="${id}" data-k="${s.key}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}">` : `<select id="${id}" data-k="${s.key}">${s.opts.map(q => `<option${q === v ? ' selected' : ''}>${q}</option>`).join('')}</select>`}<small>${s.doc}</small></label>`; }).join('')}</div></details>`).join('');
+  $('json').value = JSON.stringify(g, null, 1); drawLocks();
+}
+const drawLocks = () => $('locks').innerHTML = '<span>Lock</span>' + GROUPS.map(k => `<button class="lock" data-l="${k}" aria-pressed="${locks.includes(k)}">${k}</button>`).join('');
+function show(list, msg) {
+  kids = list; $('bmsg').textContent = msg;
+  $('kids').innerHTML = list.map((k, i) => { const { pal } = k.c.I; return `<button class="kid" data-i="${i}" style="background:${pal.main};color:${pal.light}"><div class="t" style="background:${pal.deep}">${k.c.write(k.c.samples[2].words, { size: 27, width: 235, height: 105 }).svg}</div><div class="b">${fluid(k.c.I.flag)}<div><b>${k.c.L.name}</b>, ${k.c.score.toFixed(2)}<br>${k.log.slice(0, 3).join('; ')}${k.log.length > 3 ? `; ${k.log.length - 3} more` : ''}</div></div></button>`; }).join('');
+}
+function breed() { later('Breeding…', () => { const t = performance.now(), r = brood(g, { n: 6, locks, rate: +$('rate').value, salt }); show(r.kids, `${r.kids.length} mutants in ${Math.round(performance.now() - t)} ms, ${r.rejected} invalid discarded.`); }); }
+$('new').onclick = () => { let n; do n = random(Math.random().toString(36).slice(2, 8)); while (!build(n).valid); go(n); };
+$('undo').onclick = () => past.length && go(past.pop(), true);
+$('nextSample').onclick = () => { si++; hero(); };
+$('seed').onchange = e => e.target.value.trim() && go(random(e.target.value.trim()));
+$('more').onclick = () => { salt++; breed(); }; $('rate').onchange = breed;
+$('evo').onclick = () => later('Evolving…', () => { const a = c.score, r = evolve(g, { gens: 4, pop: 6, locks, rate: +$('rate').value }); show(r.front.map(f => ({ ...f, log: [f.log.length ? 'last step: ' + f.log[0] : 'unchanged parent'] })), `Best score ${r.history.at(-1).best.toFixed(2)}, starting from ${a.toFixed(2)}. Variety counts as well as score.`); });
+$('locks').onclick = e => { const l = e.target.dataset.l; if (!l) return; locks = locks.includes(l) ? locks.filter(x => x !== l) : [...locks, l]; drawLocks(); document.querySelector(`[data-l=${l}]`).focus(); breed(); };
+$('kids').onclick = e => { const b = e.target.closest('.kid'); if (b) { go(kids[b.dataset.i].genome); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } };
+const names = id => itemName(id, c.S.glyphs.get(id).kind);
+$('letters').onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.g, was = c.S.glyphs.get(id).d; let n = g; for (let i = 0; i < 8; i++) { n = reroll(n, 'letters:' + names(id)); if (build(n, { checks: false }).S.glyphs.get(id).d !== was) break; } go(n); [...document.querySelectorAll('#letters button')].find(q => q.dataset.g === id)?.focus({ preventScroll: true }); };
+$('gl').oninput = e => { if (e.target.type === 'range') e.target.closest('label').querySelector('output').textContent = e.target.value; };
+$('gl').onchange = e => { const id = e.target.id; go(set(g, e.target.dataset.k, e.target.value)); $(id)?.focus({ preventScroll: true }); };
+$('load').onclick = () => { try { const j = JSON.parse($('json').value); if (!j || !('seed' in j)) throw Error('it has no seed'); go(j); $('msg').textContent = 'Loaded.'; } catch (e) { $('msg').textContent = 'Not loaded: ' + e.message; } };
+const copy = async t => { try { await navigator.clipboard.writeText(t); $('msg').textContent = 'Copied.'; } catch { $('msg').textContent = 'Copying was blocked. Select the text and copy it by hand.'; } };
+$('cg').onclick = () => copy(JSON.stringify(g)); $('cc').onclick = () => copy(codex(c));
+let rw = innerWidth, rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth !== rw) { rw = innerWidth; hero(); } }, 150); });
+const start = d => { let s = d?.g; past = d?.past || []; locks = d?.locks || []; if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch {} try { go(s || random('s3'), true); } catch { go(random('s3'), true); } };
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ g, past, locks })); hot?.ready ? hot.ready(start) : start(hot?.data);
+</script></body></html>

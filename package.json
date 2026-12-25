@@ -1,0 +1,1 @@
+{"name":"glossary-forge","version":"0.1.0","type":"module","description":"Procedural scripts, languages and insignia from one genome","scripts":{"test":"node test.mjs","watch":"node --watch test.mjs"},"bin":{"forge":"cli.mjs"}}
