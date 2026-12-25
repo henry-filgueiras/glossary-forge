@@ -13,16 +13,29 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
     npm run watch                                   # tests on every save
     python3 -m http.server                          # then open index.html, the workbench
 
+**[See the demo cultures](https://henry-filgueiras.github.io/glossary-forge/)** or [open the workbench](https://henry-filgueiras.github.io/glossary-forge/workbench.html).
+
 ## Edit loop
 1. Change code. `sweep` shows which checks got worse, with example seeds.
 2. `new <seed>` or type that seed into the workbench to see it.
 3. Fix the generator, or add a rule in `express()` (genome.js) with its reason.
+
+## Picks: a record of taste
+The workbench logs each batch of mutants: which were on screen, which you adopted, passed over or undid. "Copy picks" exports JSON lines. Save them as `picks/<date>.jsonl`, then:
+
+    node cli.mjs picks picks/*.jsonl                # adoption rate per changed gene
+
+Overlapping exports are safe to combine. Each event records the engine version: bump `ENGINE` in picks.js when the same genome starts to look or sound different. Nothing learns from the log yet; it needs about 100 picks first.
+
+## Demos and site
+`demos/*.json` are the canonical cultures, and tests require them to stay valid. `npm run site` builds `site/`; `npm run publish-site` pushes it to the `gh-pages` branch. Only the gallery, workbench, `src/` and demos are published, never `picks/`.
 
 ## Rules that keep it workable
 - Every random choice uses its own named stream, `stream(g, 'path')`. Never share one between features.
 - Contradicting genes are resolved only in `express()`, and each override is reported in the codex.
 - The codex is generated from the engine, examples included.
 - Hard checks reject; soft checks score.
+- Four-fold sigils are mirror-symmetric on purpose, so a swastika cannot be generated. Other loaded symbols are not detected: look at insignia before publishing them.
 
 ## To add a world feature
 Add genes to `SCHEMA`, a module that reads them (insignia.js is the model), a carrier in `presence.js`, and a check.

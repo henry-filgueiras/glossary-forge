@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { check } from './src/checks.js';
 import { build, random, set, reroll, brood, normalise, codex, picks } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
@@ -27,6 +28,7 @@ test('picks survive export and import, rebuild their genomes, and count honestly
   const n = l => { const { adopted, undone, passed, unseen } = picks.summarise(l); return [adopted, undone, passed, unseen]; };
   assert.deepEqual(n([b]), [1, 0, 1, 2]); assert.deepEqual(n([{ ...b, undone: true }]), [0, 1, 1, 2]); assert.deepEqual(n([{ ...b, chosen: null }]), [0, 0, 2, 2]); assert.throws(() => picks.parse('nope'));
 });
+test('the canonical demos are still valid', () => { const f = readdirSync(new URL('demos', import.meta.url)); assert.ok(f.length); for (const x of f) assert.ok(build(JSON.parse(readFileSync(new URL('demos/' + x, import.meta.url)))).valid, x); });
 // The checks must be able to fail, or passing them means nothing.
 test('checks catch planted faults', () => {
   const plant = (id, f, g = random('bad')) => { const c = build(g); assert.ok(c.valid); f(c); const r = check(c); assert.deepEqual(r.checks.filter(x => x.hard && !x.ok).map(x => x.id), [id]); };
