@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { build, random, set, reroll, brood, evolve, codex, normalise } from './src/index.js';
+import { build, random, set, reroll, brood, evolve, codex, normalise, picks } from './src/index.js';
 const [cmd, ...rest] = process.argv.slice(2), opt = {}, pos = [];
 for (let i = 0; i < rest.length; i++) rest[i].startsWith('--') ? (opt[rest[i].slice(2)] = rest[++i]) : pos.push(rest[i]);
 const load = f => normalise(JSON.parse(readFileSync(f, 'utf8'))), save = (f, g) => writeFileSync(f, JSON.stringify(g, null, 1) + '\n'), locks = (opt.lock || '').split(',').filter(Boolean);
@@ -22,6 +22,12 @@ const cmds = {
   },
   brood() { const g = load(need(pos[0])), d = opt.o || 'brood'; mkdirSync(d, { recursive: true }); const { kids, rejected } = brood(g, { n: +(opt.n || 8), rate: +(opt.rate || 2), locks, salt: opt.salt || 0 }); kids.forEach((k, i) => { save(`${d}/${i}.json`, k.genome); console.log(i, line(k.c), '|', k.log.join('; ')); }); sheet(`${d}/sheet.html`, kids.map((k, i) => ({ c: k.c, label: `${i}: ${k.log.join('; ')}` }))); console.log(`${rejected} invalid mutants discarded → ${d}/sheet.html`); },
   evolve() { const { front, history } = evolve(load(need(pos[0])), { gens: +(opt.gens || 6), pop: +(opt.pop || 6), locks }); for (const h of history) console.log(`gen ${h.gen}  best ${h.best.toFixed(3)}  mean ${h.mean.toFixed(3)}`); const d = opt.o || 'evolved'; mkdirSync(d, { recursive: true }); front.forEach((f, i) => { save(`${d}/${i}.json`, f.genome); console.log(i, line(f.c)); }); sheet(`${d}/sheet.html`, front.map((f, i) => ({ c: f.c, label: String(i) }))); },
+  picks() {
+    if (!pos.length) { console.error('usage: forge picks FILE…'); process.exit(2); }
+    const s = picks.summarise(picks.parse(pos.map(f => readFileSync(f, 'utf8')).join('\n'))); console.log(`${s.batches} batches: ${s.adopted} adopted, ${s.passed} passed over, ${s.undone} undone, ${s.unseen} never on screen`);
+    const base = s.adopted / Math.max(1, s.adopted + s.passed + s.undone); console.log(`base rate ${(base * 100).toFixed(0)}%. Changes seen at least 5 times:`);
+    for (const [k, t] of Object.entries(s.touched).filter(([, t]) => t.shown >= 5).sort((a, b) => b[1].adopted / b[1].shown - a[1].adopted / a[1].shown)) console.log(`  ${String(Math.round(t.adopted / t.shown * 100)).padStart(3)}%  ${t.adopted}/${t.shown}  ${k}`);
+  },
   sweep() { const n = +(pos[0] || 200), t = performance.now(), bad = {}; let ok = 0, sc = []; for (let i = 0; i < n; i++) { const c = build(random('s' + i)); if (c.valid) ok++; sc.push(c.score); for (const x of c.checks) if (!x.ok) (bad[x.id] ||= []).push('s' + i); } const ms = (performance.now() - t) / n; sc.sort((a, b) => a - b); console.log(`${ok}/${n} valid  median score ${sc[n >> 1].toFixed(3)}  ${ms.toFixed(1)} ms each`); for (const [k, v] of Object.entries(bad).sort((a, b) => b[1].length - a[1].length)) console.log(`  ${String(v.length).padStart(4)}  ${k}  e.g. ${v.slice(0, 4).join(' ')}`); process.exitCode = ok === n ? 0 : 1; },
 };
-if (!cmds[cmd]) console.log('forge new [seed] | set F gene=value… | reroll F letters:k… | check F | build F [-- o DIR] | brood F [--n 8 --rate 2 --lock script,sound] | evolve F [--gens 6 --pop 6 --lock …] | sweep [N]'.replace('-- o', '--o')); else cmds[cmd]();
+if (!cmds[cmd]) console.log('forge new [seed] | set F gene=value… | reroll F letters:k… | check F | build F [-- o DIR] | brood F [--n 8 --rate 2 --lock script,sound] | evolve F [--gens 6 --pop 6 --lock …] | picks F… | sweep [N]'.replace('-- o', '--o')); else cmds[cmd]();
