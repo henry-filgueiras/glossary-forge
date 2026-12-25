@@ -19,6 +19,7 @@ test('redrawing a letter disturbs few others the first time and none after', () 
 });
 test('locks hold through mutation', () => { const g = random('lock'), { kids } = brood(g, { n: 8, locks: ['script', 'sound', 'words'] }); assert.equal(kids.length, 8); for (const k of kids) for (const key in g.genes) if (/^(script|sound)/.test(key)) assert.equal(k.genome.genes[key], g.genes[key]); });
 test('old genomes with missing genes load; bad values are refused', () => { const g = random('old'); delete g.genes['script.nib']; assert.deepEqual(normalise(g), random('old')); assert.throws(() => set(g, 'script.type', 'emoji')); assert.throws(() => set(g, 'nope', 1)); });
+test('four-fold sigils are always mirror-symmetric, so never a swastika', () => { let n = 0; for (let i = 0; i < 40; i++) { const c = build(set(random('sw' + i), 'culture.fold', 4), { checks: false }); assert.equal(c.p['culture.fold'], 4); const m = [...c.I.sigil.matchAll(/rotate\(([\d.]+)\)[^"]*?scale\((-?)/g)]; assert.equal(m.length, 8); for (const a of new Set(m.map(x => x[1]))) assert.deepEqual(m.filter(x => x[1] === a).map(x => x[2]).sort(), ['', '-']); n++; } assert.equal(n, 40); });
 // The checks must be able to fail, or passing them means nothing.
 test('checks catch planted faults', () => {
   const plant = (id, f, g = random('bad')) => { const c = build(g); assert.ok(c.valid); f(c); const r = check(c); assert.deepEqual(r.checks.filter(x => x.hard && !x.ok).map(x => x.id), [id]); };
