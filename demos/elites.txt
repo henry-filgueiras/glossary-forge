@@ -1,0 +1,126 @@
+# Eliteš
+“bridge people” · seed c744 · score 0.96 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| t | t | t in stop |
+| d | d | d in dog |
+| k | k | k in sky |
+| g | ɡ | g in go |
+| ʼ | ʔ | the catch in uh-oh |
+| m | m | m in man |
+| n | n | n in no |
+| v | v | v in van |
+| þ | θ | th in thin |
+| š | ʃ | sh in ship |
+| l | l | l in let |
+| r | r | rolled r in Spanish perro |
+| ł | ɬ | Welsh ll |
+| y | j | y in yes |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| o | o | o in more |
+| u | u | oo in food |
+| ë | ə | a in about |
+
+Stress falls on the second-to-last syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, object, verb: “ʼë avgu lorota”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come before the noun: “rolu mag”, old city; “gaʼaþe ëšara”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand after the noun: ra, geł, ʼe, riš.
+- **Marks.** Grammatical marks attach to the end of the word. Objects are unmarked, so order alone shows who does what.
+- **Time.** Past ru, future ta, command ne. The present is unmarked. “nuda tatrurułu”, the child came.
+- **Evidence.** Every past statement says how the speaker knows: łu for things seen, ra for things heard. Leaving it off is an error.
+- **Plural.** Plural is marked with ʼe: “šatluʼo”, birds.
+- **Negation and questions.** “Not” is mu, before the verb. A yes, no or “who” question adds šëk at the end.
+- **Numbers.** Counting is in base 10: raʼe, tumał, te, gidte, þa, šë, krom, šat, gek, ruya, then reša for 10.
+- **Vowel harmony.** Front vowels (e, i, ü, ö) and back vowels (o, u, ë) never share a word. Marks change their vowel to match.
+
+## Limits
+- Every consonant and vowel has its own letter. It is written top to bottom, columns running right to left.
+- Made for a brush: strokes start heavy and thin out, so very small text fills in.
+- Easiest letters to confuse: k and o; š and o; i and u. Mirror twins, a trap for learners: o/#4.
+- Below about 14 pixels tall, some letters merge.
+- A syllable may close only with t, d, k, g, ʼ, m, n, v, þ, š, l, r, ł. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> vagara gara mëno gav laʼi nutuno  
+> /vaˈɡa.ra ˈɡa.ra ˈmə.no ɡav ˈla.ʔi nuˈtu.no/  
+> vagara (stranger) gara (iron) më-no (give-COMMAND) gav (and) laʼi (bread) nutu-no (take-COMMAND)
+
+**Proverb.** The old river remembers its name.
+> rolu leʼa remtrane nuła  
+> /ˈro.lu ˈle.ʔa remˈtra.ne ˈnu.ɬa/  
+> rolu (old) leʼa (river) remtrane (name) nuła (remember)
+
+**Oath.** We keep the law and the law keeps us.
+> ʼë avgu lorota gav avgu ʼë lorota  
+> /ʔə ˈav.ɡu loˈro.ta ɡav ˈav.ɡu ʔə loˈro.ta/  
+> ʼë (we) avgu (law) lorota (keep) gav (and) avgu (law) ʼë (we) lorota (keep)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> rotoþu rarerila tašeni ra ʼadirira  
+> /roˈto.θu ra.reˈri.la taˈʃe.ni ra ʔa.diˈri.ra/  
+> rotoþu (ruler) rarerila (harbour) tašeni (winter) ra (in) ʼadi-ri-ra (close-PAST-REPORTED)
+
+**Witness statement.** I saw three strangers at the gate.
+> ëm gidte vagaraʼe va ra anarułu  
+> /əm ˈɡid.te va.ɡaˈra.ʔe va ra a.naˈru.ɬu/  
+> ëm (I) gidte (3) vagara-ʼe (stranger-PLURAL) va (gate) ra (in) ana-ru-łu (see-PAST-WITNESSED)
+
+**Warning notice.** Do not cross the bridge at night.
+> el rete ra mu þitešmane  
+> /el ˈre.te ra mu θi.teʃˈma.ne/  
+> el (bridge) rete (night) ra (in) mu (not) þitešma-ne (cross-COMMAND)
+
+**Child’s question.** Who built the big bridge?
+> la tima el mavašarura šëk  
+> /la ˈti.ma el ma.va.ʃaˈru.ra ʃək/  
+> la (who) tima (big) el (bridge) mavaša-ru-ra (build-PAST-REPORTED) šëk (question)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> gega dena anata gav nuda dageʼne  
+> /ˈɡe.ɡa ˈde.na aˈna.ta ɡav ˈnu.da daˈɡeʔ.ne/  
+> gega (moon) dena (sea) ana-ta (see-FUTURE) gav (and) nuda (child) dageʼ-ne (sleep-COMMAND)
+
+## Places
+- Leʼamag, “river city”
+- Darula, “new house”
+- Roluloʼa, “old river”
+- Erišeyel, “red bridge”
+- Erišemag, “red city”
+- Mašeþaleʼa, “fish river”
+
+## Vocabulary
+water roþu · river leʼa · sea dena · mountain šad · forest yuk · plain ve · desert trana · field maku · road šaša · gate va · bridge el · house rula · city mag · ship rare · stone liše · iron gara · salt uvu · grain detreš · bread laʼi · fire šoga · sun šiþe · moon gega · star lene · night rete · day gugu · winter tašeni · rain ranag · wind ʼaguš · hand ëšara · heart ʼada · mouth gire · child nuda · mother gaʼa · friend ala · stranger vagara · ruler rotoþu · people iteš · word þolumʼë · name remtrane · law avgu · horse mede · bird šatlu · fish mašeþa · tree lotšë · market toru · bell talen · wall kara · debt vage · song latu · be goyuʼ · come tatru · go tuþ · see ana · give më · take nutu · hold rušu · keep lorota · make gelate · speak ašël · eat nëyuʼa · know rimi · open tayo · close ʼadi · cross þitešma · remember nuła · fear makva · love šalë · sleep dageʼ · build mavaša · big tima · small lamo · old rolu · new da · good šušu · red eriše · white aro · black nuþma · cold šere · deep rike · long mutušu · quiet gukë
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 40% | sign 50%, flag 5%, writing 15% |
+| market street | 11% | writing 75%, flag 15%, frieze 30%, sign 25% |
+| civic building | 0% | flag 85%, sigil 80%, gateway 90%, frieze 70%, writing 60% |
+| house front | 38% | gateway 45%, frieze 25%, sigil 7% |
+| private room | 54% | writing 25%, frieze 18%, sigil 10%, flag 3% |
+| open country | 94% | sign 6% |
+
+## Checks
+- pass · letters are distinct: closest pair k and o, distance 0.25 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by brush
+- pass · words obey the sound rules: 120 forms tested, inflected ones included
+- pass · no two words sound alike: 103 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 11.2 to 1
+- pass · readable when small: letters stay distinct down to about 14 pixels tall
+- pass · few mirror twins: mirror pairs like b and d: o/#4
+- pass · room for more letters: 3.1 redraws per letter to keep them distinct
+- pass · comfortable word length: 2.2 syllables per word in running text
+- pass · signs are short: the capital takes 7 written units
+- pass · recognisable from sparse cues: median 2 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 5
+- pass · not plastered everywhere: 39% of places show no identity at all

@@ -1,0 +1,131 @@
+# Juŋjawa
+“salt people” · seed c3417 · score 0.97 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| t | t | t in stop |
+| d | d | d in dog |
+| k | k | k in sky |
+| g | ɡ | g in go |
+| ʼ | ʔ | the catch in uh-oh |
+| m | m | m in man |
+| n | n | n in no |
+| ŋ | ŋ | ng in sing |
+| f | f | f in fan |
+| v | v | v in van |
+| s | s | s in sun |
+| z | z | z in zoo |
+| š | ʃ | sh in ship |
+| ž | ʒ | s in measure |
+| h | h | h in hat |
+| č | tʃ | ch in church |
+| j | dʒ | j in jam |
+| r | r | rolled r in Spanish perro |
+| ł | ɬ | Welsh ll |
+| w | w | w in wet |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| u | u | oo in food |
+
+Stress falls on the second-to-last syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, object, verb: “ka łudi atadaš”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come after the noun: “madu we”, old city; “dati kewida”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand before the noun: ʼu, tu, łu, ni.
+- **Marks.** Grammatical marks attach to the end of the word. Objects are unmarked, so order alone shows who does what.
+- **Time.** Past ti, future tu, command va. The present is unmarked. “trahad watati”, the child came.
+- **Plural.** Plural is marked with ga: “fidaga”, birds.
+- **Negation and questions.** “Not” is gu, before the verb. A yes, no or “who” question adds naj at the end.
+- **Numbers.** Counting is in base 10: ki, jadra, kaʼa, ša, aki, sup, krafu, ŋara, taja, ta, then krakag for 10.
+
+## Limits
+- Letters are consonants. Vowels are left out in ordinary writing and added as marks only for teaching. It is written right to left.
+- Made for a broad pen held at 20 degrees: thickness depends on direction.
+- Easiest letters to confuse: g and h; t and d; p and h.
+- Below about 12 pixels tall, some letters merge.
+- Unmarked spelling is ambiguous. ke and ka and ki; na and ni; tu and ta are written the same.
+- A syllable may close only with p, t, d, k, g, ʼ, m, n, ŋ, f, v, s, z, š, ž, č, j, r, ł. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> žuka neku kawava na ači hiva  
+> /ˈʒu.ka ˈne.ku kaˈwa.va na ˈa.tʃi ˈhi.va/  
+> žuka (stranger) neku (iron) kawa-va (give-COMMAND) na (and) ači (bread) hi-va (take-COMMAND)
+
+**Proverb.** The old desert remembers its name.
+> wu we wani šadag  
+> /wu we ˈwa.ni ˈʃa.daɡ/  
+> wu (desert) we (old) wani (name) šadag (remember)
+
+**Oath.** We keep the law and the law keeps us.
+> ka łudi atadaš na łudi ka atadaš  
+> /ka ˈɬu.di aˈta.daʃ na ˈɬu.di ka aˈta.daʃ/  
+> ka (we) łudi (law) atadaš (keep) na (and) łudi (law) ka (we) atadaš (keep)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> šawukri kažuwifa ʼu kaka ratiti  
+> /ʃaˈwu.kri ka.ʒuˈwi.fa ʔu ˈka.ka raˈti.ti/  
+> šawukri (ruler) kažuwifa (harbour) ʼu (in) kaka (winter) rati-ti (close-PAST)
+
+**Witness statement.** I saw three strangers at the gate.
+> ke žukaga ša ʼu ihi ŋawuti  
+> /ke ʒuˈka.ɡa ʃa ʔu ˈi.hi ŋaˈwu.ti/  
+> ke (I) žuka-ga (stranger-PLURAL) ša (3) ʼu (in) ihi (gate) ŋawu-ti (see-PAST)
+
+**Warning notice.** Do not cross the bridge at night.
+> wi ʼu uwu gu kičava  
+> /wi ʔu ˈu.wu ɡu kiˈtʃa.va/  
+> wi (bridge) ʼu (in) uwu (night) gu (not) kiča-va (cross-COMMAND)
+
+**Child’s question.** Who built the big wall?
+> kra nafu kunu anuhuti naj  
+> /kra ˈna.fu ˈku.nu a.nuˈhu.ti nadʒ/  
+> kra (who) nafu (wall) kunu (big) anuhu-ti (build-PAST) naj (question)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> mała łi ŋawutu na trahad mahiva  
+> /ˈma.ɬa ɬi ŋaˈwu.tu na ˈtra.had maˈhi.va/  
+> mała (moon) łi (sea) ŋawu-tu (see-FUTURE) na (and) trahad (child) mahi-va (sleep-COMMAND)
+
+## Places
+- Maduwa, “salt city”
+- Wiwa, “salt bridge”
+- Winatči, “new bridge”
+- Sinuwe, “old market”
+- Sinuwa, “salt market”
+- Wiča, “stone bridge”
+
+## Vocabulary
+water vikat · river udag · sea łi · mountain ŋuri · forest kała · plain da · desert wu · field trajav · road ida · gate ihi · bridge wi · house kažu · city madu · ship ifa · stone ča · iron neku · salt wa · grain fiwihu · bread ači · fire datik · sun kana · moon mała · star ŋaŋi · night uwu · day łini · winter kaka · rain umas · wind aka · hand dati · heart tučus · mouth naʼef · child trahad · mother kewi · friend sakawa · stranger žuka · ruler šawukri · people juŋja · word nake · name wani · law łudi · horse weŋu · bird fida · fish wuku · tree wača · market sinu · bell wiwała · wall nafu · debt aza · song fasałi · be uha · come wata · go łaja · see ŋawu · give kawa · take hi · hold čuwu · keep atadaš · make huhu · speak tateka · eat dada · know fata · open kahi · close rati · cross kiča · remember šadag · fear pana · love dimu · sleep mahi · build anuhu · big kunu · small si · old we · new natči · good vakaŋi · red šefu · white haza · black fafa · cold rumi · deep awa · long natawu · quiet keta
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 74% | sign 20%, flag 2%, writing 6% |
+| market street | 52% | writing 30%, flag 6%, frieze 12%, sign 10% |
+| civic building | 16% | flag 34%, sigil 32%, gateway 36%, frieze 28%, writing 24% |
+| house front | 57% | gateway 18%, frieze 25%, sigil 7% |
+| private room | 54% | writing 25%, frieze 18%, sigil 10%, flag 3% |
+| open country | 98% | sign 2% |
+
+## Checks
+- pass · letters are distinct: closest pair g and h, distance 0.24 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by reed
+- pass · words obey the sound rules: 120 forms tested, inflected ones included
+- pass · no two words sound alike: 103 roots
+- pass · writing reads back exactly: with vowel marks added
+- pass · signs have contrast: 10.3 to 1
+- pass · readable when small: letters stay distinct down to about 12 pixels tall
+- pass · few mirror twins: no letter is another one reversed
+- pass · room for more letters: 3.9 redraws per letter to keep them distinct
+- pass · comfortable word length: 1.9 syllables per word in running text
+- pass · few lookalike words: 22% of roots share a spelling without vowel marks
+- pass · signs are short: the capital takes 3 written units
+- pass · recognisable from sparse cues: median 3 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 9
+- pass · not plastered everywhere: 60% of places show no identity at all

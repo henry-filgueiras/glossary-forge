@@ -1,0 +1,119 @@
+# Kekrehopa
+“bridge people” · seed c3174 · score 0.98 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| t | t | t in stop |
+| d | d | d in dog |
+| k | k | k in sky |
+| m | m | m in man |
+| ğ | ɣ | g in Spanish lago |
+| h | h | h in hat |
+| r | r | rolled r in Spanish perro |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| o | o | o in more |
+| u | u | oo in food |
+| ë | ə | a in about |
+
+Stress falls on the last syllable.
+
+## Grammar
+- **Word order.** Sentences run verb, subject, object: “meğeta më ğetehë”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come after the noun: “kada uko”, old city; “tukekru kakahere”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand after the noun: he, ka, ku, da.
+- **Marks.** Grammatical marks attach to the end of the word. Objects take hë.
+- **Time.** Past hi, future më, command kro. The present is unmarked. “mahuhi tağe”, the child came.
+- **Plural.** Plural is marked with ke: “kremkike”, birds.
+- **Negation and questions.** “Not” is mi, before the verb. A yes, no or “who” question adds ho at the start.
+- **Numbers.** Counting is in base 12: ehe, pem, meke, kota, mekre, ğëmoğ, krëd, tra, pe, kira, mo, ği, then mida for 12.
+
+## Limits
+- Letters are consonants with a built-in “a”. Marks change the vowel; one special mark silences it. It is written left to right.
+- Made for a blade on wood: no curves, and no horizontal strokes, because a cut along the grain splits the plank.
+- Easiest letters to confuse: #4 and #11; i and ×; #5 and #10. Mirror twins, a trap for learners: t/#1.
+- Below about 12 pixels tall, some letters merge.
+- A syllable may close only with p, t, d, k, m, ğ, r. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+- script.curve was 0.45 in the genome but is expressed as 0: a blade cannot turn in wood.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> dekrokro mide takrehë ğe rakekro pukahë  
+> /de.kroˈkro miˈde ta.kreˈhə ɣe ra.keˈkro pu.kaˈhə/  
+> dekro-kro (give-COMMAND) mide (stranger) takre-hë (iron-OBJECT) ğe (and) rake-kro (take-COMMAND) puka-hë (bread-OBJECT)
+
+**Proverb.** The old river remembers its name.
+> kaho praha uko ratuhë  
+> /kaˈho praˈha uˈko ra.tuˈhə/  
+> kaho (remember) praha (river) uko (old) ratu-hë (name-OBJECT)
+
+**Oath.** We keep the law and the law keeps us.
+> meğeta më ğetehë ğe meğeta ğete mëhë  
+> /me.ɣeˈta mə ɣe.teˈhə ɣe me.ɣeˈta ɣeˈte məˈhə/  
+> meğeta (keep) më (we) ğete-hë (law-OBJECT) ğe (and) meğeta (keep) ğete (law) më-hë (we-OBJECT)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> kuğehi ğara damumëmërhë hağpi he  
+> /ku.ɣeˈhi ɣaˈra da.mu.mə.mərˈhə haɣˈpi he/  
+> kuğe-hi (close-PAST) ğara (ruler) damumëmër-hë (harbour-OBJECT) hağpi (winter) he (in)
+
+**Witness statement.** I saw three strangers at the gate.
+> dromehi ma midekehë kota ke he  
+> /dro.meˈhi ma mi.de.keˈhə koˈta ke he/  
+> drome-hi (see-PAST) ma (I) mide-ke-hë (stranger-PLURAL-OBJECT) kota (3) ke (gate) he (in)
+
+**Warning notice.** Do not cross the bridge at night.
+> mi kemakro opahë kikëğa he  
+> /mi ke.maˈkro o.paˈhə ki.kəˈɣa he/  
+> mi (not) kema-kro (cross-COMMAND) opa-hë (bridge-OBJECT) kikëğa (night) he (in)
+
+**Child’s question.** Who built the big bridge?
+> ho makrahi ğa opahë dakrek  
+> /ho ma.kraˈhi ɣa o.paˈhə daˈkrek/  
+> ho (question) makra-hi (build-PAST) ğa (who) opa-hë (bridge-OBJECT) dakrek (big)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> dromemë këmi hoğuhë ğe ëkrekro tağe  
+> /dro.meˈmə kəˈmi ho.ɣuˈhə ɣe ə.kreˈkro taˈɣe/  
+> drome-më (see-FUTURE) këmi (moon) hoğu-hë (sea-OBJECT) ğe (and) ëkre-kro (sleep-COMMAND) tağe (child)
+
+## Places
+- Kadahuko, “old city”
+- Ğihupraha, “river market”
+- Kepraha, “river gate”
+- Damuhopa, “bridge house”
+- Damumapa, “stone house”
+- Kekëkipë, “white gate”
+
+## Vocabulary
+water drokro · river praha · sea hoğu · mountain tekre · forest kehë · plain tëdra · desert ğu · field ğë · road mëma · gate ke · bridge opa · house damu · city kada · ship mëmër · stone mapa · iron takre · salt haka · grain huke · bread puka · fire kare · sun mate · moon këmi · star kodağe · night kikëğa · day ëkra · winter hağpi · rain kirëtu · wind rëmëpe · hand tukekru · heart hekë · mouth erağa · child tağe · mother kakahe · friend mëha · stranger mide · ruler ğara · people kekre · word mëkoko · name ratu · law ğete · horse ğapre · bird kremki · fish kukapë · tree krade · market ğihu · bell make · wall kağë · debt ğeğa · song kadrë · be deko · come mahu · go këkrum · see drome · give dekro · take rake · hold mëkoğ · keep meğeta · make rarëmi · speak ake · eat rağak · know tatrike · open kado · close kuğe · cross kema · remember kaho · fear kake · love këğakra · sleep ëkre · build makra · big dakrek · small meka · old uko · new krëkrë · good matiko · red oka · white këkipë · black ëkoma · cold ketkate · deep ğoki · long ğama · quiet mağakra
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 59% | sign 33%, flag 3%, writing 10% |
+| market street | 31% | writing 49%, flag 10%, frieze 20%, sign 16% |
+| civic building | 3% | flag 55%, sigil 52%, gateway 59%, frieze 45%, writing 39% |
+| house front | 47% | gateway 29%, frieze 28%, sigil 8% |
+| private room | 50% | writing 28%, frieze 19%, sigil 11%, flag 3% |
+| open country | 96% | sign 4% |
+
+## Checks
+- pass · letters are distinct: closest pair #4 and #11, distance 0.24 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by carving
+- pass · words obey the sound rules: 129 forms tested, inflected ones included
+- pass · no two words sound alike: 105 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 10.7 to 1
+- pass · readable when small: letters stay distinct down to about 12 pixels tall
+- pass · few mirror twins: mirror pairs like b and d: t/#1
+- pass · room for more letters: 2.3 redraws per letter to keep them distinct
+- pass · comfortable word length: 2.2 syllables per word in running text
+- pass · signs are short: the capital takes 4 written units
+- pass · recognisable from sparse cues: median 3 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 6
+- pass · not plastered everywhere: 49% of places show no identity at all

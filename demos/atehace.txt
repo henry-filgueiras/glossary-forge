@@ -1,0 +1,123 @@
+# Atehače
+“fish people” · seed c3755 · score 0.98 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| t | t | t in stop |
+| k | k | k in sky |
+| m | m | m in man |
+| n | n | n in no |
+| ŋ | ŋ | ng in sing |
+| f | f | f in fan |
+| š | ʃ | sh in ship |
+| h | h | h in hat |
+| č | tʃ | ch in church |
+| l | l | l in let |
+| r | r | rolled r in Spanish perro |
+| ł | ɬ | Welsh ll |
+| y | j | y in yes |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| u | u | oo in food |
+
+Stress falls on the last syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, object, verb: “te šuhuŋi hapi”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come after the noun: “ŋila aša”, old city; “ŋari yaha pri”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand after the noun: či, li, ya, le.
+- **Marks.** Grammatical marks are separate short words that follow the word they modify. Objects are unmarked, so order alone shows who does what.
+- **Time.** Past he, future na, command yi. The present is unmarked. “hihe ŋire he mi”, the child came.
+- **Evidence.** Every past statement says how the speaker knows: mi for things seen, mu for things heard. Leaving it off is an error.
+- **Plural.** Plural is marked with ŋu: “rala ŋu”, birds.
+- **Negation and questions.** “Not” is ŋe, before the verb. A yes, no or “who” question adds me at the end.
+- **Numbers.** Counting is in base 10: hači, ri, hehi, ha, yeha, kla, łeya, ki, tahu, peča, then šaru for 10.
+
+## Limits
+- Letters are consonants with a built-in “a”. Marks change the vowel; one special mark silences it. It is written left to right.
+- Made for a broad pen held at 30 degrees: thickness depends on direction.
+- Easiest letters to confuse: k and #0; r and #2; ł and #3.
+- Below about 12 pixels tall, some letters merge.
+- Syllables never close with a consonant, so foreign words gain extra vowels.
+- Two consonants open a syllable only as a stop plus l or r.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> leni šiŋe la yi ye mače hihi yi  
+> /leˈni ʃiˈŋe la ji je maˈtʃe hiˈhi ji/  
+> leni (stranger) šiŋe (iron) la (give) yi (COMMAND) ye (and) mače (bread) hihi (take) yi (COMMAND)
+
+**Proverb.** The old river remembers its name.
+> ake aša yahayi naya  
+> /aˈke aˈʃa ja.haˈji naˈja/  
+> ake (river) aša (old) yahayi (name) naya (remember)
+
+**Oath.** We keep the law and the law keeps us.
+> te šuhuŋi hapi ye šuhuŋi te hapi  
+> /te ʃu.huˈŋi haˈpi je ʃu.huˈŋi te haˈpi/  
+> te (we) šuhuŋi (law) hapi (keep) ye (and) šuhuŋi (law) te (we) hapi (keep)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> krala iyayiye leyešu či ihune he mu  
+> /kraˈla i.ja.jiˈje le.jeˈʃu tʃi i.huˈne he mu/  
+> krala (ruler) iyayiye (harbour) leyešu (winter) či (in) ihune (close) he (PAST) mu (REPORTED)
+
+**Witness statement.** I saw three strangers at the gate.
+> ra leni ŋu ha ilu či tame he mi  
+> /ra leˈni ŋu ha iˈlu tʃi taˈme he mi/  
+> ra (I) leni (stranger) ŋu (PLURAL) ha (3) ilu (gate) či (in) tame (see) he (PAST) mi (WITNESSED)
+
+**Warning notice.** Do not cross the bridge at night.
+> šiŋi lapi či ŋe kaše yi  
+> /ʃiˈŋi laˈpi tʃi ŋe kaˈʃe ji/  
+> šiŋi (bridge) lapi (night) či (in) ŋe (not) kaše (cross) yi (COMMAND)
+
+**Child’s question.** Who built the big bridge?
+> re šiŋi rure yana he mu me  
+> /re ʃiˈŋi ruˈre jaˈna he mu me/  
+> re (who) šiŋi (bridge) rure (big) yana (build) he (PAST) mu (REPORTED) me (question)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> nuha yihi tame na ye hihe ehi yi  
+> /nuˈha jiˈhi taˈme na je hiˈhe eˈhi ji/  
+> nuha (moon) yihi (sea) tame (see) na (FUTURE) ye (and) hihe (child) ehi (sleep) yi (COMMAND)
+
+## Places
+- Ŋilahače, “fish city”
+- Čačamemi, “white market”
+- Čačašiŋi, “bridge market”
+- Čačayaša, “old market”
+- Iyateya, “stone house”
+- Akehače, “fish river”
+
+## Vocabulary
+water eha · river ake · sea yihi · mountain leri · forest liye · plain hi · desert šełi · field kiła · road reče · gate ilu · bridge šiŋi · house iya · city ŋila · ship iye · stone teya · iron šiŋe · salt ratu · grain ŋaŋeya · bread mače · fire hiha · sun faye · moon nuha · star hili · night lapi · day ačihu · winter leyešu · rain riya · wind kimuyi · hand ŋari · heart raŋa · mouth čera · child hihe · mother yaha · friend riha · stranger leni · ruler krala · people ate · word liya · name yahayi · law šuhuŋi · horse ira · bird rala · fish hače · tree himi · market čača · bell yačeči · wall ripałi · debt lafi · song yela · be yame · come ŋire · go yu · see tame · give la · take hihi · hold reŋa · keep hapi · make teŋa · speak nilile · eat luheya · know mira · open reša · close ihune · cross kaše · remember naya · fear yułu · love ŋeŋiša · sleep ehi · build yana · big rure · small ŋuli · old aša · new traye · good heme · red iča · white memi · black lahiha · cold pepli · deep lečiti · long ŋefi · quiet ełe
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 53% | sign 38%, flag 4%, writing 11% |
+| market street | 24% | writing 56%, flag 11%, frieze 22%, sign 19% |
+| civic building | 1% | flag 64%, sigil 60%, gateway 68%, frieze 52%, writing 45% |
+| house front | 52% | gateway 34%, frieze 18%, sigil 5% |
+| private room | 66% | writing 18%, frieze 12%, sigil 7%, flag 2% |
+| open country | 96% | sign 5% |
+
+## Checks
+- pass · letters are distinct: closest pair k and #0, distance 0.25 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by reed
+- pass · words obey the sound rules: 117 forms tested, inflected ones included
+- pass · no two words sound alike: 103 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 10.1 to 1
+- pass · readable when small: letters stay distinct down to about 12 pixels tall
+- pass · few mirror twins: no letter is another one reversed
+- pass · room for more letters: 2.6 redraws per letter to keep them distinct
+- pass · comfortable word length: 1.7 syllables per word in running text
+- pass · signs are short: the capital takes 4 written units
+- pass · recognisable from sparse cues: median 3 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 8
+- pass · not plastered everywhere: 50% of places show no identity at all

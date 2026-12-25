@@ -1,0 +1,117 @@
+# Muwalame
+“sea people” · seed c216 · score 0.97 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| d | d | d in dog |
+| m | m | m in man |
+| f | f | f in fan |
+| z | z | z in zoo |
+| š | ʃ | sh in ship |
+| l | l | l in let |
+| r | r | rolled r in Spanish perro |
+| w | w | w in wet |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| u | u | oo in food |
+
+Stress falls on the second-to-last syllable.
+
+## Grammar
+- **Word order.** Sentences run verb, subject, object: “refa mum felu”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come after the noun: “la mušar”, old city; “luše muramim”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand before the noun: ša, dal, fu, um.
+- **Marks.** Grammatical marks attach to the front of the word. Objects are unmarked, so order alone shows who does what.
+- **Time.** Past ma, future fe, command me. The present is unmarked. “mamalmam amara”, the child came.
+- **Plural.** Plural is marked with ri: “riduru”, birds.
+- **Negation and questions.** “Not” is rer, before the verb. A yes, no or “who” question adds šu at the start.
+- **Numbers.** Counting is in base 10: lum, šefem, afum, wa, mur, rulru, re, rel, wefa, wer, then mufu for 10.
+
+## Limits
+- Every consonant and vowel has its own letter. It is written right to left.
+- Made for a blade on wood: no curves, and no horizontal strokes, because a cut along the grain splits the plank.
+- Easiest letters to confuse: d and z; r and #0; l and #6. Mirror twins, a trap for learners: #2/#5.
+- Below about 12 pixels tall, some letters merge.
+- A syllable may close only with m, l, r. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+- script.curve was 0.8 in the genome but is expressed as 0: a blade cannot turn in wood.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> memuma ferma uša fe mefefel wafa  
+> /meˈmu.ma ˈfer.ma ˈu.ʃa fe meˈfe.fel ˈwa.fa/  
+> me-muma (COMMAND-give) ferma (stranger) uša (iron) fe (and) me-fefel (COMMAND-take) wafa (bread)
+
+**Proverb.** The old sea remembers its name.
+> mamašal lame mušar ufu  
+> /maˈma.ʃal ˈla.me ˈmu.ʃar ˈu.fu/  
+> mamašal (remember) lame (sea) mušar (old) ufu (name)
+
+**Oath.** We keep the law and the law keeps us.
+> refa mum felu fe refa felu mum  
+> /ˈre.fa mum ˈfe.lu fe ˈre.fa ˈfe.lu mum/  
+> refa (keep) mum (we) felu (law) fe (and) refa (keep) felu (law) mum (we)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> mawufa malwe wilšufu ša mamul  
+> /maˈwu.fa ˈmal.we wilˈʃu.fu ʃa ˈma.mul/  
+> maw-ufa (PAST-close) malwe (ruler) wilšufu (harbour) ša (in) mamul (winter)
+
+**Witness statement.** I saw three strangers at the gate.
+> mawum mal riferma wa ša awa  
+> /ˈma.wum mal riˈfer.ma wa ʃa ˈa.wa/  
+> ma-wum (PAST-see) mal (I) ri-ferma (PLURAL-stranger) wa (3) ša (in) awa (gate)
+
+**Warning notice.** Do not cross the bridge at night.
+> rer memafil fura ša mememal  
+> /rer meˈma.fil ˈfu.ra ʃa meˈme.mal/  
+> rer (not) me-mafil (COMMAND-cross) fura (bridge) ša (in) mememal (night)
+
+**Child’s question.** Who built the big ship?
+> šu mawamu al šufu fumša  
+> /ʃu maˈwa.mu al ˈʃu.fu ˈfum.ʃa/  
+> šu (question) maw-amu (PAST-build) al (who) šufu (ship) fumša (big)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> fewum rima lame fe memurfem amara  
+> /ˈfe.wum ˈri.ma ˈla.me fe meˈmur.fem aˈma.ra/  
+> fe-wum (FUTURE-see) rima (moon) lame (sea) fe (and) me-murfem (COMMAND-sleep) amara (child)
+
+## Places
+- Lašufu, “ship city”
+- Lamefumel, “red sea”
+- Furalame, “sea bridge”
+- Ešarlame, “sea market”
+- Awafumel, “red gate”
+- Ešararalum, “stone market”
+
+## Vocabulary
+water er · river mumwel · sea lame · mountain amar · forest šem · plain fure · desert faršu · field rewu · road ful · gate awa · bridge fura · house wil · city la · ship šufu · stone ralum · iron uša · salt efal · grain wewu · bread wafa · fire šulmar · sun fule · moon rima · star šefum · night mememal · day šuwa · winter mamul · rain rame · wind furur · hand luše · heart mude · mouth warme · child amara · mother ramim · friend ramal · stranger ferma · ruler malwe · people muwa · word aša · name ufu · law felu · horse mirfe · bird duru · fish wara · tree wema · market ešar · bell mufum · wall šefe · debt muršu · song marel · be šar · come malmam · go ramur · see wum · give muma · take fefel · hold wamde · keep refa · make mafer · speak fumam · eat mamu · know mumer · open femermu · close ufa · cross mafil · remember mamašal · fear lamafu · love wumušul · sleep murfem · build amu · big fumša · small wumel · old mušar · new mawe · good šuša · red fumel · white femur · black dušal · cold wimamur · deep zumur · long merem · quiet ama
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 59% | sign 33%, flag 3%, writing 10% |
+| market street | 31% | writing 49%, flag 10%, frieze 20%, sign 16% |
+| civic building | 3% | flag 55%, sigil 52%, gateway 59%, frieze 45%, writing 39% |
+| house front | 68% | gateway 29%, frieze 3% |
+| private room | 95% | writing 3% |
+| open country | 96% | sign 4% |
+
+## Checks
+- pass · letters are distinct: closest pair d and z, distance 0.24 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by carving
+- pass · words obey the sound rules: 120 forms tested, inflected ones included
+- pass · no two words sound alike: 103 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 11.2 to 1
+- pass · readable when small: letters stay distinct down to about 12 pixels tall
+- pass · few mirror twins: mirror pairs like b and d: #2/#5
+- pass · room for more letters: 1.9 redraws per letter to keep them distinct
+- pass · comfortable word length: 2.0 syllables per word in running text
+- pass · signs are short: the capital takes 6 written units
+- pass · recognisable from sparse cues: median 5 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 12
+- pass · not plastered everywhere: 62% of places show no identity at all
