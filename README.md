@@ -11,6 +11,8 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
     node cli.mjs build coast1.json --o out/coast1   # codex.md, SVG glyphs, samples, insignia
     node cli.mjs sweep 1000                         # failure census over random seeds
     node cli.mjs pangram demos/narama.json          # a sentence using every letter
+    node cli.mjs pace demos/narama.json             # seconds to draw each letter by hand
+    node cli.mjs set coast1.json script.pace=0.6    # aim for 0.6 seconds a letter
     node cli.mjs showcase                           # search again for the demo set
     npm run watch                                   # tests on every save
     python3 -m http.server                          # then open index.html, the workbench
@@ -24,6 +26,11 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
 
 ## Shared dials: seeds that start with `kin-`
 `random('kin-x')` first rolls four dials (angle, density, symmetry, weight) and lets them tilt the genes, so a culture looks like the work of one people: curvy scripts get a round gateway about 80% of the time, against 25% by chance. Any other seed rolls each gene on its own, exactly as before; a test pins that. The tilts are the two tables in `src/kin.js`. Grammar and colour are left alone. The result is an ordinary genome, so everything else works on it unchanged. "New culture" in the workbench rolls `kin-` seeds; type a seed without the prefix for separate rolls.
+
+## Drawing time
+`src/hand.js` estimates how long a person takes to draw a letter: it finds the quickest order for the strokes, then times lines and curves with the model from Cao and Zhai, "Modeling human performance of pen stroke gestures" (CHI 2007). In that study corners cost next to nothing by themselves, but short strokes are slow for their length. Pen lifts, dots and the letter height (8 mm) are **guesses**, and the study measured longer strokes than most of ours. The workbench lets people trace letters and compare; those timings stay in their browser.
+
+`script.pace` is the knob: seconds per letter, 0.3 to 1.2, or 0 to leave it alone. Staying distinct always beats hitting the pace. Below 0.3 letters cannot stay distinct, and above 1.2 the stroke grid is full. It is off for every seed until a person sets it, and mutation never touches it. Carving and weaving would be far slower; the estimate is for copying with a pen.
 
 ## Picks: a record of taste
 The workbench logs each batch of mutants: which were on screen, which you adopted, passed over or undid. "Copy picks" exports JSON lines. Save them as `picks/<date>.jsonl`, then:

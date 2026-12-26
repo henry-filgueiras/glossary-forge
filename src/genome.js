@@ -35,6 +35,7 @@ export const SCHEMA = [
   E('script.medium', ['carved', 'brush', 'reed', 'woven'], 'original writing medium; limits which strokes exist'),
   N('script.curve', 0, 1, .05, 'share of curved strokes, where the medium allows them'),
   N('script.strokes', 2, 4.5, .25, 'average strokes per letter'),
+  { ...N('script.pace', 0, 1.2, .1, 'seconds to draw a letter by hand; 0 leaves it to the other genes, and under .3 letters cannot stay distinct'), still: 0, hand: true },
   N('script.weight', .05, .13, .005, 'stroke thickness, in em'),
   N('script.contrast', 0, 1, .05, 'thick-to-thin variation'),
   N('script.nib', 0, 90, 5, 'pen angle in degrees (reed only)'),
@@ -109,7 +110,7 @@ const REROLL = { script: ['motif', 'skeletons', 'letters'], sound: ['inventory']
 export const GROUPS = Object.keys(REROLL);
 export function mutate(g, rng, { locks = [], rate = 2 } = {}) {
   const locked = k => locks.some(l => k === l || k.startsWith(l + '.'));
-  const genes = SCHEMA.filter(s => !locked(s.key));
+  const genes = SCHEMA.filter(s => !s.hand && !locked(s.key));
   const rolls = Object.entries(REROLL).filter(([k]) => !locks.includes(k)).flatMap(([, v]) => v);
   let out = { ...g, genes: { ...g.genes }, salts: { ...g.salts } }; const log = [];
   const n = 1 + rng.int(rate * 2);
@@ -122,10 +123,11 @@ export function mutate(g, rng, { locks = [], rate = 2 } = {}) {
   }
   return { genome: out, log };
 }
+const ROLLED = SCHEMA.filter(s => !s.hand); // `hand` genes are only ever set by a person
 export function distance(a, b) {
   let d = 0;
-  for (const s of SCHEMA) { const x = a.genes[s.key], y = b.genes[s.key]; d += s.kind === 'enum' ? +(x !== y) : Math.abs(x - y) / (s.max - s.min); }
-  return d / SCHEMA.length;
+  for (const s of ROLLED) { const x = a.genes[s.key], y = b.genes[s.key]; d += s.kind === 'enum' ? +(x !== y) : Math.abs(x - y) / (s.max - s.min); }
+  return d / ROLLED.length;
 }
 // Genes that contradict each other are resolved here, in the open, and reported.
 export function express(g) {

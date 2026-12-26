@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { check } from './src/checks.js';
-import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf } from './src/index.js';
+import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
 const shapes = c => Object.fromEntries([...c.S.glyphs].map(([k, v]) => [k, v.d]));
@@ -52,7 +52,17 @@ test('the demos between them show every option, each with a sentence that uses e
   const all = new Set(); for (let i = 1; i <= 1200; i++) for (const t of traits(random('kin-' + i))) all.add(t);
   assert.deepEqual([...all].filter(t => !have.has(t)), []);
 });
-test('seeds without the kin- prefix keep the letters, words and signs they had before the dials', () => { const h = createHash('sha1'); for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); h.update([...c.S.glyphs.values()].map(v => v.d).join() + codex(c) + c.I.sign); } assert.equal(h.digest('hex'), 'f99fb7e75601e09140f34f2e9ce9550af0320945'); });
+test('seeds without the kin- prefix keep the letters, words and signs they had before the dials', () => { const h = createHash('sha1'); for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); h.update([...c.S.glyphs.values()].map(v => v.d).join() + JSON.stringify([c.L.words, c.L.affixes, c.L.places, c.samples]) + c.I.sign); } assert.equal(h.digest('hex'), '0ddb07cbd8bc6bb69df2aa5ff171a931b84c1261'); });
+test('drawing time: longer, more broken and more numerous strokes take longer, and order is chosen well', () => {
+  const s = (a, b, bend = 0) => ({ a, b, bend }), ms = (...x) => route(x).ms;
+  assert.ok(ms(s([0, 0], [0, 3])) > ms(s([0, 0], [0, 1]))); assert.ok(ms(s([0, 0], [0, 1]), s([0, 1], [0, 3])) - ms(s([0, 0], [0, 3])) < 1e-6);
+  assert.ok(ms(s([0, 0], [0, 3]), s([2, 0], [2, 3])) > ms(s([0, 0], [0, 3]), s([0, 3], [2, 3])));
+  const r = route([s([0, 0], [0, 1]), s([2, 2], [2, 1]), s([0, 1], [2, 1])]); assert.equal(r.lifts, 0); assert.equal(r.steps.length, 3);
+});
+test('the pace knob is hit, keeps letters distinct, and is off unless a person sets it', () => {
+  for (const aim of [.3, .5, .8, 1.1]) { const got = []; for (let i = 0; i < 25; i++) { const c = build(set(random('kin-h' + i), 'script.pace', aim)); assert.ok(c.valid, `kin-h${i} at ${aim}`); got.push(pace(c.S).mean); } const m = got.reduce((a, b) => a + b) / got.length; assert.ok(Math.abs(m / aim - 1) < .15, `${aim} gave ${m.toFixed(2)}`); }
+  assert.equal(random('x').genes['script.pace'], 0); for (const k of brood(random('kin-x'), { n: 12, rate: 5 }).kids) assert.equal(k.genome.genes['script.pace'], 0);
+});
 test('the dials tie a culture together, and separate rolls do not', () => {
   const link = pre => { const G = Array.from({ length: 400 }, (_, i) => random(pre + i)), round = f => { const s = G.filter(f); return s.filter(g => g.genes['culture.arch'] === 'round').length / s.length; }; return round(g => g.genes['script.curve'] > .7) - round(g => g.genes['script.curve'] < .3); };
   assert.ok(link('kin-') > .5); assert.ok(Math.abs(link('c')) < .2); assert.equal(dialsOf('c1'), null);

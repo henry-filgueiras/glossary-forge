@@ -1,5 +1,6 @@
 // Letters are strokes on a 3 x 4 node grid. The medium decides which strokes are legal.
 import { stream } from './genome.js';
+import { route } from './hand.js';
 const COLS = 3, ROWS = 4, U = .3; // grid step in em
 export const EM_H = (ROWS - 1) * U;
 export const MIN_DIST = .24;
@@ -118,20 +119,29 @@ export const dist = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) d 
 export const itemName = (id, kind) => kind === 'carrier' ? 'carrier' : kind === 'digit' ? 'digit' + id.slice(1) : kind === 'mark' ? 'mark:' + id : id; // the X in reroll letters:X
 export function makeScript(g, p, inv) {
   const medium = p['script.medium'], motif = makeMotif(g, p), glyphs = new Map(), pool = [], markPool = [];
-  const n = k => Math.max(1, Math.round(p['script.strokes'] + k));
+  // With a pace set, it decides how many strokes a letter gets. Around a quarter of a second each, pen lifts included.
+  const aim = p['script.pace'] * 1000, want = aim ? Math.min(6, aim / (aim > 700 ? 235 : 270)) : p['script.strokes'], n = k => Math.max(1, Math.round(want + k));
   // Letters the user has redrawn are placed last, so they work around the others and not the reverse.
   const queue = [], redrawn = q => g.salts['letters:' + itemName(q[0], q[1])] ? 1 : 0;
   const add = (...a) => queue.push(a);
   const place = (id, kind, make, extra = {}, P = pool) => {
     let best, bd = -1, tries = 0;
-    for (; tries < 220; tries++) {
+    if (aim && P === pool) { // clear enough comes first, then as close to the pace as can be found
+      let off = Infinity;
+      for (; tries < 260 && off > .08 + tries * .002; tries++) {
+        const st = make(tries); if (!st.length || st.length > 9) continue;
+        const ra = raster(st), d = Math.min(1, ...P.map(q => dist(q.ra, ra)));
+        if (d < MIN_DIST) { if (off === Infinity && d > bd) { bd = d; best = { st, ra }; } continue; }
+        const o = Math.abs(route(st).ms / aim - 1); if (o < off) { off = o; bd = d; best = { st, ra }; }
+      }
+    } else for (; tries < 220; tries++) {
       const st = make(tries), ra = raster(st), d = Math.min(1, ...P.map(q => dist(q.ra, ra)));
       if (st.length && d > bd) { bd = d; best = { st, ra }; }
       if (st.length && d >= MIN_DIST) break;
     }
     P.push({ id, ra: best.ra }); glyphs.set(id, { id, kind, strokes: best.st, tries, ...extra });
   };
-  const free = (id, k) => t => letter(keyed(g, 'letters', id, t), t > 12 ? { ...p, 'script.motif': p['script.motif'] * Math.max(0, 1 - (t - 12) / 20) } : p, motif, n(k) + (t > 30) + (t > 90)); // motif yields when it crowds letters together
+  const free = (id, k) => t => letter(keyed(g, 'letters', id, t), t > 12 ? { ...p, 'script.motif': p['script.motif'] * Math.max(0, 1 - (t - 12) / 20) } : p, motif, aim ? Math.max(1, n(k) + (t < 6 ? 0 : t % 3 - 1) + (t > 60 ? t % 2 : 0) + (t > 140 ? t % 3 : 0)) : n(k) + (t > 30) + (t > 90)); // motif yields when it crowds letters together
   // Related sounds share a skeleton (place) and an added stroke (manner), as often as coherence says.
   const skel = {}, skeleton = pl => skel[pl] ||= letter(keyed(g, 'skeletons', pl, 0), p, motif, n(-1));
   for (const c of inv.consonants) {

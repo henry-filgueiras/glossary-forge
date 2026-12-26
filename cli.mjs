@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { build, random, set, reroll, brood, evolve, codex, normalise, picks, showcase, pangram, dialsOf, describe } from './src/index.js';
+import { build, random, set, reroll, brood, evolve, codex, normalise, picks, showcase, pangram, dialsOf, describe, pace, lineTime, encode } from './src/index.js';
 const [cmd, ...rest] = process.argv.slice(2), opt = {}, pos = [];
 for (let i = 0; i < rest.length; i++) rest[i].startsWith('--') ? (opt[rest[i].slice(2)] = rest[++i]) : pos.push(rest[i]);
 const load = f => normalise(JSON.parse(readFileSync(f, 'utf8'))), save = (f, g) => writeFileSync(f, JSON.stringify(g, null, 1) + '\n'), locks = (opt.lock || '').split(',').filter(Boolean);
@@ -29,6 +29,10 @@ const cmds = {
     console.log(`${s.shown} of ${s.total} options shown${s.missing.length ? '; missing ' + s.missing.join(', ') : ''}. Look at every emblem before publishing.`);
   },
   pangram() { const P = pangram(build(load(need(pos[0])), { checks: false }).L); console.log(P.words.map(w => w.f).join(' ')); console.log(P.en); console.log(P.missing.length ? `misses ${P.missing.join(', ')} of ${P.letters} letters` : `uses all ${P.letters} letters`); },
+  pace() { // how long each letter takes to draw by hand; set it with: forge set F script.pace=0.6
+    const c = build(load(need(pos[0])), { checks: false }), h = pace(c.S), P = pangram(c.L), cells = P.words.map(w => encode(c.S, c.L, w.f, { pointed: true }));
+    for (const q of h.letters) console.log(`  ${q.s.toFixed(2)} s  ${q.id}`); console.log(`average ${h.mean.toFixed(2)} s a letter; ${lineTime(c.S, cells).toFixed(0)} s to write “${P.en}”`);
+  },
   picks() {
     if (!pos.length) { console.error('usage: forge picks FILE…'); process.exit(2); }
     const s = picks.summarise(picks.parse(pos.map(f => readFileSync(f, 'utf8')).join('\n'))); console.log(`${s.batches} batches: ${s.adopted} adopted, ${s.passed} passed over, ${s.undone} undone, ${s.unseen} never on screen`);
@@ -37,4 +41,4 @@ const cmds = {
   },
   sweep() { const n = +(pos[0] || 200), t = performance.now(), bad = {}; let ok = 0, sc = []; for (let i = 0; i < n; i++) { const c = build(random('s' + i)); if (c.valid) ok++; sc.push(c.score); for (const x of c.checks) if (!x.ok) (bad[x.id] ||= []).push('s' + i); } const ms = (performance.now() - t) / n; sc.sort((a, b) => a - b); console.log(`${ok}/${n} valid  median score ${sc[n >> 1].toFixed(3)}  ${ms.toFixed(1)} ms each`); for (const [k, v] of Object.entries(bad).sort((a, b) => b[1].length - a[1].length)) console.log(`  ${String(v.length).padStart(4)}  ${k}  e.g. ${v.slice(0, 4).join(' ')}`); process.exitCode = ok === n ? 0 : 1; },
 };
-if (!cmds[cmd]) console.log('forge new [seed] | set F gene=value… | reroll F letters:k… | check F | build F [-- o DIR] | brood F [--n 8 --rate 2 --lock script,sound] | evolve F [--gens 6 --pop 6 --lock …] | pangram F | showcase [--n 8] | picks F… | sweep [N]'.replace('-- o', '--o')); else cmds[cmd]();
+if (!cmds[cmd]) console.log('forge new [seed] | set F gene=value… | reroll F letters:k… | check F | build F [-- o DIR] | brood F [--n 8 --rate 2 --lock script,sound] | evolve F [--gens 6 --pop 6 --lock …] | pangram F | pace F | showcase [--n 8] | picks F… | sweep [N]'.replace('-- o', '--o')); else cmds[cmd]();
