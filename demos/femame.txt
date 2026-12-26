@@ -1,0 +1,122 @@
+# Femame
+“ship people” · seed kin-990 · score 0.79 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| t | t | t in stop |
+| d | d | d in dog |
+| m | m | m in man |
+| n | n | n in no |
+| f | f | f in fan |
+| v | v | v in van |
+| z | z | z in zoo |
+| š | ʃ | sh in ship |
+| l | l | l in let |
+| y | j | y in yes |
+| w | w | w in wet |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| o | o | o in more |
+| u | u | oo in food |
+| ë | ə | a in about |
+
+Stress falls on the last syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, object, verb: “po fupu pli dolela”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come after the noun: “lofa šima”, old city; “ëdë edu vi”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand after the noun: lo, lu, më, lë.
+- **Marks.** Grammatical marks are separate short words that follow the word they modify. Objects take pli.
+- **Time.** Past du, future ya, command fë. The present is unmarked. “fëpa lele du”, the child came.
+- **Plural.** Plural is marked with ve: “laludë ve”, birds.
+- **Negation and questions.** “Not” is no, before the verb. A yes, no or “who” question adds da at the end.
+- **Numbers.** Counting is in base 8: fen, zuma, pu, nadom, mozo, ne, mafu, zefa, then meme for 8.
+
+## Limits
+- Sounds are stacked into one square per syllable: opening consonant left, vowel right, closing consonant below. It is written left to right.
+- Made for a broad pen held at 55 degrees: thickness depends on direction.
+- Easiest letters to confuse: f and w; p and f; #2 and #4. Mirror twins, a trap for learners: p/e, o/∅, u/#0, a/#7.
+- Below about 14 pixels tall, some letters merge.
+- A syllable may close only with m, n, l. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> lono le pli šeplu fë la vëfe pli pavon fë  
+> /loˈno le pli ʃeˈplu fə la vəˈfe pli paˈvon fə/  
+> lono (stranger) le (iron) pli (OBJECT) šeplu (give) fë (COMMAND) la (and) vëfe (bread) pli (OBJECT) pavon (take) fë (COMMAND)
+
+**Proverb.** The old sea remembers its name.
+> metim šima nazozun pli lëfame  
+> /meˈtim ʃiˈma na.zoˈzun pli lə.faˈme/  
+> metim (sea) šima (old) nazozun (name) pli (OBJECT) lëfame (remember)
+
+**Oath.** We keep the law and the law keeps us.
+> po fupu pli dolela la fupu po pli dolela  
+> /po fuˈpu pli do.leˈla la fuˈpu po pli do.leˈla/  
+> po (we) fupu (law) pli (OBJECT) dolela (keep) la (and) fupu (law) po (we) pli (OBJECT) dolela (keep)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> lelpi plodume pli opi lo pama du  
+> /lelˈpi plo.duˈme pli oˈpi lo paˈma du/  
+> lelpi (ruler) plodume (harbour) pli (OBJECT) opi (winter) lo (in) pama (close) du (PAST)
+
+**Witness statement.** I saw three strangers at the gate.
+> pe lono ve pli nadom lafil lo lul du  
+> /pe loˈno ve pli naˈdom laˈfil lo lul du/  
+> pe (I) lono (stranger) ve (PLURAL) pli (OBJECT) nadom (3) lafil (gate) lo (in) lul (see) du (PAST)
+
+**Warning notice.** Do not cross the bridge at night.
+> alo pli yëdalu lo no lide fë  
+> /aˈlo pli jə.daˈlu lo no liˈde fə/  
+> alo (bridge) pli (OBJECT) yëdalu (night) lo (in) no (not) lide (cross) fë (COMMAND)
+
+**Child’s question.** Who built the big ship?
+> mo me pli zëna todolo du da  
+> /mo me pli zəˈna to.doˈlo du da/  
+> mo (who) me (ship) pli (OBJECT) zëna (big) todolo (build) du (PAST) da (question)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> lulapë metim pli lul ya la fëpa yimdu fë  
+> /lu.laˈpə meˈtim pli lul ja la fəˈpa jimˈdu fə/  
+> lulapë (moon) metim (sea) pli (OBJECT) lul (see) ya (FUTURE) la (and) fëpa (child) yimdu (sleep) fë (COMMAND)
+
+## Places
+- Lofamadu, “red city”
+- Alošima, “old bridge”
+- Alome, “ship bridge”
+- Plodumetim, “sea house”
+- Metimame, “ship sea”
+- Lofame, “ship city”
+
+## Vocabulary
+water wëfu · river luli · sea metim · mountain nanël · forest lavu · plain lala · desert pela · field mufi · road pala · gate lafil · bridge alo · house plodu · city lofa · ship me · stone loto · iron le · salt mu · grain mifeda · bread vëfe · fire olë · sun papama · moon lulapë · star vepla · night yëdalu · day azema · winter opi · rain yawiza · wind mošoden · hand ëdë · heart foda · mouth uwa · child fëpa · mother edu · friend wala · stranger lono · ruler lelpi · people fema · word temun · name nazozun · law fupu · horse šafëfol · bird laludë · fish azëpa · tree mëfuto · market nane · bell favuša · wall napa · debt pafe · song molël · be lota · come lele · go amem · see lul · give šeplu · take pavon · hold fa · keep dolela · make memul · speak mazë · eat šëli · know wefa · open nëme · close pama · cross lide · remember lëfame · fear tëfu · love dozëna · sleep yimdu · build todolo · big zëna · small opo · old šima · new pla · good pelo · red madu · white pëpo · black lonun · cold nanmofe · deep naza · long mewa · quiet vadedë
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 77% | sign 18%, writing 5% |
+| market street | 57% | writing 26%, flag 5%, frieze 11%, sign 9% |
+| civic building | 21% | flag 30%, sigil 28%, gateway 32%, frieze 24%, writing 21% |
+| house front | 76% | gateway 16%, frieze 7%, sigil 2% |
+| private room | 84% | writing 7%, frieze 5%, sigil 3% |
+| open country | 98% | sign 2% |
+
+## Checks
+- pass · letters are distinct: closest pair f and w, distance 0.24 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by reed
+- pass · words obey the sound rules: 114 forms tested, inflected ones included
+- pass · no two words sound alike: 101 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 10.6 to 1
+- pass · readable when small: letters stay distinct down to about 14 pixels tall
+- weak · few mirror twins: mirror pairs like b and d: p/e, o/∅, u/#0, a/#7
+- pass · room for more letters: 1.9 redraws per letter to keep them distinct
+- pass · comfortable word length: 1.6 syllables per word in running text
+- pass · signs are short: the capital takes 4 written units
+- pass · recognisable from sparse cues: median 5 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 12
+- pass · not plastered everywhere: 72% of places show no identity at all

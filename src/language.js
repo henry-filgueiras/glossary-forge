@@ -27,16 +27,19 @@ const AFFIX = ['past', 'future', 'command', 'object', 'to', 'in', 'of', 'plural'
 const COMPOUND = { harbour: ['ship', 'house'], school: ['word', 'house'], capital: ['ruler', 'city'], winterroad: ['winter', 'road'], tollgate: ['debt', 'gate'], lighthouse: ['fire', 'wall'] };
 export const BIOMES = { coast: ['sea', 'ship', 'fish'], river: ['river', 'bridge', 'fish'], mountain: ['mountain', 'stone', 'horse'], steppe: ['plain', 'horse', 'grain'], forest: ['forest', 'tree', 'bird'], desert: ['desert', 'star', 'salt'] };
 
+// How far back each sound is made. sound.throat multiplies its chances; at 0.5 the factor is exactly 1.
+const DEPTH = { throat: 1, back: .8, ridge: 0, tongue: -.2, lip: -.7 };
 export function makeLanguage(g, p) {
+  const weigh = c => c.weight * Math.exp((p['sound.throat'] - .5) * 3.2 * (c.manner === 'trill' ? .6 : c.id === 'h' ? 0 : c.manner === 'glide' || c.manner === 'liquid' ? -.8 : DEPTH[c.place]));
   // inventory: each sound has a fixed score, so changing the count only adds or removes at the margin
   const ir = c => stream({ ...g, seed: g.seed + '|snd|' + c.id }, 'inventory');
-  const consonants = CONSONANTS.filter(c => p['sound.voicing'] === 'yes' || !c.voiced).map(c => ({ ...c, s: Math.pow(ir(c).f(), 1 / c.weight) })).sort((a, b) => b.s - a.s).slice(0, p['sound.consonants']);
+  const consonants = CONSONANTS.filter(c => p['sound.voicing'] === 'yes' || !c.voiced).map(c => ({ ...c, s: Math.pow(ir(c).f(), 1 / weigh(c)) })).sort((a, b) => b.s - a.s).slice(0, p['sound.consonants']);
   const need = (test, id) => { if (!consonants.some(test)) consonants[consonants.length - 1] = { ...CONSONANTS.find(c => c.id === id), s: 1 }; };
   need(c => STOPS.includes(c.manner), 't'); need(c => SONOR.includes(c.manner), 'n');
   consonants.sort((a, b) => CONSONANTS.findIndex(c => c.id === a.id) - CONSONANTS.findIndex(c => c.id === b.id));
   const vowels = [...VSETS[p['sound.vowels']]].map(v => VOWELS[v]), vset = new Set(vowels.map(v => v.id)), by = Object.fromEntries(consonants.map(c => [c.id, c]));
   const freq = id => { const r = stream({ ...g, seed: g.seed + '|frq|' + id }, 'inventory'); return .25 + r.f() ** 2 * 2; };
-  const cw = consonants.map(c => freq(c.id) * Math.sqrt(c.weight)), vw = vowels.map(v => v.id === 'a' ? 2.2 : freq(v.id));
+  const cw = consonants.map(c => freq(c.id) * Math.sqrt(weigh(c))), vw = vowels.map(v => v.id === 'a' ? 2.2 : freq(v.id));
   const codas = consonants.filter(c => p['sound.codaset'] === 'any' ? c.manner !== 'glide' && c.id !== 'h' : SONOR.includes(c.manner));
   const liquids = consonants.filter(c => c.manner === 'liquid' || c.manner === 'trill'), codaOk = new Set(p['sound.coda'] > 0 ? codas.map(c => c.id) : []);
   const clusterOk = (a, b) => p['sound.clusters'] > 0 && by[a]?.manner === 'stop' && ['liquid', 'trill'].includes(by[b]?.manner) && !(by[a].place === 'ridge' && b === 'l');

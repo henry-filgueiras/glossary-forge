@@ -1,0 +1,123 @@
+# Narama
+“stone people” · seed kin-152 · score 0.92 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| b | b | b in bed |
+| t | t | t in stop |
+| k | k | k in sky |
+| ʼ | ʔ | the catch in uh-oh |
+| m | m | m in man |
+| n | n | n in no |
+| þ | θ | th in thin |
+| s | s | s in sun |
+| š | ʃ | sh in ship |
+| č | tʃ | ch in church |
+| l | l | l in let |
+| r | r | rolled r in Spanish perro |
+| y | j | y in yes |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| o | o | o in more |
+| u | u | oo in food |
+
+Stress falls on the last syllable.
+
+## Grammar
+- **Word order.** Sentences run verb, subject, object: “kumso na neye”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come before the noun: “yalma či”, old city; “mital ti sininim”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand after the noun: trel, sa, ma, čem.
+- **Marks.** Grammatical marks are separate short words that follow the word they modify. Objects are unmarked, so order alone shows who does what.
+- **Time.** Past ne, future ba, command to. The present is unmarked. “þuyi ne tetrim”, the child came.
+- **Plural.** Plural is marked with be: “pamimya be”, birds.
+- **Negation and questions.** “Not” is ni, before the verb. A yes, no or “who” question adds te at the start.
+- **Numbers.** Counting is in base 10: nu, nita, mu, yu, čamni, nimi, lemom, ayi, nerma, blir, then asa for 10.
+
+## Limits
+- Letters are consonants with a built-in “a”. Marks change the vowel; one special mark silences it. It is written right to left.
+- Made for a brush: strokes start heavy and thin out, so very small text fills in.
+- Easiest letters to confuse: b and n; ∅ and #8; t and l. Mirror twins, a trap for learners: k/#0.
+- Below about 14 pixels tall, some letters merge.
+- A syllable may close only with m, n, l, r. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> nerʼan to atamre čikel tem ye to apitam  
+> /nerˈʔan to a.tamˈre tʃiˈkel tem je to a.piˈtam/  
+> nerʼan (give) to (COMMAND) atamre (stranger) čikel (iron) tem (and) ye (take) to (COMMAND) apitam (bread)
+
+**Proverb.** The old mountain remembers its name.
+> pantem yalma meni surku  
+> /panˈtem jalˈma meˈni surˈku/  
+> pantem (remember) yalma (old) meni (mountain) surku (name)
+
+**Oath.** We keep the law and the law keeps us.
+> kumso na neye tem kumso neye na  
+> /kumˈso na neˈje tem kumˈso neˈje na/  
+> kumso (keep) na (we) neye (law) tem (and) kumso (keep) neye (law) na (we)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> mepril ne yutun keyaþu yešu trel  
+> /meˈpril ne juˈtun ke.jaˈθu jeˈʃu trel/  
+> mepril (close) ne (PAST) yutun (ruler) keyaþu (harbour) yešu (winter) trel (in)
+
+**Witness statement.** I saw three strangers at the gate.
+> nilčam ne pe yu atamre be porka trel  
+> /nilˈtʃam ne pe ju a.tamˈre be porˈka trel/  
+> nilčam (see) ne (PAST) pe (I) yu (3) atamre (stranger) be (PLURAL) porka (gate) trel (in)
+
+**Warning notice.** Do not cross the bridge at night.
+> ni muti to yani ranan trel  
+> /ni muˈti to jaˈni raˈnan trel/  
+> ni (not) muti (cross) to (COMMAND) yani (bridge) ranan (night) trel (in)
+
+**Child’s question.** Who built the big wall?
+> te tati ne yi nite epli  
+> /te taˈti ne ji niˈte eˈpli/  
+> te (question) tati (build) ne (PAST) yi (who) nite (big) epli (wall)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> nilčam ba čanoya yayil tem nana to tetrim  
+> /nilˈtʃam ba tʃa.noˈja jaˈjil tem naˈna to teˈtrim/  
+> nilčam (see) ba (FUTURE) čanoya (moon) yayil (sea) tem (and) nana (sleep) to (COMMAND) tetrim (child)
+
+## Places
+- Mamnarirči, “horse city”
+- Mamnarirniyel, “horse market”
+- Narporka, “stone gate”
+- Naryani, “stone bridge”
+- Ninimeni, “red mountain”
+- Yalmači, “old city”
+
+## Vocabulary
+water miče · river pečil · sea yayil · mountain meni · forest anar · plain bakre · desert ano · field yuto · road nampe · gate porka · bridge yani · house yaþu · city či · ship ke · stone nar · iron čikel · salt seya · grain čima · bread apitam · fire teyiʼa · sun yeltan · moon čanoya · star tuʼa · night ranan · day kinača · winter yešu · rain muyaya · wind nitan · hand sininim · heart kikum · mouth tama · child tetrim · mother mital · friend maya · stranger atamre · ruler yutun · people ama · word priye · name surku · law neye · horse mamnarir · bird pamimya · fish sase · tree yamam · market niyel · bell sečoltan · wall epli · debt niʼim · song čata · be čenmu · come þuyi · go nenba · see nilčam · give nerʼan · take ye · hold ebi · keep kumso · make pena · speak tronþeni · eat pamanun · know atasa · open kopru · close mepril · cross muti · remember pantem · fear mutemre · love prarke · sleep nana · build tati · big nite · small nelča · old yalma · new eye · good triye · red nini · white čanike · black nanem · cold elču · deep yasata · long ranþor · quiet yiyil
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 71% | sign 23%, flag 2%, writing 7% |
+| market street | 47% | writing 34%, flag 7%, frieze 14%, sign 11% |
+| civic building | 12% | flag 38%, sigil 36%, gateway 41%, frieze 32%, writing 27% |
+| house front | 75% | gateway 20%, frieze 5% |
+| private room | 89% | writing 5%, frieze 4%, sigil 2% |
+| open country | 97% | sign 3% |
+
+## Checks
+- pass · letters are distinct: closest pair b and n, distance 0.25 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by brush
+- pass · words obey the sound rules: 115 forms tested, inflected ones included
+- pass · no two words sound alike: 103 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 10.2 to 1
+- pass · readable when small: letters stay distinct down to about 14 pixels tall
+- pass · few mirror twins: mirror pairs like b and d: k/#0
+- pass · room for more letters: 0.4 redraws per letter to keep them distinct
+- pass · comfortable word length: 1.7 syllables per word in running text
+- pass · signs are short: the capital takes 6 written units
+- pass · recognisable from sparse cues: median 4 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 12
+- pass · not plastered everywhere: 68% of places show no identity at all

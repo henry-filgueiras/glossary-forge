@@ -1,0 +1,127 @@
+# Wizešemiš
+“fish people” · seed kin-360 · score 0.94 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| t | t | t in stop |
+| k | k | k in sky |
+| g | ɡ | g in go |
+| m | m | m in man |
+| n | n | n in no |
+| v | v | v in van |
+| đ | ð | th in this |
+| s | s | s in sun |
+| z | z | z in zoo |
+| š | ʃ | sh in ship |
+| h | h | h in hat |
+| č | tʃ | ch in church |
+| r | r | rolled r in Spanish perro |
+| y | j | y in yes |
+| w | w | w in wet |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| o | o | o in more |
+| u | u | oo in food |
+
+Stress falls on the second-to-last syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, object, verb: “ke sizasač suyasu”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come before the noun: “yasi peseč”, old city; “hapečep sakag”, mother’s hand.
+- **Place words.** “To” and “in” are noun prefixes (vu, se). “From” and “with” are separate words placed before the noun.
+- **Marks.** Grammatical marks attach to the front of the word. Objects take si.
+- **Time.** Past sa, future za, command ya. The present is unmarked. “mere hosayu”, the child came.
+- **Evidence.** Every past statement says how the speaker knows: he for things seen, pra for things heard. Leaving it off is an error.
+- **Plural.** Nouns have no plural. Numbers and context do the work.
+- **Negation and questions.** “Not” is ču, before the verb. A yes, no or “who” question adds eč at the end.
+- **Numbers.** Counting is in base 12: pi, zišep, za, ni, nu, guv, zi, zušu, čađ, čat, zap, prasu, then šođor for 12.
+- **Vowel harmony.** Front vowels (e, i, ü, ö) and back vowels (o, u, ë) never share a word. Marks change their vowel to match.
+
+## Limits
+- Letters are consonants with a built-in “a”. Marks change the vowel; one special mark silences it. It is written top to bottom, columns running right to left.
+- Made for a brush: strokes start heavy and thin out, so very small text fills in.
+- Easiest letters to confuse: t and s; #9 and #10; h and #2.
+- Below about 14 pixels tall, some letters merge.
+- A syllable may close only with p, t, k, g, m, n, v, đ, s, z, š, č, r. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> šogu siwa yakritna sop sizigrami yasiđe  
+> /ˈʃo.ɡu ˈsi.wa jaˈkrit.na sop si.ziˈɡra.mi jaˈsi.ðe/  
+> šogu (stranger) si-wa (OBJECT-iron) ya-kritna (COMMAND-give) sop (and) si-zigrami (OBJECT-bread) ya-siđe (COMMAND-take)
+
+**Proverb.** The old river remembers its name.
+> yasi ziya sisanam mičar  
+> /ˈja.si ˈzi.ja siˈsa.nam ˈmi.tʃar/  
+> yasi (old) ziya (river) si-sanam (OBJECT-name) mičar (remember)
+
+**Oath.** We keep the law and the law keeps us.
+> ke sizasač suyasu sop zasač sike suyasu  
+> /ke siˈza.satʃ suˈja.su sop ˈza.satʃ ˈsi.ke suˈja.su/  
+> ke (we) si-zasač (OBJECT-law) suyasu (keep) sop (and) zasač (law) si-ke (OBJECT-we) suyasu (keep)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> nera sisečihi sewitmi prasasičin  
+> /ˈne.ra si.seˈtʃi.hi seˈwit.mi pra.saˈsi.tʃin/  
+> nera (ruler) si-sečihi (OBJECT-harbour) se-witmi (IN-winter) pra-sa-sičin (REPORTED-PAST-close)
+
+**Witness statement.** I saw three strangers at the gate.
+> riš ni sušogu seyahar hosasom  
+> /riʃ ni suˈʃo.ɡu seˈja.har hoˈsa.som/  
+> riš (I) ni (3) su-šogu (OBJECT-stranger) se-yahar (IN-gate) ho-sa-som (WITNESSED-PAST-see)
+
+**Warning notice.** Do not cross the bridge at night.
+> suyunzap sesešsez ču yaseva  
+> /suˈjun.zap seˈseʃ.sez tʃu jaˈse.va/  
+> su-yunzap (OBJECT-bridge) se-sešsez (IN-night) ču (not) ya-seva (COMMAND-cross)
+
+**Child’s question.** Who built the big bridge?
+> ki heđ suyunzap prasawire eč  
+> /ki heð suˈjun.zap pra.saˈwi.re etʃ/  
+> ki (who) heđ (big) su-yunzap (OBJECT-bridge) pra-sa-wire (REPORTED-PAST-build) eč (question)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> wađmeš sise zasom sop mere yayuvun  
+> /ˈwað.meʃ ˈsi.se ˈza.som sop ˈme.re jaˈju.vun/  
+> wađmeš (moon) si-se (OBJECT-sea) za-som (FUTURE-see) sop (and) mere (child) ya-yuvun (COMMAND-sleep)
+
+## Places
+- Visepeseč, “white city”
+- Yasiyahar, “old gate”
+- Đawakziya, “new river”
+- Wizepeseč, “fish city”
+- Ziyapeseč, “river city”
+- Ziyahi, “river house”
+
+## Vocabulary
+water sakrup · river ziya · sea se · mountain šikram · forest sapig · plain gave · desert čuša · field hovu · road mađziš · gate yahar · bridge yunzap · house hi · city peseč · ship seči · stone tiv · iron wa · salt siz · grain yephe · bread zigrami · fire kiwek · sun ašawa · moon wađmeš · star mizeya · night sešsez · day huzozas · winter witmi · rain kusamsuš · wind zaša · hand sakag · heart sačor · mouth vešma · child mere · mother pečep · friend reha · stranger šogu · ruler nera · people šomuš · word sitiya · name sanam · law zasač · horse gehe · bird zase · fish wize · tree mesesi · market gisere · bell murso · wall resav · debt seyiz · song zirseg · be ha · come yu · go začwi · see som · give kritna · take siđe · hold sa · keep suyasu · make yasanip · speak vitzi · eat ečkaz · know takam · open mami · close sičin · cross seva · remember mičar · fear orsaz · love sigeva · sleep yuvun · build wire · big heđ · small tiyi · old yasi · new đawak · good ivešav · red avso · white vise · black usa · cold womo · deep sahap · long šase · quiet zočsam
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 45% | sign 45%, flag 5%, writing 14% |
+| market street | 16% | writing 68%, flag 14%, frieze 27%, sign 23% |
+| civic building | 0% | flag 77%, sigil 72%, gateway 81%, frieze 63%, writing 54% |
+| house front | 48% | gateway 41%, frieze 15%, sigil 5% |
+| private room | 70% | writing 15%, frieze 10%, sigil 6% |
+| open country | 95% | sign 5% |
+
+## Checks
+- pass · letters are distinct: closest pair t and s, distance 0.25 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by brush
+- pass · words obey the sound rules: 132 forms tested, inflected ones included
+- pass · no two words sound alike: 105 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 11.3 to 1
+- pass · readable when small: letters stay distinct down to about 14 pixels tall
+- pass · few mirror twins: no letter is another one reversed
+- pass · room for more letters: 5.0 redraws per letter to keep them distinct
+- pass · comfortable word length: 2.3 syllables per word in running text
+- pass · signs are short: the capital takes 5 written units
+- pass · recognisable from sparse cues: median 3 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 6
+- pass · not plastered everywhere: 46% of places show no identity at all

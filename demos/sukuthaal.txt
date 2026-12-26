@@ -1,0 +1,130 @@
+# Sukuþaʼal
+“horse people” · seed kin-232 · score 0.96 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| b | b | b in bed |
+| t | t | t in stop |
+| k | k | k in sky |
+| g | ɡ | g in go |
+| ʼ | ʔ | the catch in uh-oh |
+| m | m | m in man |
+| n | n | n in no |
+| þ | θ | th in thin |
+| đ | ð | th in this |
+| s | s | s in sun |
+| š | ʃ | sh in ship |
+| ž | ʒ | s in measure |
+| x | x | ch in Scottish loch |
+| č | tʃ | ch in church |
+| l | l | l in let |
+| r | r | rolled r in Spanish perro |
+| y | j | y in yes |
+| w | w | w in wet |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| o | o | o in more |
+| u | u | oo in food |
+
+Stress falls on the first syllable.
+
+## Grammar
+- **Word order.** Sentences run verb, object, subject: “šeža ribþeri su”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come before the noun: “šaseč roþa”, old city; “šarušbu xatšo”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand after the noun: eþ, šaʼ, saž, ru.
+- **Marks.** Grammatical marks attach to the end of the word. Objects take ri.
+- **Time.** Past ra, future bi, command ča. The present is unmarked. “lunera lape”, the child came.
+- **Plural.** Nouns have no plural. Numbers and context do the work.
+- **Negation and questions.** “Not” is đen, before the verb. A yes, no or “who” question adds čeđ at the start.
+- **Numbers.** Counting is in base 6: paʼax, lip, salu, luni, sap, ak, then larag for 6.
+
+## Limits
+- Letters are consonants. Vowels are left out in ordinary writing and added as marks only for teaching. It is written left to right.
+- Made for a brush: strokes start heavy and thin out, so very small text fills in.
+- Easiest letters to confuse: ʼ and #5; b and s; g and w.
+- Below about 14 pixels tall, some letters merge.
+- Unmarked spelling is ambiguous. ru and ri; lune and luni; lape and lip are written the same.
+- A syllable may close only with p, b, t, k, g, ʼ, m, n, þ, đ, s, š, ž, x, č, l, r. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> ʼabaʼča luri þape na pusažča tasđuri  
+> /ˈʔa.baʔ.tʃa ˈlu.ri ˈθa.pe na ˈpu.saʒ.tʃa ˈtas.ðu.ri/  
+> ʼabaʼ-ča (give-COMMAND) lu-ri (iron-OBJECT) þape (stranger) na (and) pusaž-ča (take-COMMAND) tasđu-ri (bread-OBJECT)
+
+**Proverb.** The old mountain remembers its name.
+> ʼumri čakuri šaseč žeru  
+> /ˈʔum.ri ˈtʃa.ku.ri ˈʃa.setʃ ˈʒe.ru/  
+> ʼumri (remember) čaku-ri (name-OBJECT) šaseč (old) žeru (mountain)
+
+**Oath.** We keep the law and the law keeps us.
+> šeža ribþeri su na šeža suri ribþe  
+> /ˈʃe.ʒa ˈrib.θe.ri su na ˈʃe.ʒa ˈsu.ri ˈrib.θe/  
+> šeža (keep) ribþe-ri (law-OBJECT) su (we) na (and) šeža (keep) su-ri (we-OBJECT) ribþe (law)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> plisamra rayatlečri đerepu brusa eþ  
+> /ˈpli.sam.ra ˈra.jat.letʃ.ri ˈðe.re.pu ˈbru.sa eθ/  
+> plisam-ra (close-PAST) rayatleč-ri (harbour-OBJECT) đerepu (ruler) brusa (winter) eþ (in)
+
+**Witness statement.** I saw three strangers at the gate.
+> uđalra luni þaperi še lepuk eþ  
+> /ˈu.ðal.ra ˈlu.ni ˈθa.pe.ri ʃe ˈle.puk eθ/  
+> uđal-ra (see-PAST) luni (3) þape-ri (stranger-OBJECT) še (I) lepuk (gate) eþ (in)
+
+**Warning notice.** Do not cross the bridge at night.
+> đen atešča paxžulri ruxiwe eþ  
+> /ðen ˈa.teʃ.tʃa ˈpax.ʒul.ri ˈru.xi.we eθ/  
+> đen (not) ateš-ča (cross-COMMAND) paxžul-ri (bridge-OBJECT) ruxiwe (night) eþ (in)
+
+**Child’s question.** Who built the big wall?
+> čeđ agsira gle kežpaʼeri yun  
+> /tʃeð ˈaɡ.si.ra ɡle ˈkeʒ.pa.ʔe.ri jun/  
+> čeđ (question) agsi-ra (build-PAST) gle (big) kežpaʼe-ri (wall-OBJECT) yun (who)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> uđalbi riri tuxpili na nixuča lape  
+> /ˈu.ðal.bi ˈri.ri ˈtux.pi.li na ˈni.xu.tʃa ˈla.pe/  
+> uđal-bi (see-FUTURE) ri-ri (sea-OBJECT) tuxpili (moon) na (and) nixu-ča (sleep-COMMAND) lape (child)
+
+## Places
+- Sukuroþa, “horse city”
+- Sakxuslepuk, “salt gate”
+- Sibekličigux, “new market”
+- Sabalakličigux, “white market”
+- Tulepuk, “stone gate”
+- Žeruroþa, “mountain city”
+
+## Vocabulary
+water žim · river kiʼaʼ · sea ri · mountain žeru · forest lure · plain čižba · desert nuča · field mašblag · road bisuþ · gate lepuk · bridge paxžul · house leč · city roþa · ship rayat · stone tu · iron lu · salt sakxus · grain tiča · bread tasđu · fire guwa · sun lupiga · moon tuxpili · star užos · night ruxiwe · day nawa · winter brusa · rain wepru · wind upuʼix · hand xatšo · heart katuʼpem · mouth riwux · child lape · mother šaruš · friend birasum · stranger þape · ruler đerepu · people þaʼal · word kaka · name čaku · law ribþe · horse suku · bird unu · fish ʼixa · tree šatđu · market kličigux · bell pusur · wall kežpaʼe · debt yačešo · song esi · be mupur · come lune · go rura · see uđal · give ʼabaʼ · take pusaž · hold šubeč · keep šeža · make šorso · speak wagap · eat čuliʼal · know kaʼuk · open beneb · close plisam · cross ateš · remember ʼumri · fear gebuđ · love wuču · sleep nixu · build agsi · big gle · small larug · old šaseč · new sibe · good bleʼeđ · red nučru · white sabala · black žarula · cold ʼaxđen · deep glašu · long yapaxin · quiet þipo
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 48% | sign 43%, flag 4%, writing 13% |
+| market street | 19% | writing 64%, flag 13%, frieze 26%, sign 21% |
+| civic building | 0% | flag 72%, sigil 68%, gateway 77%, frieze 60%, writing 51% |
+| house front | 52% | gateway 38%, frieze 13%, sigil 4% |
+| private room | 75% | writing 13%, frieze 9%, sigil 5% |
+| open country | 95% | sign 5% |
+
+## Checks
+- pass · letters are distinct: closest pair ʼ and #5, distance 0.25 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by brush
+- pass · words obey the sound rules: 124 forms tested, inflected ones included
+- pass · no two words sound alike: 99 roots
+- pass · writing reads back exactly: with vowel marks added
+- pass · signs have contrast: 10.9 to 1
+- pass · readable when small: letters stay distinct down to about 14 pixels tall
+- pass · few mirror twins: no letter is another one reversed
+- pass · room for more letters: 3.5 redraws per letter to keep them distinct
+- pass · comfortable word length: 2.2 syllables per word in running text
+- pass · few lookalike words: 10% of roots share a spelling without vowel marks
+- pass · signs are short: the capital takes 4 written units
+- pass · recognisable from sparse cues: median 3 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 7
+- pass · not plastered everywhere: 49% of places show no identity at all

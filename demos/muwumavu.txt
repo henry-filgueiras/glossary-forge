@@ -1,0 +1,129 @@
+# Muwumavu
+“salt people” · seed kin-282 · score 0.93 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| t | t | t in stop |
+| d | d | d in dog |
+| k | k | k in sky |
+| m | m | m in man |
+| n | n | n in no |
+| f | f | f in fan |
+| v | v | v in van |
+| s | s | s in sun |
+| z | z | z in zoo |
+| š | ʃ | sh in ship |
+| ž | ʒ | s in measure |
+| x | x | ch in Scottish loch |
+| h | h | h in hat |
+| l | l | l in let |
+| r | r | rolled r in Spanish perro |
+| y | j | y in yes |
+| w | w | w in wet |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| o | o | o in more |
+| u | u | oo in food |
+
+Stress falls on the first syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, object, verb: “he tawawu yameme”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come before the noun: “žen omu”, old city; “šuyonsartror vorfa”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand before the noun: we, žal, ye, mo.
+- **Marks.** Grammatical marks attach to the front of the word. Objects are unmarked, so order alone shows who does what.
+- **Time.** Past yu, future tu, command šo. The present is unmarked. “lažu yusafo”, the child came.
+- **Plural.** Plural is marked with le: “losuntuwu”, birds.
+- **Negation and questions.** “Not” is tam, before the verb. A yes, no or “who” question adds zi at the end.
+- **Numbers.** Counting is in base 12: yayu, zoma, zefi, tun, yene, fa, šar, vuya, ma, pe, za, vo, then pošan for 12.
+- **Vowel harmony.** Front vowels (e, i, ü, ö) and back vowels (o, u, ë) never share a word. Marks change their vowel to match.
+
+## Limits
+- Sounds are stacked into one square per syllable: opening consonant left, vowel right, closing consonant below. It is written right to left.
+- Made for a brush: strokes start heavy and thin out, so very small text fills in.
+- Easiest letters to confuse: v and x; r and #11; ž and #1.
+- Below about 14 pixels tall, some letters merge.
+- A syllable may close only with m, n, l, r. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+- script.headline was top in the genome but is expressed as none: stacked syllables have no shared line to hang from.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> wehali toyo šepile ur temil šofutro  
+> /ˈwe.ha.li ˈto.jo ˈʃe.pi.le ur ˈte.mil ˈʃo.fu.tro/  
+> wehali (stranger) toyo (iron) še-pile (COMMAND-give) ur (and) temil (bread) šo-futro (COMMAND-take)
+
+**Proverb.** The old desert remembers its name.
+> žen žowun tašuva viže  
+> /ʒen ˈʒo.wun ˈta.ʃu.va ˈvi.ʒe/  
+> žen (old) žowun (desert) tašuva (name) viže (remember)
+
+**Oath.** We keep the law and the law keeps us.
+> he tawawu yameme ur tawawu he yameme  
+> /he ˈta.wa.wu ˈja.me.me ur ˈta.wa.wu he ˈja.me.me/  
+> he (we) tawawu (law) yameme (keep) ur (and) tawawu (law) he (we) yameme (keep)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> enar livižesa we wemhimel yupuwowa  
+> /ˈe.nar ˈli.vi.ʒe.sa we ˈwem.hi.mel ˈju.pu.wo.wa/  
+> enar (ruler) livižesa (harbour) we (in) wemhimel (winter) yu-puwowa (PAST-close)
+
+**Witness statement.** I saw three strangers at the gate.
+> du tun lewehali we šuxum yuyufu  
+> /du tun ˈle.we.ha.li we ˈʃu.xum ˈju.ju.fu/  
+> du (I) tun (3) le-wehali (PLURAL-stranger) we (in) šuxum (gate) yuy-ufu (PAST-see)
+
+**Warning notice.** Do not cross the bridge at night.
+> nata we vadan tam šomolu  
+> /ˈna.ta we ˈva.dan tam ˈʃo.mo.lu/  
+> nata (bridge) we (in) vadan (night) tam (not) šo-molu (COMMAND-cross)
+
+**Child’s question.** Who built the big wall?
+> er sešen dohom yuproyor zi  
+> /er ˈse.ʃen ˈdo.hom ˈju.pro.jor zi/  
+> er (who) sešen (big) dohom (wall) yu-proyor (PAST-build) zi (question)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> amo urmo tuyufu ur lažu šomužo  
+> /ˈa.mo ˈur.mo ˈtu.ju.fu ur ˈla.ʒu ˈʃo.mu.ʒo/  
+> amo (moon) urmo (sea) tuy-ufu (FUTURE-see) ur (and) lažu (child) šo-mužo (COMMAND-sleep)
+
+## Places
+- Muyomu, “salt city”
+- Žušužowun, “stone desert”
+- Žušuyomu, “stone city”
+- Munata, “salt bridge”
+- Mušuxum, “salt gate”
+- Yešizise, “new market”
+
+## Vocabulary
+water lu · river daru · sea urmo · mountain nuwo · forest tal · plain masu · desert žowun · field mavo · road meše · gate šuxum · bridge nata · house žesa · city omu · ship livi · stone žušu · iron toyo · salt mu · grain yosa · bread temil · fire amlumol · sun duyom · moon amo · star furva · night vadan · day luma · winter wemhimel · rain mažo · wind sefi · hand vorfa · heart mišil · mouth welma · child lažu · mother yonsartror · friend temžiwi · stranger wehali · ruler enar · people wimavi · word žošo · name tašuva · law tawawu · horse mutur · bird suntuwu · fish nuwu · tree meyemer · market zise · bell minela · wall dohom · debt dita · song wafim · be mazo · come safo · go takle · see ufu · give pile · take futro · hold žuyu · keep yameme · make pizewe · speak nehar · eat wide · know kiver · open watum · close puwowa · cross molu · remember viže · fear žitelse · love yoklodun · sleep mužo · build proyor · big sešen · small wu · old žen · new yeši · good eler · red tular · white duhol · black žazašu · cold meže · deep lošu · long sažu · quiet sažal
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 43% | sign 48%, flag 5%, writing 14% |
+| market street | 13% | writing 71%, flag 14%, frieze 28%, sign 24% |
+| civic building | 0% | flag 81%, sigil 76%, gateway 86%, frieze 66%, writing 57% |
+| house front | 45% | gateway 43%, frieze 18%, sigil 5% |
+| private room | 66% | writing 18%, frieze 12%, sigil 7%, flag 2% |
+| open country | 94% | sign 6% |
+
+## Checks
+- pass · letters are distinct: closest pair v and x, distance 0.24 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by brush
+- pass · words obey the sound rules: 122 forms tested, inflected ones included
+- pass · no two words sound alike: 105 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 10.3 to 1
+- pass · readable when small: letters stay distinct down to about 14 pixels tall
+- pass · few mirror twins: no letter is another one reversed
+- pass · room for more letters: 5.8 redraws per letter to keep them distinct
+- pass · comfortable word length: 2.1 syllables per word in running text
+- pass · signs are short: the capital takes 3 written units
+- pass · recognisable from sparse cues: median 3 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 6
+- pass · not plastered everywhere: 44% of places show no identity at all

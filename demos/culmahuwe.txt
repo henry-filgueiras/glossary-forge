@@ -1,0 +1,119 @@
+# Čulmahuwe
+“forest people” · seed kin-734 · score 0.84 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| ʼ | ʔ | the catch in uh-oh |
+| m | m | m in man |
+| n | n | n in no |
+| s | s | s in sun |
+| š | ʃ | sh in ship |
+| h | h | h in hat |
+| c | ts | ts in cats |
+| č | tʃ | ch in church |
+| l | l | l in let |
+| w | w | w in wet |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| u | u | oo in food |
+
+Stress falls on the last syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, verb, object: “nam hiʼa nesiča”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come after the noun: “mahi leca”, old city; “čumal šanlami”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand before the noun: ča, ha, ne, ce.
+- **Marks.** Grammatical marks attach to the end of the word. Objects take ča.
+- **Time.** Past ma, future wu, command la. The present is unmarked. “lahel ehinma”, the child came.
+- **Plural.** Plural is made by saying the noun twice: “menane menane”, birds.
+- **Negation and questions.** “Not” is ma, before the verb. A yes, no or “who” question adds nen at the start.
+- **Numbers.** Counting is in base 12: cilan, niša, lin, čam, we, ni, čele, manan, ca, hem, memam, nalce, then nime for 12.
+
+## Limits
+- Every consonant and vowel has its own letter. It is written right to left.
+- Made for a blade on wood: no curves, and no horizontal strokes, because a cut along the grain splits the plank.
+- Easiest letters to confuse: n and h; m and c; #0 and #7. Mirror twins, a trap for learners: č/#6.
+- Below about 14 pixels tall, some letters merge.
+- A syllable may close only with m, n, l. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+- script.curve was 0.3 in the genome but is expressed as 0: a blade cannot turn in wood.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> aʼehel nensemla maʼeča le mela lučahanča  
+> /a.ʔeˈhel nen.semˈla ma.ʔeˈtʃa le meˈla lu.tʃa.hanˈtʃa/  
+> aʼehel (stranger) nensem-la (give-COMMAND) maʼe-ča (iron-OBJECT) le (and) me-la (take-COMMAND) lučahan-ča (bread-OBJECT)
+
+**Proverb.** The old forest remembers its name.
+> huwe leca ačen mumača  
+> /huˈwe leˈtsa aˈtʃen mu.maˈtʃa/  
+> huwe (forest) leca (old) ačen (remember) muma-ča (name-OBJECT)
+
+**Oath.** We keep the law and the law keeps us.
+> nam hiʼa nesiča le nesi hiʼa namča  
+> /nam hiˈʔa ne.siˈtʃa le neˈsi hiˈʔa namˈtʃa/  
+> nam (we) hiʼa (keep) nesi-ča (law-OBJECT) le (and) nesi (law) hiʼa (keep) nam-ča (we-OBJECT)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> hamam nemanma melčunča ča lansun  
+> /haˈmam ne.manˈma mel.tʃunˈtʃa tʃa lanˈsun/  
+> hamam (ruler) neman-ma (close-PAST) melčun-ča (harbour-OBJECT) ča (in) lansun (winter)
+
+**Witness statement.** I saw three strangers at the gate.
+> nil čelma aʼehel aʼehelča čam ča meča  
+> /nil tʃelˈma a.ʔeˈhel a.ʔe.helˈtʃa tʃam tʃa meˈtʃa/  
+> nil (I) čel-ma (see-PAST) aʼehel (PLURAL) aʼehel-ča (stranger-OBJECT) čam (3) ča (in) meča (gate)
+
+**Warning notice.** Do not cross the bridge at night.
+> ma čewela lača ča čilča  
+> /ma tʃe.weˈla laˈtʃa tʃa tʃilˈtʃa/  
+> ma (not) čewe-la (cross-COMMAND) la-ča (bridge-OBJECT) ča (in) čilča (night)
+
+**Child’s question.** Who built the big wall?
+> nen ču anema cačuča hacu  
+> /nen tʃu a.neˈma tsa.tʃuˈtʃa haˈtsu/  
+> nen (question) ču (who) ane-ma (build-PAST) caču-ča (wall-OBJECT) hacu (big)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> hanlan čelwu šacalča le lahel namela  
+> /hanˈlan tʃelˈwu ʃa.tsalˈtʃa le laˈhel na.meˈla/  
+> hanlan (moon) čel-wu (see-FUTURE) šacal-ča (sea-OBJECT) le (and) lahel (child) name-la (sleep-COMMAND)
+
+## Places
+- Mahimenane, “bird city”
+- Mahihuwe, “forest city”
+- Huwecalsal, “white forest”
+- Lamulin, “new bridge”
+- Lamenane, “bird bridge”
+- Huweciča, “tree forest”
+
+## Vocabulary
+water čamim · river nun · sea šacal · mountain leme · forest huwe · plain namcel · desert wa · field mami · road ʼa · gate meča · bridge la · house mel · city mahi · ship čun · stone čiha · iron maʼe · salt na · grain nelnen · bread lučahan · fire lemha · sun nanal · moon hanlan · star wahe · night čilča · day mahan · winter lansun · rain cumu · wind lenul · hand čumal · heart cacal · mouth mača · child lahel · mother šanla · friend nehe · stranger aʼehel · ruler hamam · people čulma · word čulun · name muma · law nesi · horse nihu · bird menane · fish nanam · tree ciča · market nalčanu · bell lama · wall caču · debt čelen · song nacam · be nal · come ehin · go mašu · see čel · give nensem · take me · hold lehin · keep hiʼa · make čame · speak nelči · eat maminem · know lawu · open ulami · close neman · cross čewe · remember ačen · fear numawa · love lalamlu · sleep name · build ane · big hacu · small cenu · old leca · new mulin · good ačece · red cemu · white calsal · black maceme · cold cumhi · deep wamul · long čimam · quiet munem
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 74% | sign 20%, flag 2%, writing 6% |
+| market street | 52% | writing 30%, flag 6%, frieze 12%, sign 10% |
+| civic building | 16% | flag 34%, sigil 32%, gateway 36%, frieze 28%, writing 24% |
+| house front | 74% | gateway 18%, frieze 7%, sigil 2% |
+| private room | 84% | writing 7%, frieze 5%, sigil 3% |
+| open country | 98% | sign 2% |
+
+## Checks
+- pass · letters are distinct: closest pair n and h, distance 0.25 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by carving
+- pass · words obey the sound rules: 130 forms tested, inflected ones included
+- pass · no two words sound alike: 105 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 11.2 to 1
+- pass · readable when small: letters stay distinct down to about 14 pixels tall
+- pass · few mirror twins: mirror pairs like b and d: č/#6
+- pass · room for more letters: 1.6 redraws per letter to keep them distinct
+- pass · comfortable word length: 2.1 syllables per word in running text
+- weak · signs are short: the capital takes 10 written units
+- pass · recognisable from sparse cues: median 5 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 11
+- pass · not plastered everywhere: 69% of places show no identity at all

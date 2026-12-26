@@ -1,0 +1,129 @@
+# Qridranuhanar
+“horse people” · seed kin-355 · score 0.86 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| t | t | t in stop |
+| d | d | d in dog |
+| k | k | k in sky |
+| g | ɡ | g in go |
+| q | q | k said far back in the throat |
+| ʼ | ʔ | the catch in uh-oh |
+| m | m | m in man |
+| n | n | n in no |
+| v | v | v in van |
+| þ | θ | th in thin |
+| s | s | s in sun |
+| š | ʃ | sh in ship |
+| ž | ʒ | s in measure |
+| x | x | ch in Scottish loch |
+| h | h | h in hat |
+| č | tʃ | ch in church |
+| j | dʒ | j in jam |
+| r | r | rolled r in Spanish perro |
+| y | j | y in yes |
+| a | a | a in father |
+| i | i | ee in see |
+| u | u | oo in food |
+
+Stress falls on the last syllable.
+
+## Grammar
+- **Word order.** Sentences run object, verb, subject: “daču čagi ča”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come before the noun: “tanan yu”, old city; “ada ši šuga”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand after the noun: tu, guž, nu, taʼ.
+- **Marks.** Grammatical marks are separate short words that follow the word they modify. Objects are unmarked, so order alone shows who does what.
+- **Time.** Past di, future ra, command qru. The present is unmarked. “najuž di ga namag”, the child came.
+- **Evidence.** Every past statement says how the speaker knows: ga for things seen, si for things heard. Leaving it off is an error.
+- **Plural.** Plural is made by saying the noun twice: “satik satik”, birds.
+- **Negation and questions.** “Not” is þak, before the verb. A yes, no or “who” question adds ni at the start.
+- **Numbers.** Counting is in base 10: am, qi, haþ, žiqag, gra, saž, nuga, ačuk, šaja, ig, then ginad for 10.
+
+## Limits
+- Letters are consonants with a built-in “a”. Marks change the vowel; one special mark silences it. It is written right to left.
+- Made for thread: only horizontal, vertical and 45-degree strokes, all one thickness.
+- Easiest letters to confuse: q and j; d and č; j and y. Mirror twins, a trap for learners: s/š.
+- Below about 18 pixels tall, some letters merge.
+- A syllable may close only with t, d, k, g, q, ʼ, m, n, v, þ, s, š, ž, x, č, j, r. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+- script.slant was 2 in the genome but is expressed as 0: thread steps on a grid.
+- culture.fold was 5 in the genome but is expressed as 4: a loom only turns by quarter and eighth.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> qajqu xašuʼ qru gagu sa suktaʼ guxnav qru  
+> /qadʒˈqu xaˈʃuʔ qru ɡaˈɡu sa sukˈtaʔ ɡuxˈnav qru/  
+> qajqu (iron) xašuʼ (give) qru (COMMAND) gagu (stranger) sa (and) suktaʼ (bread) guxnav (take) qru (COMMAND)
+
+**Proverb.** The old plain remembers its name.
+> hayak xami tanan maʼ  
+> /haˈjak xaˈmi taˈnan maʔ/  
+> hayak (name) xami (remember) tanan (old) maʼ (plain)
+
+**Oath.** We keep the law and the law keeps us.
+> daču čagi ča sa ča čagi daču  
+> /daˈtʃu tʃaˈɡi tʃa sa tʃa tʃaˈɡi daˈtʃu/  
+> daču (law) čagi (keep) ča (we) sa (and) ča (we) čagi (keep) daču (law)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> nuqguya quganu di si iti maxrixač tu  
+> /nuq.ɡuˈja qu.ɡaˈnu di si iˈti max.riˈxatʃ tu/  
+> nuqguya (harbour) quganu (close) di (PAST) si (REPORTED) iti (ruler) maxrixač (winter) tu (in)
+
+**Witness statement.** I saw three strangers at the gate.
+> žiqag gagu gagu qaʼ di ga qrin ugu tu  
+> /ʒiˈqaɡ ɡaˈɡu ɡaˈɡu qaʔ di ɡa qrin uˈɡu tu/  
+> žiqag (3) gagu (PLURAL) gagu (stranger) qaʼ (see) di (PAST) ga (WITNESSED) qrin (I) ugu (gate) tu (in)
+
+**Warning notice.** Do not cross the bridge at night.
+> dra þak xajam qru matra tu  
+> /dra θak xaˈdʒam qru maˈtra tu/  
+> dra (bridge) þak (not) xajam (cross) qru (COMMAND) matra (night) tu (in)
+
+**Child’s question.** Who built the big wall?
+> ni jašiž tuki čaxin di si yaq  
+> /ni dʒaˈʃiʒ tuˈki tʃaˈxin di si jaq/  
+> ni (question) jašiž (big) tuki (wall) čaxin (build) di (PAST) si (REPORTED) yaq (who)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> na qaʼ ra naxra sa šayigiš qru namag  
+> /na qaʔ ra naxˈra sa ʃa.jiˈɡiʃ qru naˈmaɡ/  
+> na (sea) qaʼ (see) ra (FUTURE) naxra (moon) sa (and) šayigiš (sleep) qru (COMMAND) namag (child)
+
+## Places
+- Maʼyu, “plain city”
+- Tanandra, “old bridge”
+- Nadumaʼ, “new plain”
+- Tanansadra, “old market”
+- Naduya, “new house”
+- Čusudra, “white bridge”
+
+## Vocabulary
+water jukaž · river našuk · sea na · mountain gradar · forest midran · plain maʼ · desert ja · field nanu · road jaga · gate ugu · bridge dra · house ya · city yu · ship nuqgu · stone maþgak · iron qajqu · salt qanu · grain ʼaqij · bread suktaʼ · fire naqa · sun qrajutaž · moon naxra · star nugika · night matra · day yaqšum · winter maxrixač · rain čagašsi · wind ganamdu · hand šuga · heart gamgač · mouth žasmuna · child namag · mother ada · friend aga · stranger gagu · ruler iti · people nuhanar · word qajatraj · name hayak · law daču · horse qridra · bird satik · fish agrasa · tree udraʼ · market sadra · bell sugruqriq · wall tuki · debt tada · song sadʼa · be qradaš · come najuž · go ayu · see qaʼ · give xašuʼ · take guxnav · hold asij · keep čagi · make kagsad · speak juxnux · eat haša · know nagri · open tiskri · close quganu · cross xajam · remember xami · fear čihaxur · love yuša · sleep šayigiš · build čaxin · big jašiž · small qunxur · old tanan · new nadu · good ruvdi · red quqxagi · white čusu · black dujav · cold huti · deep yaxsa · long huta · quiet qaþqijaʼ
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 48% | sign 43%, flag 4%, writing 13% |
+| market street | 19% | writing 64%, flag 13%, frieze 26%, sign 21% |
+| civic building | 0% | flag 72%, sigil 68%, gateway 77%, frieze 60%, writing 51% |
+| house front | 54% | gateway 38%, frieze 10%, sigil 3% |
+| private room | 79% | writing 10%, frieze 7%, sigil 4% |
+| open country | 95% | sign 5% |
+
+## Checks
+- pass · letters are distinct: closest pair q and j, distance 0.24 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by weaving
+- pass · words obey the sound rules: 116 forms tested, inflected ones included
+- pass · no two words sound alike: 103 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 10.2 to 1
+- weak · readable when small: letters stay distinct down to about 18 pixels tall
+- pass · few mirror twins: mirror pairs like b and d: s/š
+- pass · room for more letters: 7.3 redraws per letter to keep them distinct
+- pass · comfortable word length: 1.6 syllables per word in running text
+- pass · signs are short: the capital takes 3 written units
+- pass · recognisable from sparse cues: median 2 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 6
+- pass · not plastered everywhere: 50% of places show no identity at all

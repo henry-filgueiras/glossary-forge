@@ -1,0 +1,123 @@
+# Nakramaʼežaʼ
+“grain people” · seed kin-27 · score 0.92 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| b | b | b in bed |
+| t | t | t in stop |
+| k | k | k in sky |
+| g | ɡ | g in go |
+| ʼ | ʔ | the catch in uh-oh |
+| m | m | m in man |
+| n | n | n in no |
+| s | s | s in sun |
+| ž | ʒ | s in measure |
+| r | r | rolled r in Spanish perro |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| u | u | oo in food |
+
+Stress falls on the second-to-last syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, object, verb: “ker mekžaba munam”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come before the noun: “rake muž”, old city; “matkami žika”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand after the noun: ki, tan, ra, ta.
+- **Marks.** Grammatical marks attach to the end of the word. Objects take ba.
+- **Time.** Past ku, future sa, command ka. The present is unmarked. “segi aʼukuma”, the child came.
+- **Evidence.** Every past statement says how the speaker knows: ma for things seen, ža for things heard. Leaving it off is an error.
+- **Plural.** Plural is marked with kra: “matramabkra”, birds.
+- **Negation and questions.** “Not” is žaʼ, before the verb. A yes, no or “who” question adds na at the end.
+- **Numbers.** Counting is in base 6: kaʼ, siraʼ, gaž, kamuk, gat, kakas, then maʼnis for 6.
+
+## Limits
+- Letters are consonants. Vowels are left out in ordinary writing and added as marks only for teaching. It is written right to left.
+- Made for thread: only horizontal, vertical and 45-degree strokes, all one thickness.
+- Easiest letters to confuse: k and g; ʼ and #1; t and s.
+- Below about 14 pixels tall, some letters merge.
+- Unmarked spelling is ambiguous. ma and mi; ra and re; na and ne are written the same.
+- A syllable may close only with b, t, k, g, ʼ, m, n, s, ž, r. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+- script.curve was 0.25 in the genome but is expressed as 0: thread steps on a grid.
+- culture.fold was 3 in the genome but is expressed as 2: a loom only turns by quarter and eighth.
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> kruri ažeba rimika tri tarmuba misikaka  
+> /ˈkru.ri aˈʒe.ba riˈmi.ka tri tarˈmu.ba mi.siˈka.ka/  
+> kruri (stranger) aže-ba (iron-OBJECT) rimi-ka (give-COMMAND) tri (and) tarmu-ba (bread-OBJECT) misik-aka (take-COMMAND)
+
+**Proverb.** The old plain remembers its name.
+> rake mat kruʼarnaba kurak  
+> /ˈra.ke mat kru.ʔarˈna.ba ˈku.rak/  
+> rake (old) mat (plain) kruʼarna-ba (name-OBJECT) kurak (remember)
+
+**Oath.** We keep the law and the law keeps us.
+> ker mekžaba munam tri mekža kerba munam  
+> /ker mekˈʒa.ba ˈmu.nam tri ˈmek.ʒa ˈker.ba ˈmu.nam/  
+> ker (we) mekža-ba (law-OBJECT) munam (keep) tri (and) mekža (law) ker-ba (we-OBJECT) munam (keep)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> sakit sasakatba aʼan ki marekuža  
+> /ˈsa.kit sa.saˈkat.ba ˈa.ʔan ki ma.reˈku.ʒa/  
+> sakit (ruler) sasakat-ba (harbour-OBJECT) aʼan (winter) ki (in) mare-ku-ža (close-PAST-REPORTED)
+
+**Witness statement.** I saw three strangers at the gate.
+> ma kamuk krurikraba re ki sabakuma  
+> /ma ˈka.muk kru.riˈkra.ba re ki sa.baˈku.ma/  
+> ma (I) kamuk (3) kruri-kra-ba (stranger-PLURAL-OBJECT) re (gate) ki (in) saba-ku-ma (see-PAST-WITNESSED)
+
+**Warning notice.** Do not cross the bridge at night.
+> truražba sukrir ki žaʼ giʼmarika  
+> /truˈraʒ.ba ˈsu.krir ki ʒaʔ ɡiʔ.maˈri.ka/  
+> truraž-ba (bridge-OBJECT) sukrir (night) ki (in) žaʼ (not) giʼmari-ka (cross-COMMAND)
+
+**Child’s question.** Who built the big wall?
+> mi maka rukiba mažmakuža na  
+> /mi ˈma.ka ruˈki.ba maʒ.maˈku.ʒa na/  
+> mi (who) maka (big) ruki-ba (wall-OBJECT) mažma-ku-ža (build-PAST-REPORTED) na (question)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> masa katrarba sabasa tri segi makeska  
+> /ˈma.sa kaˈtrar.ba saˈba.sa tri ˈse.ɡi maˈkes.ka/  
+> masa (moon) katrar-ba (sea-OBJECT) saba-sa (see-FUTURE) tri (and) segi (child) makes-ka (sleep-COMMAND)
+
+## Places
+- Imagmuž, “horse city”
+- Nakramasakat, “grain house”
+- ʼamesakik, “white market”
+- Kiʼre, “salt gate”
+- Nesakat, “new house”
+- Nakramamat, “grain plain”
+
+## Vocabulary
+water ekaž · river kamab · sea katrar · mountain kremu · forest kakra · plain mat · desert taka · field rižak · road sibma · gate re · bridge truraž · house sakat · city muž · ship sa · stone sikag · iron aže · salt kiʼ · grain nakrama · bread tarmu · fire krasi · sun sikrat · moon masa · star uka · night sukrir · day ʼareʼ · winter aʼan · rain raka · wind makra · hand žika · heart kurit · mouth rigramig · child segi · mother matka · friend kika · stranger kruri · ruler sakit · people ežaʼ · word krama · name kruʼarna · law mekža · horse imag · bird matramab · fish narkar · tree mibraʼ · market sakik · bell rire · wall ruki · debt žisa · song egu · be žun · come aʼu · go misas · see saba · give rimi · take misik · hold kebar · keep munam · make grakrit · speak kakri · eat ana · know kakam · open gagraž · close mare · cross giʼmari · remember kurak · fear kima · love kini · sleep makes · build mažma · big maka · small žakma · old rake · new ne · good arna · red magkram · white ʼame · black aʼbukas · cold tamigi · deep kaga · long nagun · quiet masamkin
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 80% | sign 15%, writing 5% |
+| market street | 62% | writing 22%, flag 5%, frieze 9%, sign 8% |
+| civic building | 27% | flag 26%, sigil 24%, gateway 27%, frieze 21%, writing 18% |
+| house front | 73% | gateway 14%, frieze 13%, sigil 4% |
+| private room | 75% | writing 13%, frieze 9%, sigil 5% |
+| open country | 98% |  |
+
+## Checks
+- pass · letters are distinct: closest pair k and g, distance 0.25 (floor 0.24)
+- pass · strokes suit the medium: every stroke can be made by weaving
+- pass · words obey the sound rules: 124 forms tested, inflected ones included
+- pass · no two words sound alike: 99 roots
+- pass · writing reads back exactly: with vowel marks added
+- pass · signs have contrast: 10.3 to 1
+- pass · readable when small: letters stay distinct down to about 14 pixels tall
+- pass · few mirror twins: no letter is another one reversed
+- pass · room for more letters: 1.7 redraws per letter to keep them distinct
+- pass · comfortable word length: 2.3 syllables per word in running text
+- pass · few lookalike words: 17% of roots share a spelling without vowel marks
+- pass · signs are short: the capital takes 5 written units
+- pass · recognisable from sparse cues: median 4 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 11
+- pass · not plastered everywhere: 72% of places show no identity at all
