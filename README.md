@@ -55,3 +55,6 @@ Add genes to `SCHEMA`, a module that reads them (insignia.js is the model), a ca
 - Display rates and reading accuracy in presence.js are invented starting values. The rivals are five fixed random cultures; related neighbours will be harder to tell apart.
 - The score rewards legibility and restraint, not beauty.
 - Languages are independent. There are no families, loanwords or sound change yet.
+
+## License
+MIT, see [LICENSE](LICENSE).
