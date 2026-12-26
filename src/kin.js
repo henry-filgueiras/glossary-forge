@@ -2,8 +2,9 @@
 // Only seeds that start with "kin-" use this. Every other seed rolls each gene on its own, exactly as before.
 // Grammar and colour are left alone on purpose: a people's look says nothing about its word order.
 // "mol-" seeds have the dials too, and write in the molecule style (molecule.js).
-export const PREFIX = 'kin-', MOLECULE = 'mol-';
-export const isKin = seed => [PREFIX, MOLECULE].some(x => String(seed).startsWith(x)), isMolecule = seed => String(seed).startsWith(MOLECULE);
+// "grow-" seeds do too, and let their words branch in every direction (grow.js).
+export const PREFIX = 'kin-', MOLECULE = 'mol-', GROW = 'grow-';
+export const isKin = seed => [PREFIX, MOLECULE, GROW].some(x => String(seed).startsWith(x)), isGrown = seed => String(seed).startsWith(GROW), isMolecule = seed => isGrown(seed) || String(seed).startsWith(MOLECULE);
 export const DIALS = {
   angle: ['round', 'sharp'], density: ['spare', 'packed'], symmetry: ['loose', 'formal'], weight: ['light', 'heavy'],
 };

@@ -4,6 +4,7 @@
  "genes": {
   "script.type": "abugida",
   "script.style": "strokes",
+  "script.grow": "row",
   "script.direction": "ttb",
   "script.medium": "brush",
   "script.curve": 0.75,

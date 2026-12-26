@@ -4,6 +4,7 @@
  "genes": {
   "script.type": "block",
   "script.style": "strokes",
+  "script.grow": "row",
   "script.direction": "ltr",
   "script.medium": "reed",
   "script.curve": 0.8,

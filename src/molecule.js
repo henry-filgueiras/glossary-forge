@@ -26,14 +26,19 @@ export function ring(r, { place, voiced = false, sides = 1, loose = 0 }) {
   const low = (a, b, s) => s * (a[0] - b[0]) > 1e-6 || Math.abs(a[0] - b[0]) < 1e-6 && a[1] > b[1] ? a : b, right = V.reduce((a, b) => low(a, b, 1)), left = V.reduce((a, b) => low(a, b, -1));
   if (place === 'back' && n === 6) out.push(bond(V[0], V[3])); // a bridge across the ring
   if (voiced) for (const i of few(r, V.keys(), n > 4 ? 1 + r.int(3) : 1)) out.push(twin(V[i], V[(i + 1) % n], c));
-  for (const v of few(r, V.filter(v => v !== right && v !== left), sides)) out.push(...side(r, v, Math.atan2(v[1] - c[1], v[0] - c[0]) * 180 / Math.PI, sides > 1 || loose > 8));
+  const taken = few(r, V.filter(v => v !== right && v !== left), sides);
+  for (const v of taken) out.push(...side(r, v, Math.atan2(v[1] - c[1], v[0] - c[0]) * 180 / Math.PI, sides > 1 || loose > 8));
+  // where the next letter may bond: any corner without a side group, pointing straight out from the ring
+  out.ports = V.map(v => ({ at: v, dir: Math.atan2(v[1] - c[1], v[0] - c[0]), free: !taken.includes(v) }));
   out.link = [left, right]; return out;
 }
 export function chain(r, { sides = 0, loose = 0 }) {
   const n = 2 + r.int(3), up = r.int(2), P = Array.from({ length: n + 1 }, (_, i) => [1 + (i - n / 2) * .52, 1.9 - (i + up) % 2 * .32]), out = P.slice(1).map((q, i) => bond(P[i], q));
   if (r.chance(.3 + loose * .01)) { const i = r.int(n); out.push(twin(P[i], P[i + 1], [P[i][0], 9])); }
   const inner = P.map((q, i) => [q, (i + up) % 2 ? -90 : 90]).slice(1, -1);
-  for (const [q, d] of few(r, inner, Math.min(inner.length, sides))) out.push(...side(r, q, d, true));
+  const taken = few(r, inner, Math.min(inner.length, sides)); for (const [q, d] of taken) out.push(...side(r, q, d, true));
+  const on = (end, by, way) => ({ at: end, dir: Math.atan2(by[1] - end[1], way), free: true }); // the ends carry the zigzag on
+  out.ports = [on(P[0], P[1], -.52), ...inner.map(([q, d]) => ({ at: q, dir: d * Math.PI / 180, free: !taken.some(t => t[0] === q) })), on(P[n], P[n - 1], .52)];
   out.link = [P[0], P[n]]; return out;
 }
 // Digits stand up instead: a vertical zigzag with side groups, so numbers never look like letters.

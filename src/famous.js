@@ -86,12 +86,18 @@ const size = adj => adj.length * 100 + adj.reduce((s, n) => s + n.length, 0) / 2
 export const match = adj => !SIZES.has(size(adj)) ? null : KNOWN.get(print(adj))?.find(([, g]) => same(adj, g))?.[0] || null;
 
 // One letter as a graph. Lines that end at the same place meet; the second line of a double bond adds nothing.
+import { layout } from './grow.js';
 const letterGraph = gl => gl.graph ||= (() => {
   const P = [], adj = [], point = q => { let i = P.findIndex(p => Math.hypot(p[0] - q[0], p[1] - q[1]) < .1); if (i < 0) { i = P.push(q) - 1; adj.push([]); } return i; };
   for (const s of gl.strokes) if (!s.dot && !s.twin) { const a = point(s.a), b = point(s.b); if (a !== b && !adj[a].includes(b)) { adj[a].push(b); adj[b].push(a); } }
-  return { adj, link: gl.strokes.link.map(point) };
+  return { adj, link: gl.strokes.link.map(point), at: q => P.findIndex(p => Math.hypot(p[0] - q[0], p[1] - q[1]) < .1) };
 })();
 export function wordGraph(S, letters) {
+  const grown = S.p['script.grow'] === 'free' && layout(S, letters);
+  if (grown) { // bonded wherever the drawing bonds them; the starting circle is a mark, not an atom
+    const out = [], L = letters.map(id => letterGraph(S.glyphs.get(id))), off = []; for (const { adj } of L) { off.push(out.length); const n = out.length; for (const x of adj) out.push(x.map(j => j + n)); }
+    grown.bonds.slice(1).forEach((b, i) => { const u = off[i] + L[i].at(b.from), v = off[i + 1] + L[i + 1].at(b.to); out[u].push(v); out[v].push(u); }); return out;
+  }
   const out = [], [into, from] = S.dir === 'rtl' ? [1, 0] : [0, 1]; let last = -1; // right-to-left words bond at the opposite ends
   for (const id of letters) { const { adj, link } = letterGraph(S.glyphs.get(id)), n = out.length; for (const x of adj) out.push(x.map(j => j + n)); if (last >= 0) { out[last].push(link[into] + n); out[link[into] + n].push(last); } last = link[from] + n; }
   return out;
@@ -99,5 +105,7 @@ export function wordGraph(S, letters) {
 // Every word and letter of a culture that has a famous outline: [[word, molecule], …].
 export function lookalikes(S, words) {
   if (S.p['script.style'] !== 'molecule') return [];
-  const out = []; for (const w of new Set(words)) { if (![...w].every(x => S.glyphs.get(x)?.strokes.link)) continue; const m = match(wordGraph(S, [...w])); if (m) out.push([w, m]); } return out;
+  const out = []; for (const w of new Set(words)) { const L = [...w]; if (!L.every(x => S.glyphs.get(x)?.strokes.link)) continue;
+    let n = 0, e = L.length - 1; for (const x of L) { const { adj } = letterGraph(S.glyphs.get(x)); n += adj.length; e += adj.reduce((s, v) => s + v.length, 0) / 2; } if (!SIZES.has(n * 100 + e)) continue; // cheap first
+    const m = match(wordGraph(S, [...w])); if (m) out.push([w, m]); } return out;
 }

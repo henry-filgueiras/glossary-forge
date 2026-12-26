@@ -1,0 +1,131 @@
+# Semüvödame
+“sea people” · seed grow-2 · score 0.76 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| d | d | d in dog |
+| k | k | k in sky |
+| m | m | m in man |
+| v | v | v in van |
+| þ | θ | th in thin |
+| đ | ð | th in this |
+| s | s | s in sun |
+| r | r | rolled r in Spanish perro |
+| ł | ɬ | Welsh ll |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| o | o | o in more |
+| u | u | oo in food |
+| ü | y | ü in German über |
+| ö | ø | ö in German schön |
+
+Stress falls on the last syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, object, verb: “am łöva öpi”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come after the noun: “samöm po”, old city; “didüma püpü me”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand after the noun: mi, rö, pö, đu.
+- **Marks.** Grammatical marks are separate short words that follow the word they modify. Objects are unmarked, so order alone shows who does what.
+- **Time.** Past du, future dü, command vo. The present is unmarked. “möđa rirpö du”, the child came.
+- **Plural.** Plural is made by saying the noun twice: “łapu łapu”, birds.
+- **Negation and questions.** “Not” is di, before the verb. A yes, no or “who” question adds su at the end.
+- **Numbers.** Counting is in base 8: irdör, amö, ła, amum, pa, pu, ra, łö, then üđa for 8.
+- **Vowel harmony.** Front vowels (e, i, ü, ö) and back vowels (o, u, ë) never share a word. Marks change their vowel to match.
+
+## Limits
+- Every consonant and vowel has its own letter. It is written left to right.
+- Consonants are rings, and the ring shows where in the mouth the sound is made. Voiced consonants carry double bonds. Vowels are zigzag chains. The letters of a word are bonded together, so each word is one molecule. Words grow in every direction: start at the open circle and follow the bonds from letter to letter. Letters never rotate, and nothing touches that is not bonded. The shapes are invented. Words are kept away from the outlines of about fifty famous molecules, but one may still match something real.
+- Easiest letters to confuse: m and v; k and o; þ and đ. Mirror twins, a trap for learners: p/m, o/ü, i/ö.
+- Below about 14 pixels tall, some letters merge.
+- A syllable may close only with m, r. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+- script.direction was ttb in the genome but is expressed as ltr: bonds join letters side by side.
+- script.curve was 0.9 in the genome but is expressed as 0: bonds are straight.
+- script.contrast was 0.2 in the genome but is expressed as 0: bonds are all one thickness.
+- script.slant was 2 in the genome but is expressed as 0: rings stand upright.
+- culture.fold was 3 in the genome but is expressed as 6: the emblem grows like a ring.
+
+## Writing by hand
+About 1.0 seconds a letter with a pen, by estimate. Quickest a (0.3), slowest s (1.9).
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> muso dum dumo vo mar mapedrö pörö vo  
+> /muˈso dum duˈmo vo mar ma.peˈdrø pøˈrø vo/  
+> muso (stranger) dum (iron) dumo (give) vo (COMMAND) mar (and) mapedrö (bread) pörö (take) vo (COMMAND)
+
+**Proverb.** The old sea remembers its name.
+> damo po merdar samü  
+> /daˈmo po merˈdar saˈmy/  
+> damo (sea) po (old) merdar (name) samü (remember)
+
+**Oath.** We keep the law and the law keeps us.
+> am łöva öpi mar łöva am öpi  
+> /am ɬøˈva øˈpi mar ɬøˈva am øˈpi/  
+> am (we) łöva (law) öpi (keep) mar (and) łöva (law) am (we) öpi (keep)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> mepem mipapeđe uda mi rapodu du  
+> /meˈpem mi.pa.peˈðe uˈda mi ra.poˈdu du/  
+> mepem (ruler) mipapeđe (harbour) uda (winter) mi (in) rapodu (close) du (PAST)
+
+**Witness statement.** I saw three strangers at the gate.
+> ru muso muso amum ma mi im du  
+> /ru muˈso muˈso aˈmum ma mi im du/  
+> ru (I) muso (PLURAL) muso (stranger) amum (3) ma (gate) mi (in) im (see) du (PAST)
+
+**Warning notice.** Do not cross the bridge at night.
+> đödim kükö mi di łołuma vo  
+> /ðøˈdim kyˈkø mi di ɬo.ɬuˈma vo/  
+> đödim (bridge) kükö (night) mi (in) di (not) łołuma (cross) vo (COMMAND)
+
+**Child’s question.** Who built the big ship?
+> vu pođo ama łora du su  
+> /vu poˈðo aˈma ɬoˈra du su/  
+> vu (who) pođo (ship) ama (big) łora (build) du (PAST) su (question)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> arama damo im dü mar möđa łopu vo  
+> /a.raˈma daˈmo im dy mar møˈða ɬoˈpu vo/  
+> arama (moon) damo (sea) im (see) dü (FUTURE) mar (and) möđa (child) łopu (sleep) vo (COMMAND)
+
+## Places
+- Samömdame, “sea city”
+- Małurdu, “salt gate”
+- Ułapođo, “ship market”
+- Mipamapö, “white house”
+- Đödimdame, “sea bridge”
+- Damopomđuđu, “red sea”
+
+## Vocabulary
+water padru · river dada · sea damo · mountain rü · forest puso · plain ema · desert öm · field padri · road mum · gate ma · bridge đödim · house mipa · city samöm · ship pođo · stone mö · iron dum · salt łurdu · grain umur · bread mapedrö · fire radra · sun rupamu · moon arama · star łamda · night kükö · day damu · winter uda · rain üpa · wind romu · hand didüma · heart möva · mouth kadö · child möđa · mother püpü · friend momu · stranger muso · ruler mepem · people semüvö · word demüra · name merdar · law łöva · horse püłö · bird łapu · fish łasupu · tree łopamu · market uła · bell siđi · wall rura · debt komrur · song vođu · be duła · come rirpö · go udum · see im · give dumo · take pörö · hold mir · keep öpi · make ruþa · speak mada · eat mavu · know mumo · open mova · close rapodu · cross łołuma · remember samü · fear romupa · love amu · sleep łopu · build łora · big ama · small da · old po · new đü · good dröri · red pomđuđu · white mapö · black ramimi · cold udru · deep aru · long łapa · quiet þurđur
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 59% | sign 33%, flag 3%, writing 10% |
+| market street | 31% | writing 49%, flag 10%, frieze 20%, sign 16% |
+| civic building | 3% | flag 55%, sigil 52%, gateway 59%, frieze 45%, writing 39% |
+| house front | 71% | gateway 29% |
+| private room | 100% |  |
+| open country | 96% | sign 4% |
+
+## Checks
+- pass · letters are distinct: closest pair m and v, distance 0.18 (floor 0.18)
+- pass · no word is a famous molecule: none shares its outline with about fifty well-known ones
+- pass · strokes suit the medium: every stroke can be made by reed
+- pass · words obey the sound rules: 112 forms tested, inflected ones included
+- pass · no two words sound alike: 101 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 11.1 to 1
+- pass · readable when small: letters stay distinct down to about 14 pixels tall
+- weak · few mirror twins: mirror pairs like b and d: p/m, o/ü, i/ö
+- weak · room for more letters: 8.0 redraws per letter to keep them distinct
+- pass · comfortable word length: 1.6 syllables per word in running text
+- pass · signs are short: the capital takes 9 written units
+- pass · recognisable from sparse cues: median 3 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 8
+- pass · not plastered everywhere: 63% of places show no identity at all
