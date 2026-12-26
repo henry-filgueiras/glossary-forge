@@ -1,6 +1,7 @@
 // node worlds/test.mjs
 import crypto from 'node:crypto';
 import*as E from './engine.js';
+import*as P from './people.js';
 let bad=0;
 const ok=(name,pass,info='')=>{console.log(pass?'ok  ':'FAIL',name,info);if(!pass)bad++};
 const hash=s=>crypto.createHash('sha1').update(s).digest('hex').slice(0,10);
@@ -20,4 +21,14 @@ for(let s=1;s<=1000;s++){const t=town(s,s%2?E.roll(s):E.gutter(s),s%3?'':'The Pr
   const m=E.alphabet(s,t.T.script,[...t.L.cons,...t.L.vow]),ks=Object.keys(m).filter(k=>k!==' '),shapes=ks.map(k=>JSON.stringify(E.glyph(s,m[k],t.T.script).out));if(new Set(shapes).size<ks.length)twin++;
   if(s<=200&&/NaN|undefined/.test(E.skyline(s,0,500,900,300,t.T.skyline,'#000','#ff0')+E.sigil(s,1,1,80,t.T.sigil,'#a','#b')))nan++}
 ok('1,000 villages, no word used twice',rep===0,rep);ok('1,000 alphabets, no two letters alike',twin===0,twin);ok('200 worlds draw cleanly',nan===0,nan);
+/* people */
+{const face=(C,id)=>P.portrait(C,id).match(/<g class="face">.*<\/g>/)[0],places=Array.from({length:60},(_,i)=>P.customs(i));let moved=0,broken=0,alike=0,blank=0;
+  for(let id=1;id<=40;id++)if(new Set(places.map(C=>face(C,id))).size>1)moved++;
+  ok('40 people keep their own face in 60 places',moved===0,moved);
+  for(let s=0;s<2000;s++){const C=P.customs(s);if(/NaN|undefined/.test(P.portrait(C,s)+P.portrait(C,s,{ruler:true})))broken++;
+    if(new Set(C.kinds.map(k=>k.hat+k.wrap)).size<C.n||new Set(C.kinds.map(k=>k.word)).size<C.n)alike++;if(C.kinds.some((_,i)=>/NaN|undefined/.test(P.garment(C,i,'hat')+P.garment(C,i,'wrap'))))blank++}
+  ok('2,000 places draw their people cleanly',broken+blank===0,broken+blank);ok('2,000 places, every kind has its own dress and word',alike===0,alike);
+  /* no garment may belong to women or to men: across many places the dice must be even */
+  const tally={};for(let s=0;s<20000;s++){const C=P.customs(s);if(C.by==='birth')C.kinds.slice(0,2).forEach((k,j)=>{for(const g of[C.tells.includes('hat')&&k.hat,C.tells.includes('wrap')&&k.wrap])if(g)(tally[g]??=[0,0])[j]++})}
+  const worst=Math.max(...Object.values(tally).map(([a,b])=>Math.abs(a-b)/Math.sqrt(a+b)));ok('no garment leans to women or to men',worst<4&&Object.keys(tally).length===27,worst.toFixed(1)+' sigma at most')}
 process.exitCode=bad?1:0;

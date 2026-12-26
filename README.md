@@ -50,7 +50,7 @@ The workbench logs each batch of mutants: which were on screen, which you adopte
 Overlapping exports are safe to combine. Each event records the engine version: bump `ENGINE` in picks.js when the same genome starts to look or sound different. Nothing learns from the log yet; it needs about 100 picks first.
 
 ## Demos and site
-`demos/*.json` work like "The quick brown fox": between them the ten show every option the forge has (each choice in the schema, every sigil fold, eight parts of the colour wheel, both ends of each dial, and both letter styles, in rows and branching), and each has a sentence in its own language that uses all its letters. `showcase()` finds the set, and tests fail if an option you add is not shown. Look at every emblem yourself before publishing. The ninth, Cahaklekete, is the molecule one. The first eight ever made, picked for high scores, are in `demos/early/`, and links to them still work. `npm run site` builds `site/`; `npm run publish-site` pushes it to the `gh-pages` branch. Only the gallery, workbench, `src/` and demos are published, never `picks/`.
+`demos/*.json` work like "The quick brown fox": between them the ten show every option the forge has (each choice in the schema, every sigil fold, eight parts of the colour wheel, both ends of each dial, and both letter styles, in rows and branching), and each has a sentence in its own language that uses all its letters. `showcase()` finds the set, and tests fail if an option you add is not shown. Look at every emblem yourself before publishing. The ninth, Cahaklekete, is the molecule one. The first eight ever made, picked for high scores, are in `demos/early/`, and links to them still work. `npm run site` builds `site/`; `npm run publish-site` pushes it to the `gh-pages` branch. Only the gallery, `rosetta.html`, `people.html`, the workbench, `src/`, the two `worlds/` files the people page needs and the demos are published, never `picks/`.
 
 ## Rules that keep it workable
 - Every random choice uses its own named stream, `stream(g, 'path')`. Never share one between features.
@@ -64,7 +64,7 @@ Overlapping exports are safe to combine. Each event records the engine version: 
 Add genes to `SCHEMA`, a module that reads them (insignia.js is the model), a carrier in `presence.js`, and a check.
 
 ## worlds/: a second, smaller engine
-`worlds/` is separate from `src/` and shares no code with it. Four dials shape a whole place, skyline included. See [worlds/README.md](worlds/README.md).
+`worlds/` is separate from `src/` and shares no code with it. Four dials shape a whole place, skyline included. `people.html` shows its people: the same faces dressed by different places, each with its own idea of what kinds of people there are. See [worlds/README.md](worlds/README.md).
 
 ## Known limits
 - About one culture in five has a letter its sentence cannot reach. The demo search skips those.

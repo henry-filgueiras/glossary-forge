@@ -187,4 +187,4 @@ const alphabet=(seed,D,ids)=>{const seen=new Set(),map={' ':' '};for(const id of
 /* ---------- shortcut: a sharp, heavy, throaty culture ---------- */
 const gutter=seed=>{const r=R('gutter',seed);return{a:.88+r()*.12,w:.68+r()*.3,s:.55+r()*.45,d:.35+r()*.4}};
 
-export{R,mix,clip,DIALS,OBJ,NOISE,roll,lean,temper,gutter,path,glyph,text,naming,cap,sigil,skyline,sign,SOUND,VOWEL,tongue,speak,register,alphabet,content};
+export{R,mix,clip,DIALS,OBJ,NOISE,roll,lean,temper,gutter,path,glyph,text,naming,cap,sigil,skyline,sign,SOUND,VOWEL,tongue,speak,register,alphabet,content,kit};

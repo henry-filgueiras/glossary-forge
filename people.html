@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same faces, other places</title>
+<meta name="description" content="Four invented people, dressed by three invented places. Each place decides what kinds of people there are, and which garment tells you.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=Figtree:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;font:17px/1.5 Figtree,system-ui,sans-serif;background:#16171c;color:#f4f1ec;overflow-x:clip}
+h1,h2{font-family:"Gentium Book Plus",Georgia,serif;font-weight:700}h1{font-size:clamp(34px,8vw,58px);line-height:1.04;margin:0 0 8px}h2{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:0}
+p{margin:0 0 14px;max-width:60ch}.in{max-width:900px;margin:auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+.place{padding:22px 0 8px}.place p{margin:4px 0 12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;padding:0;list-style:none}.key li{display:flex;align-items:center;gap:8px}@media(max-width:480px){.key svg{height:36px!important}.key{gap:6px 12px!important}}.key svg{height:46px;width:auto;background:#efe6d4;border-radius:5px;display:block}.key b,figcaption b{font-weight:600;display:block;line-height:1.2}.key small,figcaption small{font-size:14px;opacity:.8;display:block;line-height:1.2}
+.folk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.4vw,14px)}figure{margin:0}figure svg{display:block;width:100%;border-radius:6px}figcaption{margin-top:6px;font-size:15px;min-height:38px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}button{font:inherit;font-weight:600;font-size:16px;min-height:44px;border-radius:6px;border:1.5px solid #f4f1ec;background:transparent;color:inherit;padding:8px 16px;cursor:pointer}.go{background:#f4f1ec;color:#16171c}
+:focus-visible{outline:3px solid #ffd479;outline-offset:2px}footer{padding-top:44px;font-size:16px}a{color:inherit}
+</style></head><body><main class="in">
+<h1>Same four faces, three places</h1>
+<p>Look down a column: the face never changes. What the clothes say about it does.</p>
+<div id="places" aria-live="polite"></div>
+<div class="row"><button class="go" id="where">Three other places</button><button id="who">Four other people</button></div>
+<footer><p><b>Faces are born, clothes are decided.</b> No place can shape anyone’s face. Each place decides whether people come in kinds, how many, what sorts them, and which garment shows it. Whether a hat is for women or for men is a coin toss every time, so no garment belongs to either.</p>
+<p><b>What isn’t chance.</b> The 15 hats, 12 other garments and three ways of sorting people were chosen by hand. Real societies have many more. They borrow ordinary shapes from real clothing, but none is meant as any real people’s dress.</p>
+<p><a href="./">See the cultures</a> or <a href="workbench.html">make your own</a>.</p></footer>
+</main>
+<script type="module">
+import { customs, kindOf, portrait, garment, PAPER } from './worlds/people.js';
+const $ = id => document.getElementById(id), any = () => 1 + Math.floor(Math.random() * 99999), N = ['no', 'one', 'two', 'three', 'four'];
+let places = [102, 79, 103], people = [8, 24, 35, 46];
+const box = (s, view = '0 0 100 125', label = '') => `<svg viewBox="${view}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><rect width="100" height="125" fill="${PAPER}"/>${s}</svg>`;
+const HOW = { birth: 'You’re born one.', choice: 'You choose yours.', age: 'You grow from one into the next.' };
+const intro = C => C.by === 'none' ? 'Only one kind of person. Everyone dresses alike.' : `${N[C.n][0].toUpperCase() + N[C.n].slice(1)} kinds of people. ${HOW[C.by]} ${C.tells.length > 1 ? 'What’s on your head and shoulders tells which.' : C.tells[0] === 'hat' ? 'The hat tells which.' : 'What’s around your neck and shoulders tells which.'}`;
+const say = k => `<b>${k.word}</b>${k.en ? `<small>${k.en === 'between' ? 'in between' : k.en}</small>` : ''}`;
+const spread = (C, ids) => new Set(ids.map(i => kindOf(C, i))).size;
+function draw() {
+  $('places').innerHTML = places.map(seed => { const C = customs(seed);
+    return `<section class="place"><h2>${C.name}</h2><p>${intro(C)}</p>${C.n > 1 ? `<ul class="key">${C.kinds.map((k, i) => `<li>${C.tells.includes('hat') ? box(garment(C, i, 'hat'), '0 0 100 52') : ''}${C.tells.includes('wrap') ? box(garment(C, i, 'wrap'), '0 58 100 67') : ''}<span>${say(k)}</span></li>`).join('')}</ul>` : ''}
+<div class="folk">${people.map((id, i) => { const k = C.kinds[kindOf(C, id)]; return `<figure>${box(portrait(C, id), undefined, `Person ${i + 1} in ${C.name}`)}<figcaption>${C.n > 1 ? say(k) : ''}</figcaption></figure>`; }).join('')}</div></section>`; }).join('');
+  try { history.replaceState(null, '', `#${places}/${people}`); } catch {}
+}
+// New places differ in how they sort people, and these four people show at least two kinds wherever there are any.
+const elsewhere = () => { const out = [], by = []; for (let i = 0; out.length < 3; i++) { const s = any(), C = customs(s); if (i < 3000 && (by.includes(C.by) || C.n > 1 && spread(C, people) < 2)) continue; out.push(s); by.push(C.by); } return out; };
+const others = () => { for (let i = 0; ; i++) { const p = [any(), any(), any(), any()]; if (i > 500 || places.every(s => { const C = customs(s); return spread(C, p) >= Math.min(C.n, 3); })) return p; } };
+$('where').onclick = () => { places = elsewhere(); draw(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+$('who').onclick = () => { people = others(); draw(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+const m = location.hash.slice(1).split('/').map(x => x.split(',').map(Number)); if (m.length === 2 && m[0].length === 3 && m[1].length === 4 && m.flat().every(Number.isInteger)) [places, people] = m;
+draw();
+</script></body></html>
