@@ -4,10 +4,26 @@ import { makeScript, encode, setText, glyphSvg } from './script.js';
 import { makeLanguage, samples } from './language.js';
 import { makeInsignia } from './insignia.js';
 import { check } from './checks.js';
+import { lookalikes } from './famous.js';
+import { pangram as sentence } from './pangram.js';
 export * from './genome.js'; export * as picks from './picks.js'; export { pace, lineTime, timeOf, route } from './hand.js'; export { describe, PREFIX, MOLECULE } from './kin.js'; export { pangram, showcase, traits } from './pangram.js'; export { encode, decode, setText, glyphSvg, itemName } from './script.js'; export { codex } from './codex.js';
+// Everything a culture is seen to write: its letters, words, names and sample sentences.
+export const written = c => [...c.L.consonants.map(x => x.id), ...c.L.vowels.map(x => x.id), ...Object.values(c.L.words), c.L.endonym, ...c.L.places.map(x => x.form), ...[...c.samples.flatMap(s => s.words), ...sentence(c.L).words].map(w => w.f)];
+// In the molecule style, a word with the outline of a famous molecule has one letter redrawn, until none is left.
+// The genome does not change: the same seed always ends up with the same letters.
+function steerClear(g, p, L, samples) {
+  const redrawn = [], salts = { ...g.salts }; let S = makeScript(g, p, L); if (p['script.style'] !== 'molecule') return { S, redrawn };
+  const all = written({ L, samples });
+  for (let t = 0; t < 40; t++) {
+    const hit = lookalikes(S, all)[0]; if (!hit) break;
+    const [word, like] = hit, id = [...word].reverse().find(x => !L.vset.has(x)) || [...word].at(-1), k = 'letters:' + id; salts[k] = (salts[k] || 0) + 1;
+    redrawn.push({ id, word, like }); S = makeScript({ ...g, salts }, p, L);
+  }
+  return { S, redrawn };
+}
 export function build(genome, { checks = true } = {}) {
-  const g = normalise(genome), { p, notes } = express(g), L = makeLanguage(g, p), S = makeScript(g, p, L), sm = samples(L), I = makeInsignia(g, p, S, L);
-  const c = { g, p, notes, L, S, I, samples: sm };
+  const g = normalise(genome), { p, notes } = express(g), L = makeLanguage(g, p), sm = samples(L), { S, redrawn } = steerClear(g, p, L, sm), I = makeInsignia(g, p, S, L);
+  const c = { g, p, notes, L, S, I, samples: sm, redrawn };
   c.write = (words, o) => setText(S, words.map(w => w.stop || w.digits ? w : { cells: encode(S, L, w.f || w, o) }), o);
   c.glyph = (id, size) => glyphSvg(S, id, size);
   if (checks) Object.assign(c, check(c));

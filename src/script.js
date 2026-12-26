@@ -153,7 +153,7 @@ export function makeScript(g, p, inv) {
     const derived = keyed(g, 'letters', 'mode:' + c.id, 0).chance(p['script.coherence']);
     add(c.id, 'consonant', t => {
       // the ring comes from where the sound is made, its first side group from how; voiced sounds carry double bonds
-      if (mol) return ring(t || !derived ? keyed(g, 'letters', c.id, t) : keyed(g, 'skeletons', 'manner:' + c.manner, 0), { place: c.place, voiced: c.voiced, sides: extra(t), loose: t });
+      if (mol) return ring(t || !derived || g.salts['letters:' + c.id] ? keyed(g, 'letters', c.id, t) : keyed(g, 'skeletons', 'manner:' + c.manner, 0), { place: c.place, voiced: c.voiced, sides: extra(t), loose: t });
       if (!derived || t > 15) return free(c.id, 0)(t);
       const base = skeleton(c.place), r = keyed(g, 'skeletons', 'manner:' + c.manner, t);
       const st = c.manner === 'stop' && !t ? [...base] : walk(r, p, motif, 1 + (t > 8 ? 1 : 0), base);

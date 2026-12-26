@@ -7,7 +7,7 @@ const part = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 // The second line of a double bond: shorter, set to one side.
 const twin = (a, b, toward, gap = .24) => {
   const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L], m = part(a, b, .5), s = (toward[0] - m[0]) * n[0] + (toward[1] - m[1]) * n[1] > 0 ? gap : -gap;
-  const mv = q => [q[0] + n[0] * s, q[1] + n[1] * s]; return bond(mv(part(a, b, .16)), mv(part(a, b, .84)));
+  const mv = q => [q[0] + n[0] * s, q[1] + n[1] * s]; return bond(mv(part(a, b, .16)), mv(part(a, b, .84)), { twin: 1 });
 };
 // Where a sound is made in the mouth picks its ring, so related sounds look related.
 const RING = { lip: 5, ridge: 6, tongue: 4, back: 6, throat: 3 };

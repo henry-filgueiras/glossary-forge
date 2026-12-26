@@ -36,7 +36,7 @@ Stress falls on the second-to-last syllable.
 
 ## Limits
 - Every consonant and vowel has its own letter. It is written left to right.
-- Consonants are rings, and the ring shows where in the mouth the sound is made. Voiced consonants carry double bonds. Vowels are zigzag chains. The letters of a word are bonded together, so each word is one molecule. The shapes are invented: none is meant as a real compound.
+- Consonants are rings, and the ring shows where in the mouth the sound is made. Voiced consonants carry double bonds. Vowels are zigzag chains. The letters of a word are bonded together, so each word is one molecule. The shapes are invented. Words are kept away from the outlines of about fifty famous molecules, but one may still match something real.
 - Easiest letters to confuse: j and e; p and u; š and e.
 - Below about 18 pixels tall, some letters merge.
 - A syllable may close only with m, l. Foreign words get reshaped to fit.
@@ -115,6 +115,7 @@ water kiha · river ci · sea me · mountain temi · forest kade · plain tade �
 
 ## Checks
 - pass · letters are distinct: closest pair j and e, distance 0.18 (floor 0.18)
+- pass · no word is a famous molecule: none shares its outline with about fifty well-known ones
 - pass · strokes suit the medium: every stroke can be made by brush
 - pass · words obey the sound rules: 111 forms tested, inflected ones included
 - pass · no two words sound alike: 99 roots
