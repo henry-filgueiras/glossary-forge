@@ -39,7 +39,7 @@ Stress falls on the last syllable.
 ## Limits
 - Letters are consonants with a built-in “a”. Marks change the vowel; one special mark silences it. It is written right to left.
 - Made for a brush: strokes start heavy and thin out, so very small text fills in.
-- Easiest letters to confuse: b and n; ∅ and #8; t and l. Mirror twins, a trap for learners: k/#0.
+- Easiest letters to confuse: b and n; ∅ and #6; ∅ and #8. Mirror twins, a trap for learners: k/#0.
 - Below about 14 pixels tall, some letters merge.
 - A syllable may close only with m, n, l, r. Foreign words get reshaped to fit.
 - Two consonants open a syllable only as a stop plus l or r.

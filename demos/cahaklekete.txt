@@ -123,7 +123,7 @@ water kiha · river ci · sea me · mountain temi · forest kade · plain tade �
 - pass · signs have contrast: 11.2 to 1
 - weak · readable when small: letters stay distinct down to about 18 pixels tall
 - pass · few mirror twins: no letter is another one reversed
-- pass · room for more letters: 6.1 redraws per letter to keep them distinct
+- pass · room for more letters: 6.2 redraws per letter to keep them distinct
 - pass · comfortable word length: 1.6 syllables per word in running text
 - pass · signs are short: the capital takes 6 written units
 - pass · recognisable from sparse cues: median 3 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 8

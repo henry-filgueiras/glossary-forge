@@ -1,5 +1,5 @@
 # Femame
-“ship people” · seed kin-990 · score 0.79 · valid
+“ship people” · seed kin-990 · score 0.83 · valid
 
 ## Sounds
 | Letter | IPA | As in |
@@ -38,7 +38,7 @@ Stress falls on the last syllable.
 ## Limits
 - Sounds are stacked into one square per syllable: opening consonant left, vowel right, closing consonant below. It is written left to right.
 - Made for a broad pen held at 55 degrees: thickness depends on direction.
-- Easiest letters to confuse: f and w; p and f; #2 and #4. Mirror twins, a trap for learners: p/e, o/∅, u/#0, a/#7.
+- Easiest letters to confuse: f and w; p and f; #2 and #4. Mirror twins, a trap for learners: p/e, t/u, a/#7.
 - Below about 14 pixels tall, some letters merge.
 - A syllable may close only with m, n, l. Foreign words get reshaped to fit.
 - Two consonants open a syllable only as a stop plus l or r.
@@ -117,8 +117,8 @@ water wëfu · river luli · sea metim · mountain nanël · forest lavu · plai
 - pass · writing reads back exactly: spelling to sound, no loss
 - pass · signs have contrast: 10.6 to 1
 - pass · readable when small: letters stay distinct down to about 14 pixels tall
-- weak · few mirror twins: mirror pairs like b and d: p/e, o/∅, u/#0, a/#7
-- pass · room for more letters: 1.9 redraws per letter to keep them distinct
+- weak · few mirror twins: mirror pairs like b and d: p/e, t/u, a/#7
+- pass · room for more letters: 2.6 redraws per letter to keep them distinct
 - pass · comfortable word length: 1.6 syllables per word in running text
 - pass · signs are short: the capital takes 4 written units
 - pass · recognisable from sparse cues: median 5 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 12

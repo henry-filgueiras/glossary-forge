@@ -35,7 +35,7 @@ Stress falls on the second-to-last syllable.
 ## Limits
 - Letters are consonants. Vowels are left out in ordinary writing and added as marks only for teaching. It is written right to left.
 - Made for thread: only horizontal, vertical and 45-degree strokes, all one thickness.
-- Easiest letters to confuse: k and g; ʼ and #1; t and s.
+- Easiest letters to confuse: n and #4; k and g; ʼ and #1. Mirror twins, a trap for learners: t/#4.
 - Below about 14 pixels tall, some letters merge.
 - Unmarked spelling is ambiguous. ma and mi; ra and re; na and ne are written the same.
 - A syllable may close only with b, t, k, g, ʼ, m, n, s, ž, r. Foreign words get reshaped to fit.
@@ -44,7 +44,7 @@ Stress falls on the second-to-last syllable.
 - culture.fold was 3 in the genome but is expressed as 2: a loom only turns by quarter and eighth.
 
 ## Writing by hand
-About 0.3 seconds a letter with a pen, by estimate. Quickest t (0.2), slowest g (0.6).
+About 0.3 seconds a letter with a pen, by estimate. Quickest t (0.2), slowest g (0.5).
 
 ## Samples
 
@@ -110,15 +110,15 @@ water ekaž · river kamab · sea katrar · mountain kremu · forest kakra · pl
 | open country | 98% |  |
 
 ## Checks
-- pass · letters are distinct: closest pair k and g, distance 0.25 (floor 0.24)
+- pass · letters are distinct: closest pair n and #4, distance 0.24 (floor 0.24)
 - pass · strokes suit the medium: every stroke can be made by weaving
 - pass · words obey the sound rules: 124 forms tested, inflected ones included
 - pass · no two words sound alike: 99 roots
 - pass · writing reads back exactly: with vowel marks added
 - pass · signs have contrast: 10.3 to 1
 - pass · readable when small: letters stay distinct down to about 14 pixels tall
-- pass · few mirror twins: no letter is another one reversed
-- pass · room for more letters: 1.7 redraws per letter to keep them distinct
+- pass · few mirror twins: mirror pairs like b and d: t/#4
+- pass · room for more letters: 2.0 redraws per letter to keep them distinct
 - pass · comfortable word length: 2.3 syllables per word in running text
 - pass · few lookalike words: 17% of roots share a spelling without vowel marks
 - pass · signs are short: the capital takes 5 written units
