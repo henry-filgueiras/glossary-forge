@@ -44,5 +44,5 @@ const reach = Math.max(...pts.map(([x, y]) => Math.hypot((x - cx) * fit, out + (
   const frieze = svg(600, 60, R(0, 0, 600, 60, deep) + frz(8, 6, 584, 48, accent));
   const door = { flat: 'M130 280V120H230V280Z', round: 'M130 280V150A50 50 0 0 1 230 150V280Z', pointed: 'M130 280V160Q134 112 180 88Q226 112 230 160V280Z', stepped: 'M130 280V146H146V126H162V106H198V126H214V146H230V280Z' }[p['culture.arch']];
   const gate = svg(360, 290, R(40, 60, 280, 220, main) + `<path d="${{ flat: 'M28 60V34H332V60Z', round: 'M28 60Q180 -34 332 60Z', pointed: 'M28 60L180 4L332 60Z', stepped: 'M28 60V44H80V28H132V12H228V28H280V44H332V60Z' }[p['culture.arch']]}" fill="${deep}"/>` + R(40, 60, 280, 26, light) + frz(46, 61, 268, 24, deep) + `<path d="${door}" fill="${deep}" stroke="${light}" stroke-width="7"/>` + at(85, 160, 27, light) + at(275, 160, 27, light) + R(20, 278, 320, 12, deep));
-  return { pal, sigil: svg(200, 200, `<g transform="translate(100 100) scale(${scale.toFixed(3)})" fill="currentColor">${sig}</g>`), flag, sign, frieze, gate, signText: `${L.capital.name}, ${D}`, signGlyphs: cells.length };
+  return { pal, sigil: svg(200, 200, `<g transform="translate(100 100) scale(${scale.toFixed(3)})" fill="currentColor">${sig}</g>`), flag, sign, frieze, gate, spins: fold > 2 && fold !== 4 && !flip, signText: `${L.capital.name}, ${D}`, signGlyphs: cells.length };
 }

@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 // Builds the public site into site/: a static gallery of demos/, plus the workbench. No dependencies.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
-import { build, codex } from './src/index.js';
-const ORDER = ['junjawa', 'yohikriko', 'atehace', 'elites', 'muwalame', 'trikipegi', 'kekrehopa', 'valilu'], OUT = 'site';
+import { build, codex, pangram, dialsOf, describe } from './src/index.js';
+const ORDER = ['wizesemis', 'narama', 'qridranuhanar', 'sukuthaal', 'culmahuwe', 'femame', 'muwumavu', 'nakramaeza'], OUT = 'site';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(`${OUT}/demos`, { recursive: true });
 cpSync('src', `${OUT}/src`, { recursive: true }); cpSync('index.html', `${OUT}/workbench.html`); writeFileSync(`${OUT}/.nojekyll`, '');
+cpSync('demos/early', `${OUT}/demos`, { recursive: true }); // so links to the first eight keep working
 const fluid = s => s.replace(/ width="\d+" height="\d+"/, ''), DIR = { ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom' };
-const HOW = { alphabet: 'a letter for every sound', abugida: 'consonant letters with vowel marks', abjad: 'consonants only, vowels left out', block: 'sounds stacked into syllable blocks' };
+const HOW = { alphabet: 'a letter for every sound', abugida: 'consonant letters with vowel marks', abjad: 'consonant letters, with the vowels people usually leave out marked here', block: 'sounds stacked into syllable blocks' };
 const bands = ORDER.map((slug, i) => {
   const c = build(JSON.parse(readFileSync(`demos/${slug}.json`, 'utf8'))); if (!c.valid) throw Error(`${slug} no longer passes: ${c.checks.filter(x => x.hard && !x.ok).map(x => x.id)}`);
-  const { I, L, p } = c, s = c.samples[[2, 1, 3, 2, 0, 4, 7, 5][i]];
+  const { I, L, p } = c, s = pangram(L), kind = describe(dialsOf(c.g.seed)); if (s.missing.length) throw Error(`${slug}: its sentence misses ${s.missing}`);
   writeFileSync(`${OUT}/demos/${slug}.json`, JSON.stringify(c.g, null, 1) + '\n'); writeFileSync(`${OUT}/demos/${slug}.txt`, codex(c));
   return `<section id="${slug}" style="--deep:${I.pal.deep};--light:${I.pal.light};--accent:${I.pal.accent};--ink:${I.pal.ink}">
-<div class="a"><div class="in"><h2>${L.name}</h2><p>/${L.ipa(L.endonym)}/, “${L.endonymGloss}”. ${p['script.medium'][0].toUpperCase() + p['script.medium'].slice(1)} script: ${HOW[p['script.type']]}, ${DIR[p['script.direction']]}.</p>
-<div class="t ${p['script.direction']}">${c.write([...s.words, { stop: true }], { size: 56, width: 620, height: 400 }).svg}</div>
-<p class="say">${s.words.map(w => w.f).join(' ')}</p><p>${s.kind}: “${s.en}”</p></div></div>
+<div class="a"><div class="in"><h2>${L.name}</h2><p>/${L.ipa(L.endonym)}/, “${L.endonymGloss}”. ${kind[0].toUpperCase() + kind.slice(1)}. ${p['script.medium'][0].toUpperCase() + p['script.medium'].slice(1)} script: ${HOW[p['script.type']]}, ${DIR[p['script.direction']]}.</p>
+<div class="t ${p['script.direction']}">${c.write([...s.words, { stop: true }], { size: 56, width: 620, height: 400, pointed: true }).svg}</div>
+<p class="say">${s.words.map(w => w.f).join(' ')}</p><p>“${s.en}” It uses all ${s.letters} of their letters.</p></div></div>
 <div class="fr">${fluid(I.frieze)}</div>
 <div class="b"><div class="in"><div class="g">${[['Flag', I.flag], ['Sigil', I.sigil], ['Gateway', I.gate], [`Road sign: ${I.signText}`, I.sign]].map(([t, x]) => `<figure>${fluid(x)}<figcaption>${t}</figcaption></figure>`).join('')}</div>
 <nav><a class="go" href="workbench.html#${slug}">Open in the workbench</a><a href="demos/${slug}.txt">Read the full codex</a><a href="demos/${slug}.json">Genome</a></nav></div></div></section>`;
@@ -32,8 +33,8 @@ h1,h2,.say{font-family:"Gentium Book Plus",Georgia,serif}h1{font-size:clamp(36px
 nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}nav a{border:1.5px solid;border-radius:6px;padding:10px 16px;font-weight:600;text-decoration:none}.go{background:var(--accent);border-color:var(--accent);color:var(--ink)}header nav .go{background:#f4f1ec;color:#16171c;border-color:#f4f1ec}
 :focus-visible{outline:3px solid var(--accent,#fff);outline-offset:3px}@media(max-width:640px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><h1>Glossary forge</h1><p>Eight invented cultures. Each one grew from a single seed: its letters, sounds, grammar, flag, sigil, gateway and road signs all come from the same small set of genes. Nothing here was drawn by hand.</p><nav><a class="go" href="workbench.html">Make your own</a></nav></header>
+<header><h1>Glossary forge</h1><p>“The quick brown fox jumps over the lazy dog” shows you every letter in one go. These eight invented cultures do that for the whole forge: between them they use every kind of script, flag, gateway, sign and grammar it can make. Each has its own quick brown fox, too.</p><nav><a class="go" href="workbench.html">Make your own</a></nav></header>
 <main>${bands.join('\n')}</main>
-<footer><p>The letters and the insignia share one stroke pattern per culture, which is why they look related.</p></footer></body></html>
+<footer><p>Four dials, round to sharp, spare to packed, loose to formal and light to heavy, shape each whole culture at once. Letters and emblems also share one stroke pattern. Nothing here was drawn by hand.</p></footer></body></html>
 `);
 console.log(`${OUT}/ built: ${ORDER.length} cultures`);

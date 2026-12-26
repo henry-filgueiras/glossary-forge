@@ -10,6 +10,8 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
     node cli.mjs evolve coast1.json --gens 6 --pop 6
     node cli.mjs build coast1.json --o out/coast1   # codex.md, SVG glyphs, samples, insignia
     node cli.mjs sweep 1000                         # failure census over random seeds
+    node cli.mjs pangram demos/narama.json          # a sentence using every letter
+    node cli.mjs showcase                           # search again for the demo set
     npm run watch                                   # tests on every save
     python3 -m http.server                          # then open index.html, the workbench
 
@@ -20,6 +22,9 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
 2. `new <seed>` or type that seed into the workbench to see it.
 3. Fix the generator, or add a rule in `express()` (genome.js) with its reason.
 
+## Shared dials: seeds that start with `kin-`
+`random('kin-x')` first rolls four dials (angle, density, symmetry, weight) and lets them tilt the genes, so a culture looks like the work of one people: curvy scripts get a round gateway about 80% of the time, against 25% by chance. Any other seed rolls each gene on its own, exactly as before; a test pins that. The tilts are the two tables in `src/kin.js`. Grammar and colour are left alone. The result is an ordinary genome, so everything else works on it unchanged. "New culture" in the workbench rolls `kin-` seeds; type a seed without the prefix for separate rolls.
+
 ## Picks: a record of taste
 The workbench logs each batch of mutants: which were on screen, which you adopted, passed over or undid. "Copy picks" exports JSON lines. Save them as `picks/<date>.jsonl`, then:
 
@@ -28,7 +33,7 @@ The workbench logs each batch of mutants: which were on screen, which you adopte
 Overlapping exports are safe to combine. Each event records the engine version: bump `ENGINE` in picks.js when the same genome starts to look or sound different. Nothing learns from the log yet; it needs about 100 picks first.
 
 ## Demos and site
-`demos/*.json` are the canonical cultures, and tests require them to stay valid. `npm run site` builds `site/`; `npm run publish-site` pushes it to the `gh-pages` branch. Only the gallery, workbench, `src/` and demos are published, never `picks/`.
+`demos/*.json` work like "The quick brown fox": between them the eight show every option the forge has (each choice in the schema, every sigil fold, eight parts of the colour wheel, both ends of each dial), and each has a sentence in its own language that uses all its letters. `showcase()` finds the set, and tests fail if an option you add is not shown. `awkward()` keeps out look-alikes of hate symbols and one national flag, but it is a coarse rule: **look at every emblem yourself before publishing.** The first eight demos, picked for high scores, are in `demos/early/`, and links to them still work. `npm run site` builds `site/`; `npm run publish-site` pushes it to the `gh-pages` branch. Only the gallery, workbench, `src/` and demos are published, never `picks/`.
 
 ## Rules that keep it workable
 - Every random choice uses its own named stream, `stream(g, 'path')`. Never share one between features.
@@ -44,6 +49,7 @@ Add genes to `SCHEMA`, a module that reads them (insignia.js is the model), a ca
 `worlds/` is separate from `src/` and shares no code with it. Four dials shape a whole place, skyline included. See [worlds/README.md](worlds/README.md).
 
 ## Known limits
+- About one culture in five has a letter its sentence cannot reach. The demo search skips those.
 - The distinctness check compares blurred shapes. It is a stand-in for human confusion, not a measurement of it.
 - Display rates and reading accuracy in presence.js are invented starting values. The rivals are five fixed random cultures; related neighbours will be harder to tell apart.
 - The score rewards legibility and restraint, not beauty.

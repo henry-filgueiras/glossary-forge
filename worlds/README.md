@@ -12,9 +12,9 @@ One roll sets four dials: angle, density, symmetry, weight. Name, script, sigil,
 ## How it differs from src/
 | | `src/` | `worlds/` |
 |---|---|---|
-| Input | a genome of 38 genes, each drawn separately | a seed and four shared dials |
+| Input | a genome of 39 genes; `kin-` seeds tilt them with the same four dials | a seed and four shared dials |
 | Strong at | real languages: grammar, lexicon, block scripts, legibility checks | one look across every object, buildings, place names |
-| Missing | a skyline; a shared temperament across genes | grammar, sentences, legibility checks |
+| Missing | a skyline | grammar, sentences, legibility checks |
 
 ## Rules
 - Same seed, same world. The tests pin worlds people have already seen: 7970 is Xatexa, 11 is Fafsu, 22 is Lulu, and guttural village 23 is Righ. If a change to them is deliberate, update the hashes in the same commit and say why.

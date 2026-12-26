@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { check } from './src/checks.js';
-import { build, random, set, reroll, brood, normalise, codex, picks } from './src/index.js';
+import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, awkward, dialsOf } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
 const shapes = c => Object.fromEntries([...c.S.glyphs].map(([k, v]) => [k, v.d]));
@@ -28,7 +29,19 @@ test('picks survive export and import, rebuild their genomes, and count honestly
   const n = l => { const { adopted, undone, passed, unseen } = picks.summarise(l); return [adopted, undone, passed, unseen]; };
   assert.deepEqual(n([b]), [1, 0, 1, 2]); assert.deepEqual(n([{ ...b, undone: true }]), [0, 1, 1, 2]); assert.deepEqual(n([{ ...b, chosen: null }]), [0, 0, 2, 2]); assert.throws(() => picks.parse('nope'));
 });
-test('the canonical demos are still valid', () => { const f = readdirSync(new URL('demos', import.meta.url)); assert.ok(f.length); for (const x of f) assert.ok(build(JSON.parse(readFileSync(new URL('demos/' + x, import.meta.url)))).valid, x); });
+const demos = d => readdirSync(new URL(d, import.meta.url)).filter(x => x.endsWith('.json')).map(x => [x, JSON.parse(readFileSync(new URL(d + x, import.meta.url)))]);
+test('the demos, early ones included, are still valid', () => { for (const d of ['demos/', 'demos/early/']) { const f = demos(d); assert.ok(f.length); for (const [x, g] of f) assert.ok(build(g).valid, x); } });
+test('the demos between them show every option, each with a sentence that uses every letter', () => {
+  const have = new Set(demos('demos/').flatMap(([x, g]) => { const P = pangram(build(g, { checks: false }).L); assert.deepEqual(P.missing, [], x); assert.equal(awkward(g), null, x); return traits(g); }));
+  const all = new Set(); for (let i = 1; i <= 1200; i++) for (const t of traits(random('kin-' + i))) all.add(t);
+  assert.deepEqual([...all].filter(t => !have.has(t)), []);
+});
+test('seeds without the kin- prefix come out exactly as they did before the dials', () => { const h = createHash('sha1'); for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); h.update([...c.S.glyphs.values()].map(v => v.d).join() + codex(c) + JSON.stringify([c.I.flag, c.I.sigil, c.I.sign, c.I.gate])); } assert.equal(h.digest('hex'), 'a2aa541c85dec80d3ae3889f3cb7286075f55c4d'); });
+test('the dials tie a culture together, and separate rolls do not', () => {
+  const link = pre => { const G = Array.from({ length: 400 }, (_, i) => random(pre + i)), round = f => { const s = G.filter(f); return s.filter(g => g.genes['culture.arch'] === 'round').length / s.length; }; return round(g => g.genes['script.curve'] > .7) - round(g => g.genes['script.curve'] < .3); };
+  assert.ok(link('kin-') > .5); assert.ok(Math.abs(link('c')) < .2); assert.equal(dialsOf('c1'), null);
+  for (let i = 0; i < 60; i++) assert.ok(build(random('kin-t' + i)).valid, 'kin-t' + i);
+});
 // The checks must be able to fail, or passing them means nothing.
 test('checks catch planted faults', () => {
   const plant = (id, f, g = random('bad')) => { const c = build(g); assert.ok(c.valid); f(c); const r = check(c); assert.deepEqual(r.checks.filter(x => x.hard && !x.ok).map(x => x.id), [id]); };
