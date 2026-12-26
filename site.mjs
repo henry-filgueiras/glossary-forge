@@ -35,6 +35,6 @@ nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}nav a{border:1.5px soli
 </style></head><body>
 <header><h1>Glossary forge</h1><p>“The quick brown fox jumps over the lazy dog” shows you every letter in one go. These eight invented cultures do that for the whole forge: between them they use every kind of script, flag, gateway, sign and grammar it can make. Each has its own quick brown fox, too.</p><nav><a class="go" href="workbench.html">Make your own</a></nav></header>
 <main>${bands.join('\n')}</main>
-<footer><p>Four dials, round to sharp, spare to packed, loose to formal and light to heavy, shape each whole culture at once. Letters and emblems also share one stroke pattern. Nothing here was drawn by hand.</p></footer></body></html>
+<footer><p>Four dials, round to sharp, spare to packed, loose to formal and light to heavy, shape each whole culture at once. Letters and emblems also share one stroke pattern. Nothing here was drawn by hand.</p><p><b>Made by chance.</b> Everything here is made at random by a program. It does not choose any name, word, letter, emblem or flag for what it means in the real world, so a likeness to something real is an accident. Emblems are built so that some known hate symbols cannot form, but nothing can rule out every likeness.</p></footer></body></html>
 `);
 console.log(`${OUT}/ built: ${ORDER.length} cultures`);

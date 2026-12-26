@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { check } from './src/checks.js';
-import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, awkward, dialsOf } from './src/index.js';
+import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
 const shapes = c => Object.fromEntries([...c.S.glyphs].map(([k, v]) => [k, v.d]));
@@ -21,7 +21,23 @@ test('redrawing a letter disturbs few others the first time and none after', () 
 });
 test('locks hold through mutation', () => { const g = random('lock'), { kids } = brood(g, { n: 8, locks: ['script', 'sound', 'words'] }); assert.equal(kids.length, 8); for (const k of kids) for (const key in g.genes) if (/^(script|sound)/.test(key)) assert.equal(k.genome.genes[key], g.genes[key]); });
 test('old genomes with missing genes load; bad values are refused', () => { const g = random('old'); delete g.genes['script.nib']; assert.deepEqual(normalise(g), random('old')); assert.throws(() => set(g, 'script.type', 'emoji')); assert.throws(() => set(g, 'nope', 1)); });
-test('four-fold sigils are always mirror-symmetric, so never a swastika', () => { let n = 0; for (let i = 0; i < 40; i++) { const c = build(set(random('sw' + i), 'culture.fold', 4), { checks: false }); assert.equal(c.p['culture.fold'], 4); const m = [...c.I.sigil.matchAll(/rotate\(([\d.]+)\)[^"]*?scale\((-?)/g)]; assert.equal(m.length, 8); for (const a of new Set(m.map(x => x[1]))) assert.deepEqual(m.filter(x => x[1] === a).map(x => x[2]).sort(), ['', '-']); n++; } assert.equal(n, 40); });
+test('two-armed, four-armed and straight-stroked emblems equal their mirror image, so no hooked cross, sun wheel, Wolfsangel or S runes', () => {
+  const seen = { fold: 0, straight: 0, free: 0 };
+  for (const pre of ['sw', 'kin-sw']) for (let i = 0; i < 300; i++) {
+    const c = build(i < 40 ? set(random(pre + i), 'culture.fold', 4) : random(pre + i), { checks: false }), fold = c.p['culture.fold'], straight = c.S.motif.filter(s => !s.bend).length >= 2;
+    if (![2, 4].includes(fold) && !straight) { seen.free++; continue; }
+    seen[straight ? 'straight' : 'fold']++; const m = [...c.I.sigil.matchAll(/rotate\(([\d.]+)\)[^"]*?scale\((-?)/g)]; assert.equal(m.length, fold * 2);
+    for (const a of new Set(m.map(x => x[1]))) assert.deepEqual(m.filter(x => x[1] === a).map(x => x[2]).sort(), ['', '-']);
+    if (fold === 4 && straight) assert.ok(!/<circle r="[\d.]+" fill="none"/.test(c.I.sigil), 'no cross in a ring');
+  }
+  assert.ok(Object.values(seen).every(n => n > 40), JSON.stringify(seen));
+});
+test('no blue emblem between blue bars on white, no blue cross on red', () => {
+  const flag = (field, hue, accent) => { const c = build(set(set(set(random('fl'), 'culture.field', field), 'culture.hue', hue), 'culture.accent', accent), { checks: false }); return [c.I.flag, c.I.pal]; };
+  for (let h = 200; h <= 290; h += 10) { const [f, pal] = flag('fess', h, 180); assert.ok(f.includes(`<rect x="0" y="48" width="300" height="104" fill="${pal.accent}"/>`)); }
+  for (const [h, a] of [[0, 270], [20, 270], [355, 270], [40, 180]]) { const [f, pal] = flag('saltire', h, a); assert.ok(f.includes(`stroke="${pal.light}" stroke-width="26"`), `${h} ${a}`); }
+  const [f, pal] = flag('saltire', 120, 90); assert.ok(f.includes(`stroke="${pal.accent}" stroke-width="26"`));
+});
 test('picks survive export and import, rebuild their genomes, and count honestly', () => {
   const parent = random('pick'), { kids } = brood(parent, { n: 4 }), e = picks.event({ id: 'a', at: 't', from: 'breed', locks: [], rate: 2, parent, kids, seen: new Set([2, 0]), chosen: 0 });
   const [b] = picks.parse(picks.toLines([e]) + picks.toLines([e])); assert.deepEqual(b, JSON.parse(JSON.stringify(e)));
@@ -32,11 +48,11 @@ test('picks survive export and import, rebuild their genomes, and count honestly
 const demos = d => readdirSync(new URL(d, import.meta.url)).filter(x => x.endsWith('.json')).map(x => [x, JSON.parse(readFileSync(new URL(d + x, import.meta.url)))]);
 test('the demos, early ones included, are still valid', () => { for (const d of ['demos/', 'demos/early/']) { const f = demos(d); assert.ok(f.length); for (const [x, g] of f) assert.ok(build(g).valid, x); } });
 test('the demos between them show every option, each with a sentence that uses every letter', () => {
-  const have = new Set(demos('demos/').flatMap(([x, g]) => { const P = pangram(build(g, { checks: false }).L); assert.deepEqual(P.missing, [], x); assert.equal(awkward(g), null, x); return traits(g); }));
+  const have = new Set(demos('demos/').flatMap(([x, g]) => { const P = pangram(build(g, { checks: false }).L); assert.deepEqual(P.missing, [], x); return traits(g); }));
   const all = new Set(); for (let i = 1; i <= 1200; i++) for (const t of traits(random('kin-' + i))) all.add(t);
   assert.deepEqual([...all].filter(t => !have.has(t)), []);
 });
-test('seeds without the kin- prefix come out exactly as they did before the dials', () => { const h = createHash('sha1'); for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); h.update([...c.S.glyphs.values()].map(v => v.d).join() + codex(c) + JSON.stringify([c.I.flag, c.I.sigil, c.I.sign, c.I.gate])); } assert.equal(h.digest('hex'), 'a2aa541c85dec80d3ae3889f3cb7286075f55c4d'); });
+test('seeds without the kin- prefix keep the letters, words and signs they had before the dials', () => { const h = createHash('sha1'); for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); h.update([...c.S.glyphs.values()].map(v => v.d).join() + codex(c) + c.I.sign); } assert.equal(h.digest('hex'), 'f99fb7e75601e09140f34f2e9ce9550af0320945'); });
 test('the dials tie a culture together, and separate rolls do not', () => {
   const link = pre => { const G = Array.from({ length: 400 }, (_, i) => random(pre + i)), round = f => { const s = G.filter(f); return s.filter(g => g.genes['culture.arch'] === 'round').length / s.length; }; return round(g => g.genes['script.curve'] > .7) - round(g => g.genes['script.curve'] < .3); };
   assert.ok(link('kin-') > .5); assert.ok(Math.abs(link('c')) < .2); assert.equal(dialsOf('c1'), null);

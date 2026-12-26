@@ -22,6 +22,8 @@ button{cursor:pointer}button.go{background:var(--accent);color:var(--dark);borde
 <header class="band" id="hero"><h1 id="name">Script and culture forge</h1><div id="sub" class="dim"></div><div id="text"></div><p id="en"></p>
 <div class="row"><button class="go" id="new">New culture</button><button id="undo">Undo</button><button id="nextSample">Next text</button><label class="row">Seed <input class="seed" id="seed" autocomplete="off" spellcheck="false" maxlength="40"></label></div></header>
 <div id="frieze"></div><div id="insig" class="band"></div>
+<style>#chance{background:var(--light);color:var(--dark);padding-top:0}#chance p{margin-bottom:12px}</style>
+<section class="band" id="chance"><p><b>Made by chance.</b> Everything here is made at random by a program. It does not choose any name, word, letter, emblem or flag for what it means in the real world, so a likeness to something real is an accident. Emblems are built so that some known hate symbols cannot form, but nothing can rule out every likeness. If one bothers you, redraw it. The letters share its shape, so they change too.</p><button id="redraw">Redraw this emblem</button></section>
 <style>#kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}.kid{padding:0;border:0;border-radius:8px;overflow:hidden;text-align:left;font-weight:400;display:flex;flex-direction:column}.kid .t{padding:14px;height:130px;overflow:hidden;flex:none}.kid .b{padding:10px 14px 12px;display:grid;grid-template-columns:54px 1fr;gap:10px;font-size:14px;line-height:1.35;flex:1}.lock[aria-pressed=true]{background:var(--ink);color:var(--bg)}</style>
 <section class="band"><h2>Breed</h2><p>Each card is a valid mutant of the culture above. Tap one to adopt it. Lock the parts you already like.</p>
 <div class="row" id="locks"></div><div class="row" style="margin-top:10px"><button class="go" id="more">More mutants</button><button id="evo">Evolve 4 generations</button><label class="row">Change <select id="rate"><option value="1">a little</option><option value="2" selected>some</option><option value="5">a lot</option></select></label></div>
@@ -91,6 +93,7 @@ function show(list, msg, from) {
 function breed() { batch = null; later('Breeding…', () => { const t = performance.now(), r = brood(g, { n: 6, locks, rate: +$('rate').value, salt }); show(r.kids, `${r.kids.length} mutants in ${Math.round(performance.now() - t)} ms, ${r.rejected} invalid discarded.`, 'breed'); }); }
 $('new').onclick = () => { let n; do n = random('kin-' + Math.random().toString(36).slice(2, 8)); while (!build(n).valid); go(n); };
 $('undo').onclick = () => { if (!past.length) return; const p = past.pop(), e = p.ev && log.find(x => x.id === p.ev); if (e) { e.undone = true; savePicks(); } go(p.g, true); };
+$('redraw').onclick = () => { let n = g; do n = reroll(reroll(n, 'motif'), 'sigil'); while (build(n, { checks: false }).I.sigil === c.I.sigil || !build(n).valid); go(n); $('redraw').focus({ preventScroll: true }); };
 $('nextSample').onclick = () => { si++; hero(); };
 $('seed').onchange = e => e.target.value.trim() && go(random(e.target.value.trim()));
 $('more').onclick = () => { judge(null); salt++; breed(); }; $('rate').onchange = breed;
