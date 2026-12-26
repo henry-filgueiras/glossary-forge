@@ -102,7 +102,7 @@ function watch() {
 function hand() {
   const h = pace(c.S), P = c.shown[0], o = g.genes['script.pace'], q = h.letters[0], z = h.letters.at(-1), sec = lineTime(c.S, P.words.map(w => encode(c.S, c.L, w.f, { pointed: true })));
   $('ht').textContent = `About ${h.mean.toFixed(1)} seconds a letter with a pen. ${q.id} is quickest at ${q.s.toFixed(1)}, ${z.id} slowest at ${z.s.toFixed(1)}. Their long sentence at the top takes about ${Math.round(sec)} seconds to write. These are estimates, from a study of pen strokes plus a guess at pen lifts. Trace a few letters below to see how you compare.`;
-  $('pace').value = o || h.mean; $('pv').textContent = o ? o.toFixed(1) : `${h.mean.toFixed(1)}, as it came`; $('paceoff').disabled = !o; $('hs').innerHTML = c.write(P.words, { size: 30, width: Math.min(420, innerWidth * .86), height: 190, pointed: true }).svg; pad();
+  $('pace').max = c.p['script.style'] === 'molecule' ? 1.2 : .9; $('pace').value = o || h.mean; $('pv').textContent = o ? o.toFixed(1) : `${h.mean.toFixed(1)}, as it came`; $('paceoff').disabled = !o; $('hs').innerHTML = c.write(P.words, { size: 30, width: Math.min(420, innerWidth * .86), height: 190, pointed: true }).svg; pad();
 }
 const where = e => { const b = $('pad').getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 110 - 25, (e.clientY - b.top) / b.height * 130 - 20]; };
 $('pad').onpointerdown = e => { e.preventDefault(); $('pad').setPointerCapture(e.pointerId); if (!ink) { pad(' '); ink = { t0: e.timeStamp, len: 0 }; } clearTimeout(ink.wait); ink.at = where(e); ink.el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); ink.el.setAttribute('class', 'you'); ink.d = 'M' + ink.at.join(' ') + 'l.01 0'; ink.el.setAttribute('d', ink.d); $('pad').append(ink.el); };

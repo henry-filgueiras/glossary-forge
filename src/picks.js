@@ -1,6 +1,6 @@
 // A record of taste: which mutants were shown, which were actually on screen, which was adopted.
 // One JSON object per line. Children are stored as differences from their parent.
-export const ENGINE = '0.5.0'; // bump when the same genome starts to look or sound different
+export const ENGINE = '0.10.0'; // bump when the same genome starts to look or sound different
 const pick = (a, b) => Object.fromEntries(Object.keys(a).filter(k => a[k] !== b?.[k]).map(k => [k, a[k]]));
 export const diff = (parent, child) => ({ genes: pick(child.genes, parent.genes), salts: pick(child.salts, parent.salts) });
 export const apply = (parent, d) => ({ ...parent, genes: { ...parent.genes, ...d.genes }, salts: { ...parent.salts, ...d.salts } });

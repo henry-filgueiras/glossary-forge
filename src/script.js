@@ -45,6 +45,64 @@ export function sample(s, n = 8) {
   for (let i = 0; i <= n; i++) { const t = i / n, m = 1 - t; out.push([m * m * a[0] + 2 * m * t * c[0] + t * t * b[0], m * m * a[1] + 2 * m * t * c[1] + t * t * b[1]]); }
   return out;
 }
+// How much of any one stroke is spent beside ink that is already there: 0 to 1, for a stroke width in em.
+// A crossing or a corner is fine. Running alongside another stroke, closer than a sliver of daylight, is not: it makes
+// a clot to look at, and a line you have to retread with care to write. Two strokes that only meet end to end don't count.
+export const TREAD = .45; // set by eye: above it letters look clotted, below it they look meant
+const fine = s => sample(s, Math.max(6, Math.ceil(Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]) * 12)));
+export function tread(strokes, weight, enough = Infinity) { // stops early once past `enough`
+  const near = (weight / U * 1.35) ** 2, L = strokes.filter(s => !s.dot && !s.small).map(fine); let worst = 0;
+  for (const P of L) {
+    let beside = 0, all = 0;
+    for (let i = 1; i < P.length; i++) {
+      const [px, py] = P[i - 1], ux = P[i][0] - px, uy = P[i][1] - py, x = px + ux / 2, y = py + uy / 2, l = Math.sqrt(ux * ux + uy * uy); let hit = false; all += l;
+      for (const Q of L) if (Q !== P && !hit) {
+        let bd = Infinity, bj = 0, bt = 0;
+        for (let j = 1; j < Q.length; j++) {
+          const a = Q[j - 1], b = Q[j], vx = b[0] - a[0], vy = b[1] - a[1], ex = x - a[0], ey = y - a[1], t = (ex * vx + ey * vy) / (vx * vx + vy * vy), u = t < 0 ? 0 : t > 1 ? 1 : t, dx = ex - u * vx, dy = ey - u * vy, d = dx * dx + dy * dy;
+          if (d < bd) { bd = d; bj = j; bt = t; }
+        }
+        if (bd < near && !(bj === 1 && bt < 0) && !(bj === Q.length - 1 && bt > 1)) { const vx = Q[bj][0] - Q[bj - 1][0], vy = Q[bj][1] - Q[bj - 1][1]; hit = Math.abs(ux * vx + uy * vy) > .766 * l * Math.sqrt(vx * vx + vy * vy); } // within 40 degrees counts as alongside
+      }
+      if (hit) beside += l;
+    }
+    worst = Math.max(worst, beside / all); if (worst > enough) return worst;
+  }
+  return worst;
+}
+// Does a loose end, with its ball or serif, bump into a stroke it doesn't belong to?
+export function bumps(strokes, p) {
+  const L = strokes.filter(s => !s.dot && !s.small), w = p['script.weight'] / U, cap = { plain: .5, dot: .95, serif: 1.1 }[p['script.terminal']], near = w * (cap + .5 + .25);
+  return L.some(s => [s.a, s.b].some(e => !L.some(t => t !== s && (same(t.a, e) || same(t.b, e))) && L.some(t => t !== s && fine(t).some(q => Math.hypot(q[0] - e[0], q[1] - e[1]) < near))));
+}
+// Every area the strokes enclose, found from their bare centre lines, and how much daylight is left in each once it is
+// inked. A hole that has filled in completely still shows up here, with nothing left. Areas are in grid steps squared.
+const ROOM = .35; // set by eye: the least daylight an enclosed area may have, or 3.5 stroke widths squared if that is more
+const Q = 16, FX = 1.2, FY = 1, FW = Math.ceil((2 + FX * 2) * Q), FH = Math.ceil((3 + FY * 2) * Q); // sixteenths of a grid step
+const inked = new Uint8Array(FW * FH), pile = new Int32Array(FW * FH);
+export function counters(strokes, p) {
+  const L = strokes.filter(s => !s.dot && !s.small), wall = new Uint8Array(FW * FH), ink = inked.fill(0), r = p['script.weight'] / U / 2, out = [];
+  const blot = (x, y, r) => { const X = (x + FX) * Q, Y = (y + FY) * Q, R = r * Q; for (let j = Math.max(0, Math.ceil(Y - R - .5)); j < Math.min(FH, Y + R); j++) for (let i = Math.max(0, Math.ceil(X - R - .5)); i < Math.min(FW, X + R); i++) if ((i + .5 - X) ** 2 + (j + .5 - Y) ** 2 <= R * R) ink[j * FW + i] = 1; };
+  for (const s of strokes) if (s.dot) blot(...s.dot, r * 1.7);
+  for (const s of L) {
+    const P = sample(s, Math.ceil(Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]) * 26));
+    P.forEach(([x, y], i) => { wall[Math.floor((y + FY) * Q) * FW + Math.floor((x + FX) * Q)] = 1; if (i % 3 === 0) blot(x, y, r); });
+    if (p['script.terminal'] !== 'plain') for (const e of [s.a, s.b]) if (!L.some(t => t !== s && (same(t.a, e) || same(t.b, e)))) blot(...e, r * (p['script.terminal'] === 'dot' ? 1.9 : 1.5));
+  }
+  const seen = wall; for (let i = 0; i < FW; i++) seen[i] = seen[(FH - 1) * FW + i] = 1; for (let i = 0; i < FH; i++) seen[i * FW] = seen[i * FW + FW - 1] = 1; // a rim, so the flood needs no edge checks
+  for (let k = 0, first = true; k < seen.length; k++) if (!seen[k]) {
+    let n = 1, open = 0; pile[0] = k; seen[k] = 1;
+    for (let h = 0; h < n; h++) {
+      const c = pile[h]; if (!ink[c]) open++;
+      if (!seen[c - 1]) { seen[c - 1] = 1; pile[n++] = c - 1; } if (!seen[c + 1]) { seen[c + 1] = 1; pile[n++] = c + 1; }
+      if (!seen[c - FW]) { seen[c - FW] = 1; pile[n++] = c - FW; } if (!seen[c + FW]) { seen[c + FW] = 1; pile[n++] = c + FW; }
+    }
+    if (!first && n > 8) out.push({ area: n / Q / Q, open: open / Q / Q }); first = false; // the first region is the outside; specks of a few cells are only corners
+  }
+  return out;
+}
+export const roomy = p => Math.max(ROOM, 3.5 * (p['script.weight'] / U) ** 2);
+export const pinch = (strokes, p) => Math.min(9, ...counters(strokes, p).map(c => c.open)) / roomy(p); // under 1: some enclosed area is too small to read
 const extent = strokes => {
   const e = [9, 9, -9, -9];
   for (const s of strokes) for (const [x, y] of sample(s)) { e[0] = Math.min(e[0], x); e[1] = Math.min(e[1], y); e[2] = Math.max(e[2], x); e[3] = Math.max(e[3], y); }
@@ -140,36 +198,39 @@ export function makeScript(g, p, inv) {
   const add = (...a) => queue.push(a);
   // Two letters must differ where they stand and also as bare shapes. The second distance is put on the first one's scale.
   const gapTo = (P, ra, ba) => Math.min(1, ...P.map(q => Math.min(dist(q.ra, ra), dist(q.ba, ba) * floor / bareFloor)));
+  // Clear strokes are wanted, but telling letters apart matters more, so the limits give way if nothing else is left.
+  const clear = (st, t) => { if (mol) return true; const slack = Math.max(0, aim ? (t - 120) / 40 : (t - 200) / 100); const most = TREAD + slack * .2; return (slack > 1 || !bumps(st, p)) && tread(st, p['script.weight'], most) <= most && pinch(st, p) >= 1 - slack * .5; };
   const place = (id, kind, make, extra = {}, P = pool) => {
-    let best, bd = -1, tries = 0;
+    let best, bd = -1, tries = 0, clots = 0;
     if (aim && P === pool) { // clear enough comes first, then as close to the pace as can be found
       let off = Infinity;
       for (; tries < 260 && off > .08 + tries * .002; tries++) {
-        const st = make(tries); if (!st.length || !mol && st.length > 9) continue;
+        const st = make(tries, tries - clots); if (!st.length || !mol && st.length > 9) continue; if (!clear(st, tries)) { clots++; continue; }
         const ra = raster(st), ba = bare(st), d = gapTo(P, ra, ba);
         if (d < floor) { if (off === Infinity && d > bd) { bd = d; best = { st, ra, ba }; } continue; }
         const o = Math.abs(route(st).ms / aim - 1); if (o < off) { off = o; bd = d; best = { st, ra, ba }; }
       }
     } else for (; tries < 600; tries++) {
-      const st = make(tries); if (!st.length) continue;
+      const st = make(tries, tries - clots); if (!st.length) continue; if (!clear(st, tries)) { clots++; continue; }
       const ra = raster(st), ba = bare(st), d = gapTo(P, ra, ba);
       if (d > bd) { bd = d; best = { st, ra, ba }; }
       if (d >= floor) break;
     }
-    P.push({ id, ra: best.ra, ba: best.ba }); glyphs.set(id, { id, kind, strokes: best.st, tries, ...extra });
+    P.push({ id, ra: best.ra, ba: best.ba }); glyphs.set(id, { id, kind, strokes: best.st, tries: Math.max(0, tries - clots), ...extra });
   };
   const extra = t => Math.max(0, Math.round((aim ? aim / 330 - 1.2 : p['script.strokes'] - 2)) + (t > 6 ? t % 4 - 1 : 0));
-  const free = (id, k) => t => mol ? tower(keyed(g, 'letters', id, t), { loose: t }) : letter(keyed(g, 'letters', id, t), t > 12 ? { ...p, 'script.motif': p['script.motif'] * Math.max(0, 1 - (t - 12) / 20) } : p, motif, aim ? Math.max(1, n(k) + (t < 6 ? 0 : t % 3 - 1) + (t > 60 ? t % 2 : 0) + (t > 140 ? t % 3 : 0)) : n(k) + (t > 30) + (t > 90)); // motif yields when it crowds letters together
+  // More strokes are for letters that keep coming out too alike (close). A muddy try earns another draw, never more ink.
+  const free = (id, k) => (t, close = t) => mol ? tower(keyed(g, 'letters', id, t), { loose: t }) : letter(keyed(g, 'letters', id, t), close > 12 ? { ...p, 'script.motif': p['script.motif'] * Math.max(0, 1 - (close - 12) / 20) } : p, motif, aim ? Math.max(1, n(k) + (close < 6 ? 0 : close % 3 - 1) + (close > 60 ? close % 2 : 0) + (close > 140 ? close % 3 : 0)) : n(k) + (close > 30) + (close > 90)); // motif yields when it crowds letters together
   // Related sounds share a skeleton (place) and an added stroke (manner), as often as coherence says.
-  const skel = {}, skeleton = pl => skel[pl] ||= letter(keyed(g, 'skeletons', pl, 0), p, motif, n(-1));
+  const skel = {}, skeleton = pl => { for (let t = 0; !skel[pl]; t++) { const st = letter(keyed(g, 'skeletons', pl, t), p, motif, n(-1)); if (clear(st, t * 8)) skel[pl] = st; } return skel[pl]; };
   for (const c of inv.consonants) {
     const derived = keyed(g, 'letters', 'mode:' + c.id, 0).chance(p['script.coherence']);
-    add(c.id, 'consonant', t => {
+    add(c.id, 'consonant', (t, close = t) => { // close: how many tries were too like another letter, not merely muddy
       // the ring comes from where the sound is made, its first side group from how; voiced sounds carry double bonds
       if (mol) return ring(t || !derived || g.salts['letters:' + c.id] ? keyed(g, 'letters', c.id, t) : keyed(g, 'skeletons', 'manner:' + c.manner, 0), { place: c.place, voiced: c.voiced, sides: extra(t), loose: t });
-      if (!derived || t > 15) return free(c.id, 0)(t);
+      if (!derived || close > 15 || t > 60) return free(c.id, 0)(t, close);
       const base = skeleton(c.place), r = keyed(g, 'skeletons', 'manner:' + c.manner, t);
-      const st = c.manner === 'stop' && !t ? [...base] : walk(r, p, motif, 1 + (t > 8 ? 1 : 0), base);
+      const st = c.manner === 'stop' && !t ? [...base] : walk(r, p, motif, 1 + (close > 8 ? 1 : 0), base);
       return c.voiced ? [...st, voiceMark(st, medium)] : st;
     }, { derived, sound: c });
   }

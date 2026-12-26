@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { check } from './src/checks.js';
 import { FAMOUS, parse, match, lookalikes, wordGraph } from './src/famous.js';
-import { bare, bareFor, dist } from './src/script.js';
+import { bare, bareFor, dist, tread, bumps, pinch, counters, TREAD } from './src/script.js';
 import * as M from './src/meaning.js';
 import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written, layout, apart, Rng } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
@@ -55,10 +55,10 @@ test('the demos between them show every option, each with a sentence that uses e
   const all = new Set(); for (let i = 1; i <= 1200; i++) for (const t of traits(random((i % 6 ? 'kin-' : i % 12 ? 'mol-' : 'grow-') + i))) all.add(t);
   assert.deepEqual([...all].filter(t => !have.has(t)), []);
 });
-test('plain seeds keep the words they always had, and the letters they have had since 0.8.0', () => {
+test('plain seeds keep the words they always had, and the letters they have had since 0.10.0', () => {
   const words = createHash('sha1'), letters = createHash('sha1');
   for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); words.update(JSON.stringify([c.L.words, c.L.affixes, c.L.places, c.samples.map(s => s.words.map(w => w.f))])); letters.update([...c.S.glyphs.values()].map(v => v.d).join() + c.I.sign); }
-  assert.equal(words.digest('hex'), 'fb5a146eac8b7923524a171db3edecea9dacb609'); assert.equal(letters.digest('hex'), '65248c482b96a43bd736c10db6011df362ad70bf');
+  assert.equal(words.digest('hex'), 'fb5a146eac8b7923524a171db3edecea9dacb609'); assert.equal(letters.digest('hex'), 'd177229fe2142f9b57e426aeb5e6182fa57fe9ba');
 });
 test('no two letters are one shape moved or resized, in rows, molecules or branching words', () => {
   const sq = [[0, 0], [1, 0], [1, 1], [0, 1]], box = (k, x, y) => sq.map((q, i) => ({ a: [x + q[0] * k, y + q[1] * k], b: [x + sq[(i + 1) % 4][0] * k, y + sq[(i + 1) % 4][1] * k], bend: 0 }));
@@ -96,8 +96,20 @@ test('drawing time: longer, more broken and more numerous strokes take longer, a
   assert.ok(ms(s([0, 0], [0, 3]), s([2, 0], [2, 3])) > ms(s([0, 0], [0, 3]), s([0, 3], [2, 3])));
   const r = route([s([0, 0], [0, 1]), s([2, 2], [2, 1]), s([0, 1], [2, 1])]); assert.equal(r.lifts, 0); assert.equal(r.steps.length, 3);
 });
+test('strokes keep clear of each other and enclosed areas stay open', () => {
+  const s = (a, b, bend = 0) => ({ a, b, bend }), thin = { 'script.weight': .05, 'script.terminal': 'plain' }, fat = { 'script.weight': .105, 'script.terminal': 'dot' };
+  // the letter that started it: y in Wizesemis as it was before 0.10.0, four strokes, three of them fanning out of one corner
+  const y = [s([2, 0], [2, 3], .35), s([2, 3], [1, 3], -.35), s([2, 3], [1, 1]), s([2, 3], [0, 0], .55)];
+  assert.ok(tread(y, .105) > .9); assert.ok(bumps(y, fat)); assert.ok(pinch(y, fat) < 1);
+  assert.equal(tread([s([0, 0], [2, 2]), s([2, 0], [0, 2])], .1), 0, 'a crossing is fine'); assert.equal(tread([s([0, 0], [0, 1]), s([0, 1], [0, 3])], .1), 0, 'so is carrying straight on');
+  const tri = [s([0, 0], [1, 0]), s([1, 0], [0, 1]), s([0, 1], [0, 0])], box = [s([0, 0], [2, 0]), s([2, 0], [2, 2]), s([2, 2], [0, 2]), s([0, 2], [0, 0])];
+  const a = counters(box, thin); assert.equal(a.length, 1); assert.ok(Math.abs(a[0].area - 4) < .3 && a[0].open < a[0].area); assert.ok(pinch(box, fat) > 1); assert.ok(pinch(tri, fat) < 1); assert.equal(counters(tri, { ...fat, 'script.weight': .13 }).length, 1, 'a hole that has filled in still counts');
+  assert.equal(counters(tri.slice(0, 2), thin).length, 0, 'nothing enclosed'); assert.equal(counters([s([0, 0], [2, 2]), s([2, 0], [0, 2]), s([0, 0], [2, 0])], thin).length, 1, 'crossings enclose areas too');
+  let n = 0, bad = 0; for (let i = 0; i < 80; i++) { const c = build(random((i % 4 ? 'kin-' : '') + 'clear' + i), { checks: false }); for (const q of c.S.glyphs.values()) { n++; if (tread(q.strokes, c.p['script.weight']) > TREAD || bumps(q.strokes, c.p) || pinch(q.strokes, c.p) < 1) bad++; } }
+  console.log(`      ${bad} of ${n} letters break a rule`); assert.ok(bad / n < .005);
+});
 test('the pace knob is hit, keeps letters distinct, and is off unless a person sets it', () => {
-  for (const aim of [.3, .5, .8, 1.1]) { const got = []; for (let i = 0; i < 25; i++) { const c = build(set(random('kin-h' + i), 'script.pace', aim)); assert.ok(c.valid, `kin-h${i} at ${aim}`); got.push(pace(c.S).mean); } const m = got.reduce((a, b) => a + b) / got.length; assert.ok(Math.abs(m / aim - 1) < .15, `${aim} gave ${m.toFixed(2)}`); }
+  for (const aim of [.3, .5, .8, .9]) { const got = []; for (let i = 0; i < 25; i++) { const c = build(set(random('kin-h' + i), 'script.pace', aim)); assert.ok(c.valid, `kin-h${i} at ${aim}`); got.push(pace(c.S).mean); } const m = got.reduce((a, b) => a + b) / got.length; assert.ok(Math.abs(m / aim - 1) < .15, `${aim} gave ${m.toFixed(2)}`); }
   assert.equal(random('x').genes['script.pace'], 0); for (const k of brood(random('kin-x'), { n: 12, rate: 5 }).kids) assert.equal(k.genome.genes['script.pace'], 0);
 });
 test('molecule letters pass every check, join up within words, and only appear when asked for', () => {

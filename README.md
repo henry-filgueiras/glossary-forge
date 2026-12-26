@@ -40,7 +40,15 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
 ## Drawing time
 `src/hand.js` estimates how long a person takes to draw a letter: it finds the quickest order for the strokes, then times lines and curves with the model from Cao and Zhai, "Modeling human performance of pen stroke gestures" (CHI 2007). In that study corners cost next to nothing by themselves, but short strokes are slow for their length. Pen lifts, dots and the letter height (8 mm) are **guesses**, and the study measured longer strokes than most of ours. The workbench lets people trace letters and compare; those timings stay in their browser.
 
-`script.pace` is the knob: seconds per letter, 0.3 to 1.2, or 0 to leave it alone. Staying distinct always beats hitting the pace. Below 0.3 letters cannot stay distinct (0.6 for molecules, since a ring has many sides), and above 1.2 the stroke grid is full. It is off for every seed until a person sets it, and mutation never touches it. Carving and weaving would be far slower; the estimate is for copying with a pen.
+`script.pace` is the knob: seconds per letter, 0.3 to 1.2, or 0 to leave it alone. Staying distinct always beats hitting the pace. Below 0.3 letters cannot stay distinct (0.6 for molecules, since a ring has many sides), and stroke letters top out near 0.9, because the rules below leave no room for more (molecules reach 1.2). It is off for every seed until a person sets it, and mutation never touches it. Carving and weaving would be far slower; the estimate is for copying with a pen.
+
+## Clear strokes
+Since 0.10.0 every stroke letter obeys three rules, all in `src/script.js` and all aware of stroke width. Before them about 36% of letters broke at least one; now about 1 in 2,000 does.
+- **No treading beside a line that is already there** (`tread`): at most 45% of a stroke may run within a sliver of other ink. Crossings, corners and carrying straight on are fine. The old check, `overlaps()`, only caught exact retraces.
+- **Loose ends don't bump** (`bumps`): a ball or serif keeps clear of strokes it doesn't belong to.
+- **Enclosed areas stay open** (`counters`, `pinch`): each area the bare centre lines enclose must keep a minimum of daylight once inked, 0.35 of a grid square or 3.5 stroke widths squared, whichever is more. Measuring from the centre lines means a hole that has filled in completely still counts.
+
+The limits were set by eye. Telling letters apart still comes first, so they give way when nothing else is left. A muddy try earns another draw, never an extra stroke. This redrew about 60% of the letters of older seeds; their words did not change, nor did molecule letters or emblems.
 
 ## Picks: a record of taste
 The workbench logs each batch of mutants: which were on screen, which you adopted, passed over or undid. "Copy picks" exports JSON lines. Save them as `picks/<date>.jsonl`, then:
@@ -70,6 +78,8 @@ Add genes to `SCHEMA`, a module that reads them (insignia.js is the model), a ca
 - About one culture in five has a letter its sentence cannot reach. The demo search skips those.
 - `src/meaning.js` decides by hand what 23 pieces mean and which pieces make each of 89 words. That is one person's idea of meaning, not a finding about language, and every culture here shares it. Real languages divide the world differently. `rosetta.html` says so too.
 - Letters are compared twice: where they stand on the line, and again with position and size taken away. Until 0.8.0 only the first was done, so about one culture in five had two letters that were the same shape at different heights. Fixing that redrew some letters in roughly half of all existing seeds; their words did not change.
+- The clear-stroke rules cover letters, not the house motif, so emblems and the full stop can still clot. They also make enclosed shapes rarer (about 7% of letters, from 19%): it is easier to avoid a hole than to make a big one.
+- The drawing-time estimate does not charge for care, such as threading a line past another one.
 - The distinctness check compares blurred shapes. It is a stand-in for human confusion, not a measurement of it.
 - Display rates and reading accuracy in presence.js are invented starting values. The rivals are five fixed random cultures; related neighbours will be harder to tell apart.
 - The score rewards legibility and restraint, not beauty.
