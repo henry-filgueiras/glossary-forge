@@ -2,7 +2,7 @@
 // pangram(L): a sentence in one culture's own language that uses every one of its letters.
 // showcase(): a few cultures that between them use every option the forge has.
 import { random, express, normalise, dialsOf, SCHEMA, Rng, hash } from './genome.js';
-import { PREFIX, MOLECULE } from './kin.js';
+import { PREFIX, MOLECULE, GROW } from './kin.js';
 import { makeLanguage } from './language.js';
 
 const DOES = { see: 'sees', take: 'takes', hold: 'holds', keep: 'keeps', eat: 'eats', know: 'knows', open: 'opens', close: 'closes', cross: 'crosses', remember: 'remembers', fear: 'fears', love: 'loves', build: 'builds', make: 'makes' };
@@ -49,8 +49,9 @@ export function showcase({ n = 8, from = 1200 } = {}) {
   for (const aside = new Set(); ;) {
     const s = cover(n, from, aside), short = s.genomes.filter(g => !complete(g));
     if (!short.length) {
-      // the molecule style is a world of its own, so it gets one culture more: the first whose sentence is complete
-      for (let i = 1; ; i++) { const g = random(MOLECULE + i); if (complete(g)) return { ...s, genomes: [...s.genomes, g], total: s.total + 1, shown: s.shown + 1 }; }
+      // molecule words, in a row and branching, are worlds of their own, so each gets one more: the first whose sentence is complete
+      const more = [MOLECULE, GROW].map(pre => { for (let i = 1; ; i++) { const g = random(pre + i); if (complete(g)) return g; } });
+      return { ...s, genomes: [...s.genomes, ...more], total: s.total + 2, shown: s.shown + 2 };
     }
     for (const g of short) aside.add(g.seed);
   }

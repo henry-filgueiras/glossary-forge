@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { check } from './src/checks.js';
 import { FAMOUS, parse, match, lookalikes, wordGraph } from './src/famous.js';
-import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written } from './src/index.js';
+import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written, layout, apart } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
 const shapes = c => Object.fromEntries([...c.S.glyphs].map(([k, v]) => [k, v.d]));
@@ -50,7 +50,7 @@ const demos = d => readdirSync(new URL(d, import.meta.url)).filter(x => x.endsWi
 test('the demos, early ones included, are still valid', () => { for (const d of ['demos/', 'demos/early/']) { const f = demos(d); assert.ok(f.length); for (const [x, g] of f) assert.ok(build(g).valid, x); } });
 test('the demos between them show every option, each with a sentence that uses every letter', () => {
   const have = new Set(demos('demos/').flatMap(([x, g]) => { const P = pangram(build(g, { checks: false }).L); assert.deepEqual(P.missing, [], x); return traits(g); }));
-  const all = new Set(); for (let i = 1; i <= 1200; i++) for (const t of traits(random((i % 6 ? 'kin-' : 'mol-') + i))) all.add(t);
+  const all = new Set(); for (let i = 1; i <= 1200; i++) for (const t of traits(random((i % 6 ? 'kin-' : i % 12 ? 'mol-' : 'grow-') + i))) all.add(t);
   assert.deepEqual([...all].filter(t => !have.has(t)), []);
 });
 test('seeds without the kin- prefix keep the letters, words and signs they had before the dials', () => { const h = createHash('sha1'); for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); h.update([...c.S.glyphs.values()].map(v => v.d).join() + JSON.stringify([c.L.words, c.L.affixes, c.L.places, c.samples]) + c.I.sign); } assert.equal(h.digest('hex'), '0ddb07cbd8bc6bb69df2aa5ff171a931b84c1261'); });
@@ -82,6 +82,23 @@ test('famous molecules are recognised, told apart from near misses, and never le
   // the graph must be the drawing: in a right-to-left word the next letter hangs off the previous one's left end
   const c = build(set(random('mol-f1'), 'script.direction', 'ltr'), { checks: false }), two = c.L.consonants[0].id + 'a', flat = a => JSON.stringify(a);
   assert.notEqual(flat(wordGraph({ ...c.S, dir: 'rtl' }, [...two])), flat(wordGraph(c.S, [...two])));
+});
+test('branching words always fit, never cross, bond in reading order, and turn every way', () => {
+  const ways = { right: 0, down: 0, left: 0, up: 0 };
+  for (let i = 0; i < 12; i++) {
+    const c = build(random('grow-t' + i)); assert.ok(c.valid, 'grow-t' + i); assert.deepEqual(lookalikes(c.S, written(c)), []);
+    for (const w of new Set(written(c))) {
+      const L = layout(c.S, [...w]); assert.ok(L, `no room for ${w} in grow-t${i}`); assert.deepEqual(L.parts.map(q => q.id), [...w]); assert.equal(L.bonds.length, w.length);
+      L.parts.forEach((a, x) => L.parts.slice(0, x).forEach(b => { for (const s of a.segs) for (const t of b.segs) assert.ok(apart(s, t) > 5, `${w} touches itself`); }));
+      L.bonds.forEach((b, x) => { // bond x arrives at letter x, and stays away from every letter it does not join
+        const near = k => Math.min(...L.parts[k].segs.flat().map(q => Math.hypot(q[0] - b.b[0], q[1] - b.b[1]))); assert.ok(near(x) < .01);
+        L.parts.forEach((q, k) => { if (k !== x && k !== x - 1) for (const s of q.segs) assert.ok(apart([b.a, b.b], s) > 1); });
+        if (x) ways[['right', 'down', 'left', 'up'][Math.round(Math.atan2(b.b[1] - b.a[1], b.b[0] - b.a[0]) / Math.PI * 2 + 4) % 4]]++;
+      });
+    }
+  }
+  assert.ok(Object.values(ways).every(n => n > 60), JSON.stringify(ways));
+  assert.equal(build(random('mol-3')).p['script.grow'], 'row'); assert.equal(build(set(random('kin-3'), 'script.grow', 'free')).p['script.grow'], 'row');
 });
 test('the dials tie a culture together, and separate rolls do not', () => {
   const link = pre => { const G = Array.from({ length: 400 }, (_, i) => random(pre + i)), round = f => { const s = G.filter(f); return s.filter(g => g.genes['culture.arch'] === 'round').length / s.length; }; return round(g => g.genes['script.curve'] > .7) - round(g => g.genes['script.curve'] < .3); };

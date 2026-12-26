@@ -1,7 +1,7 @@
 // Genome = { seed, genes, salts }. Everything downstream is a pure function of it.
 // Every random decision draws from its own named stream, so editing one part
 // does not reshuffle the others. That locality is what makes the edit loop usable.
-import { isKin, isMolecule, DIALS, PULL, favour, spread } from './kin.js';
+import { isKin, isMolecule, isGrown, DIALS, PULL, favour, spread } from './kin.js';
 export function hash(s) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
@@ -32,6 +32,7 @@ const N = (key, min, max, step, doc) => ({ key, kind: 'num', min, max, step, doc
 export const SCHEMA = [
   E('script.type', ['alphabet', 'abugida', 'abjad', 'block'], 'how glyphs map to sounds', [3, 3, 1.5, 2]),
   { ...E('script.style', ['strokes', 'molecule'], 'free strokes, or rings and chains joined by bonds'), still: 'strokes', hand: true },
+  { ...E('script.grow', ['row', 'free'], 'molecule words only: along a line, or in every direction from a starting circle'), still: 'row', hand: true },
   E('script.direction', ['ltr', 'rtl', 'ttb'], 'reading direction', [4, 2, 2]),
   E('script.medium', ['carved', 'brush', 'reed', 'woven'], 'original writing medium; limits which strokes exist'),
   N('script.curve', 0, 1, .05, 'share of curved strokes, where the medium allows them'),
@@ -83,6 +84,7 @@ export function random(seed) {
   for (const s of SCHEMA) {
     const r = stream(g, 'gene:' + s.key), pull = dials && PULL[s.key]?.(dials), like = dials && favour(s.key, dials);
     if (s.key === 'script.style') g.genes[s.key] = isMolecule(g.seed) ? 'molecule' : s.still;
+    else if (s.key === 'script.grow') g.genes[s.key] = isGrown(g.seed) ? 'free' : s.still;
     else if (s.kind === 'enum') g.genes[s.key] = r.weighted(s.opts, like ? s.w.map((w, i) => w * like(s.opts[i])) : s.w);
     else if (s.still !== undefined && !pull) g.genes[s.key] = s.still;
     else { const v = r.range(s.min, s.max); g.genes[s.key] = snap(s, pull ? v + (s.min + pull[0] * (s.max - s.min) - v) * pull[1] : v); }
@@ -143,6 +145,7 @@ export function express(g) {
     fix('script.headline', 'none', 'the bonds already join the letters'); fix('script.terminal', 'plain', 'loose ends carry atoms instead');
     fix('culture.fold', 6, 'the emblem grows like a ring');
   }
+  else p['script.grow'] = 'row'; // means nothing without bonds
   if (p['script.medium'] === 'carved') {
     fix('script.curve', 0, 'a blade cannot turn in wood');
     fix('script.headline', 'none', 'a cut along the grain splits the plank');

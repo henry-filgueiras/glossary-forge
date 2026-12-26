@@ -1,6 +1,7 @@
 // Letters are strokes on a 3 x 4 node grid. The medium decides which strokes are legal.
 import { stream } from './genome.js';
 import { route } from './hand.js';
+import { layout, START } from './grow.js';
 import { ring, chain, tower, spine } from './molecule.js';
 const COLS = 3, ROWS = 4, U = .3; // grid step in em
 export const EM_H = (ROWS - 1) * U;
@@ -181,7 +182,7 @@ export function makeScript(g, p, inv) {
   const inOrder = queue.map(q => glyphs.get(q[0])); glyphs.clear(); for (const q of inOrder) glyphs.set(q.id, q);
   const sorted = []; for (const P of [pool, markPool]) for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) sorted.push([dist(P[i].ra, P[j].ra), P[j].id, P[i].id]);
   sorted.sort((a, b) => a[0] - b[0]);
-  const S = { type: p['script.type'], dir: p['script.direction'], p, motif, glyphs, pairs: sorted, inherent, pool, interpunct: medium === 'carved' };
+  const S = { seed: g.seed, type: p['script.type'], dir: p['script.direction'], p, motif, glyphs, pairs: sorted, inherent, pool, interpunct: medium === 'carved' };
   for (const gl of glyphs.values()) finish(gl, p);
   S.stop = { d: outline(motif, p) };
   return S;
@@ -261,7 +262,26 @@ function cell(S, c) { // -> {w, h, d:[[path, tx, ty, sx, sy]]}
   for (const m of c.marks) { const q = G(m), k = .46, x = w / 2 - (q.x0 + q.w / 2) * k; d.push([q.d, x, q.below ? 100 : -39, k, k]); }
   return { w: Math.max(w, 14), h: 90, d, link };
 }
+// Words that branch: each is a block of its own size, and the blocks run in the reading direction.
+function setGrown(S, words, { size = 40, width = 600 } = {}) {
+  const k = size / 100, W = S.p['script.weight'] * 100, max = width / k - 8, SPACE = 46, out = [], lines = [[]]; let x = 0;
+  const bar = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * W / 2, ny = (b[0] - a[0]) / l * W / 2; return poly([[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]]); };
+  const circle = (r, way) => 'M' + Array.from({ length: 16 }, (_, i) => { const a = way * i * Math.PI / 8; return `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`; }).join('L') + 'Z';
+  const mark = circle(START + W * .35, 1) + circle(Math.max(3.5, START - W * .55), -1);
+  for (const w of words) {
+    let it; const L = w.cells && layout(S, w.cells.map(c => c.base));
+    if (w.stop) it = { w: 27, h: 40, d: [[S.stop.d, 0, 0, .42]], stop: 1 };
+    else if (L) it = { w: L.box[2] - L.box[0], h: L.box[3] - L.box[1], d: [[mark, -L.box[0], -L.box[1], 1], ...L.bonds.map(b => [bar(b.a, b.b), -L.box[0], -L.box[1], 1]), ...L.parts.map(q => [S.glyphs.get(q.id).d, q.at[0] - L.box[0], q.at[1] - L.box[1], 1])] };
+    else { const cs = (w.digits ? w.digits.map(i => '#' + i) : w.cells.map(c => c.base)).map(id => S.glyphs.get(id)); let u = 0; it = { h: 150, d: [] }; for (const gl of cs) { it.d.push([gl.d, u - gl.x0, 30, 1]); u += gl.w + GAP; } it.w = u - GAP; }
+    if (x && x + it.w > max && !it.stop) { lines.push([]); x = 0; } it.x = x; lines.at(-1).push(it); x += it.w + SPACE;
+  }
+  const long = Math.max(20, ...lines.map(l => l.length ? l.at(-1).x + l.at(-1).w : 0)) + 12; let y = 6;
+  for (const l of lines) { const h = Math.max(0, ...l.map(i => i.h)); for (const it of l) { const X = S.dir === 'rtl' ? long - 6 - it.x - it.w : 6 + it.x, Y = y + (h - it.h) / 2; for (const [d, dx, dy, s] of it.d) out.push(`<path d="${d}" transform="matrix(${+(s * k).toFixed(4)} 0 0 ${+(s * k).toFixed(4)} ${+((X + dx) * k).toFixed(2)} ${+((Y + dy) * k).toFixed(2)})"/>`); } y += h + 34; }
+  const w = Math.ceil(long * k), h = Math.ceil((y - 28) * k);
+  return { w, h, inner: out.join(''), svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="currentColor">${out.join('')}</svg>` };
+}
 export function setText(S, words, { size = 40, width = 600, height = 360 } = {}) {
+  if (S.p['script.grow'] === 'free') return setGrown(S, words, { size, width });
   const k = size / 100, vert = S.dir === 'ttb', hasMarks = S.type === 'abugida' || S.type === 'abjad', items = [];
   const mol = S.p['script.style'] === 'molecule', lineH = hasMarks ? 196 : mol ? 172 : 138, top = hasMarks ? 46 : mol ? 42 : 12, bar = S.p['script.headline'], W = S.p['script.weight'] * 100;
   for (const w of words) {
