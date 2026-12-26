@@ -49,7 +49,7 @@ const demos = d => readdirSync(new URL(d, import.meta.url)).filter(x => x.endsWi
 test('the demos, early ones included, are still valid', () => { for (const d of ['demos/', 'demos/early/']) { const f = demos(d); assert.ok(f.length); for (const [x, g] of f) assert.ok(build(g).valid, x); } });
 test('the demos between them show every option, each with a sentence that uses every letter', () => {
   const have = new Set(demos('demos/').flatMap(([x, g]) => { const P = pangram(build(g, { checks: false }).L); assert.deepEqual(P.missing, [], x); return traits(g); }));
-  const all = new Set(); for (let i = 1; i <= 1200; i++) for (const t of traits(random('kin-' + i))) all.add(t);
+  const all = new Set(); for (let i = 1; i <= 1200; i++) for (const t of traits(random((i % 6 ? 'kin-' : 'mol-') + i))) all.add(t);
   assert.deepEqual([...all].filter(t => !have.has(t)), []);
 });
 test('seeds without the kin- prefix keep the letters, words and signs they had before the dials', () => { const h = createHash('sha1'); for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); h.update([...c.S.glyphs.values()].map(v => v.d).join() + JSON.stringify([c.L.words, c.L.affixes, c.L.places, c.samples]) + c.I.sign); } assert.equal(h.digest('hex'), '0ddb07cbd8bc6bb69df2aa5ff171a931b84c1261'); });
@@ -62,6 +62,14 @@ test('drawing time: longer, more broken and more numerous strokes take longer, a
 test('the pace knob is hit, keeps letters distinct, and is off unless a person sets it', () => {
   for (const aim of [.3, .5, .8, 1.1]) { const got = []; for (let i = 0; i < 25; i++) { const c = build(set(random('kin-h' + i), 'script.pace', aim)); assert.ok(c.valid, `kin-h${i} at ${aim}`); got.push(pace(c.S).mean); } const m = got.reduce((a, b) => a + b) / got.length; assert.ok(Math.abs(m / aim - 1) < .15, `${aim} gave ${m.toFixed(2)}`); }
   assert.equal(random('x').genes['script.pace'], 0); for (const k of brood(random('kin-x'), { n: 12, rate: 5 }).kids) assert.equal(k.genome.genes['script.pace'], 0);
+});
+test('molecule letters pass every check, join up within words, and only appear when asked for', () => {
+  for (let i = 0; i < 60; i++) {
+    const c = build(random('mol-t' + i)), voiced = c.L.consonants.filter(x => x.voiced); assert.ok(c.valid, `mol-t${i}: ` + c.checks.filter(x => x.hard && !x.ok).map(x => x.say));
+    for (const x of [...c.L.consonants, ...c.L.vowels]) assert.equal(c.S.glyphs.get(x.id).strokes.link.length, 2);
+    const [a, b] = c.L.consonants, one = w => c.write([{ f: w }]).svg.split('<path').length; assert.equal(one(a.id + 'a' + b.id) - one(a.id) - one('a') - one(b.id) + 2, 2); // two bonds join three letters
+  }
+  const g = random('kin-9'); assert.equal(g.genes['script.style'], 'strokes'); for (const k of brood(g, { n: 12, rate: 5 }).kids) assert.equal(k.genome.genes['script.style'], 'strokes');
 });
 test('the dials tie a culture together, and separate rolls do not', () => {
   const link = pre => { const G = Array.from({ length: 400 }, (_, i) => random(pre + i)), round = f => { const s = G.filter(f); return s.filter(g => g.genes['culture.arch'] === 'round').length / s.length; }; return round(g => g.genes['script.curve'] > .7) - round(g => g.genes['script.curve'] < .3); };

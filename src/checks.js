@@ -1,13 +1,13 @@
-import { MIN_DIST, illegalStrokes, raster, dist, encode, decode } from './script.js';
+import { floorFor, illegalStrokes, raster, dist, encode, decode } from './script.js';
 import { contrast } from './insignia.js';
 import { observe } from './presence.js';
 const band = (v, lo, hi, soft) => v < lo ? Math.max(0, 1 - (lo - v) / soft) : v > hi ? Math.max(0, 1 - (v - hi) / soft) : 1;
 export function check(c) {
-  const { g, p, S, L, I, samples } = c, out = [], N = c.names = {};
+  const { g, p, S, L, I, samples } = c, MIN = floorFor(p), out = [], N = c.names = {};
   const hard = (id, bad, say) => out.push({ id, hard: true, ok: !bad.length, score: bad.length ? 0 : 1, say: bad.length ? `${bad.length} failing: ${bad.slice(0, 4).join(', ')}` : say });
   const soft = (id, score, say) => out.push({ id, hard: false, ok: score >= .6, score, say });
   const forms = [...Object.values(L.words), ...samples.flatMap(s => s.words.map(w => w.f)), L.endonym, ...L.places.map(x => x.form)];
-  hard('letters are distinct', S.pairs.filter(q => q[0] < MIN_DIST).map(q => q[1] + '/' + q[2]), `closest pair ${S.pairs[0][1]} and ${S.pairs[0][2]}, distance ${S.pairs[0][0].toFixed(2)} (floor ${MIN_DIST})`);
+  hard('letters are distinct', S.pairs.filter(q => q[0] < MIN).map(q => q[1] + '/' + q[2]), `closest pair ${S.pairs[0][1]} and ${S.pairs[0][2]}, distance ${S.pairs[0][0].toFixed(2)} (floor ${MIN})`);
   hard('strokes suit the medium', [...S.glyphs.values()].filter(q => illegalStrokes(p['script.medium'], q.strokes).length).map(q => q.id), `every stroke can be made by ${p['script.medium'] === 'carved' ? 'carving' : p['script.medium'] === 'woven' ? 'weaving' : p['script.medium']}`);
   hard('words obey the sound rules', [...new Set(forms)].filter(w => L.violations(w).length).map(w => `${w} (${L.violations(w)[0]})`), `${new Set(forms).size} forms tested, inflected ones included`);
   const inv = {}; for (const [k, w] of Object.entries(L.words)) (inv[w] ||= []).push(k);
@@ -15,7 +15,7 @@ export function check(c) {
   hard('writing reads back exactly', [...new Set(forms)].filter(w => decode(S, encode(S, L, w, { pointed: true })) !== w), S.type === 'abjad' ? 'with vowel marks added' : 'spelling to sound, no loss');
   const cr = contrast(I.pal.deep, I.pal.light); hard('signs have contrast', cr < 4.5 ? [cr.toFixed(1)] : [], `${cr.toFixed(1)} to 1`);
   // legibility: shrink every letter until some pair can no longer be told apart
-  const px = [6, 8, 10, 12, 14, 18, 24].find(h => { const R = S.pool.map(q => raster(S.glyphs.get(q.id).strokes, Math.round(h * .78), h)); return R.every((a, i) => R.slice(0, i).every(b => dist(a, b) > .12)); }) || 32; N.minpx = px;
+  const px = [6, 8, 10, 12, 14, 18, 24].find(h => { const R = S.pool.map(q => raster(S.glyphs.get(q.id).strokes, Math.round(h * .78), h)); return R.every((a, i) => R.slice(0, i).every(b => dist(a, b) > MIN / 2)); }) || 32; N.minpx = px;
   soft('readable when small', band(px, 0, 10, 14), `letters stay distinct down to about ${px} pixels tall`);
   const mir = []; const flip = st => st.map(s => s.dot ? { dot: [2 - s.dot[0], s.dot[1]] } : { ...s, a: [2 - s.a[0], s.a[1]], b: [2 - s.b[0], s.b[1]], bend: -s.bend });
   S.pool.forEach((a, i) => { const m = raster(flip(S.glyphs.get(a.id).strokes)); S.pool.slice(0, i).forEach(b => { if (dist(m, b.ra) < .1) mir.push(`${b.id}/${a.id}`); }); }); N.mirror = mir;

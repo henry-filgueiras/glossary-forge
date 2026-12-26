@@ -4,7 +4,7 @@ import { makeScript, encode, setText, glyphSvg } from './script.js';
 import { makeLanguage, samples } from './language.js';
 import { makeInsignia } from './insignia.js';
 import { check } from './checks.js';
-export * from './genome.js'; export * as picks from './picks.js'; export { pace, lineTime, timeOf, route } from './hand.js'; export { describe, PREFIX } from './kin.js'; export { pangram, showcase, traits } from './pangram.js'; export { encode, decode, setText, glyphSvg, itemName } from './script.js'; export { codex } from './codex.js';
+export * from './genome.js'; export * as picks from './picks.js'; export { pace, lineTime, timeOf, route } from './hand.js'; export { describe, PREFIX, MOLECULE } from './kin.js'; export { pangram, showcase, traits } from './pangram.js'; export { encode, decode, setText, glyphSvg, itemName } from './script.js'; export { codex } from './codex.js';
 export function build(genome, { checks = true } = {}) {
   const g = normalise(genome), { p, notes } = express(g), L = makeLanguage(g, p), S = makeScript(g, p, L), sm = samples(L), I = makeInsignia(g, p, S, L);
   const c = { g, p, notes, L, S, I, samples: sm };

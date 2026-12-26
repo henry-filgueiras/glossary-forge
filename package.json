@@ -1,6 +1,6 @@
 {
   "name": "glossary-forge",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "license": "MIT",
   "description": "Procedural scripts, languages and insignia from one genome",

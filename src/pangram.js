@@ -1,8 +1,8 @@
 // "The quick brown fox jumps over the lazy dog", twice over.
 // pangram(L): a sentence in one culture's own language that uses every one of its letters.
 // showcase(): a few cultures that between them use every option the forge has.
-import { random, express, dialsOf, SCHEMA, Rng, hash } from './genome.js';
-import { PREFIX } from './kin.js';
+import { random, express, normalise, dialsOf, SCHEMA, Rng, hash } from './genome.js';
+import { PREFIX, MOLECULE } from './kin.js';
 import { makeLanguage } from './language.js';
 
 const DOES = { see: 'sees', take: 'takes', hold: 'holds', keep: 'keeps', eat: 'eats', know: 'knows', open: 'opens', close: 'closes', cross: 'crosses', remember: 'remembers', fear: 'fears', love: 'loves', build: 'builds', make: 'makes' };
@@ -38,7 +38,7 @@ export function pangram(L, seed = L.name) {
 
 // Everything a culture shows, after contradictions are settled. Colour counts as eight parts of the wheel.
 export function traits(g) {
-  const { p } = express(g), d = dialsOf(g.seed), out = SCHEMA.filter(s => s.kind === 'enum' && s.key !== 'culture.accent').map(s => `${s.key}=${p[s.key]}`);
+  const { p } = express(normalise(g)), d = dialsOf(g.seed), out = SCHEMA.filter(s => s.kind === 'enum' && s.key !== 'culture.accent').map(s => `${s.key}=${p[s.key]}`);
   out.push(`fold=${p['culture.fold']}`, `colour=${Math.floor(p['culture.hue'] / 45)}`);
   for (const k in d) if (d[k] < .25 || d[k] > .75) out.push(`${k}=${d[k] < .5 ? 'low' : 'high'}`);
   return out;
@@ -48,7 +48,10 @@ export function showcase({ n = 8, from = 1200 } = {}) {
   // a culture whose sentence would miss a letter is set aside, and the search runs again
   for (const aside = new Set(); ;) {
     const s = cover(n, from, aside), short = s.genomes.filter(g => !complete(g));
-    if (!short.length) return s;
+    if (!short.length) {
+      // the molecule style is a world of its own, so it gets one culture more: the first whose sentence is complete
+      for (let i = 1; ; i++) { const g = random(MOLECULE + i); if (complete(g)) return { ...s, genomes: [...s.genomes, g], total: s.total + 1, shown: s.shown + 1 }; }
+    }
     for (const g of short) aside.add(g.seed);
   }
 }

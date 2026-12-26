@@ -19,8 +19,10 @@ export function sections(c) {
   rule('Numbers', `Counting is in base ${p['grammar.base']}: ${Array.from({ length: p['grammar.base'] }, (_, i) => w['#' + i]).join(', ')}, then ${w['#base']} for ${p['grammar.base']}.`);
   if (L.harmony) rule('Vowel harmony', 'Front vowels (e, i, ü, ö) and back vowels (o, u, ë) never share a word. Marks change their vowel to match.');
   const X = [], cl = S.pairs.slice(0, 3).map(q => `${q[1]} and ${q[2]}`);
+  const mol = p['script.style'] === 'molecule';
   X.push(T.type[S.type] + ` It is written ${T.dir[S.dir]}.`);
-  X.push({ carved: 'Made for a blade on wood: no curves, and no horizontal strokes, because a cut along the grain splits the plank.', woven: 'Made for thread: only horizontal, vertical and 45-degree strokes, all one thickness.', brush: 'Made for a brush: strokes start heavy and thin out, so very small text fills in.', reed: `Made for a broad pen held at ${p['script.nib']} degrees: thickness depends on direction.` }[p['script.medium']]);
+  if (mol) X.push('Consonants are rings, and the ring shows where in the mouth the sound is made. Voiced consonants carry double bonds. Vowels are zigzag chains. The letters of a word are bonded together, so each word is one molecule. The shapes are invented: none is meant as a real compound.');
+  else X.push({ carved: 'Made for a blade on wood: no curves, and no horizontal strokes, because a cut along the grain splits the plank.', woven: 'Made for thread: only horizontal, vertical and 45-degree strokes, all one thickness.', brush: 'Made for a brush: strokes start heavy and thin out, so very small text fills in.', reed: `Made for a broad pen held at ${p['script.nib']} degrees: thickness depends on direction.` }[p['script.medium']]);
   X.push(`Easiest letters to confuse: ${cl.join('; ')}.` + (N.mirror.length ? ` Mirror twins, a trap for learners: ${N.mirror.slice(0, 4).join(', ')}.` : ''));
   X.push(`Below about ${N.minpx} pixels tall, some letters merge.`);
   if (S.type === 'abjad') X.push(N.homographs.length ? `Unmarked spelling is ambiguous. ${N.homographs.slice(0, 3).map(h => h.join(' and ')).join('; ')} are written the same.` : 'Unmarked spelling loses vowels, but no two basic words currently collide.');

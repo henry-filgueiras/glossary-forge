@@ -18,9 +18,9 @@ button{cursor:pointer}button.go{background:var(--accent);color:var(--dark);borde
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dim{opacity:.78}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>#hero{background:var(--deep);color:var(--light)}#text{margin:22px auto;min-height:170px}.seed{width:9.5em;font-weight:400}#en{font-size:18px;margin:0 auto 18px}#insig{background:var(--light);color:var(--deep);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3vw,36px);align-items:center}#insig svg{width:100%;max-height:210px}#insig div:first-child svg,.kid .b>svg{outline:1.5px solid currentColor}#frieze svg{width:100%;height:auto}@media(max-width:600px){#insig{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<style>#chem[aria-pressed=true]{background:var(--light);color:var(--deep)}#hero{background:var(--deep);color:var(--light)}#text{margin:22px auto;min-height:170px}.seed{width:9.5em;font-weight:400}#en{font-size:18px;margin:0 auto 18px}#insig{background:var(--light);color:var(--deep);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3vw,36px);align-items:center}#insig svg{width:100%;max-height:210px}#insig div:first-child svg,.kid .b>svg{outline:1.5px solid currentColor}#frieze svg{width:100%;height:auto}@media(max-width:600px){#insig{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <header class="band" id="hero"><h1 id="name">Script and culture forge</h1><div id="sub" class="dim"></div><div id="text"></div><p id="en"></p>
-<div class="row"><button class="go" id="new">New culture</button><button id="undo">Undo</button><button id="nextSample">Next text</button><label class="row">Seed <input class="seed" id="seed" autocomplete="off" spellcheck="false" maxlength="40"></label></div></header>
+<div class="row"><button class="go" id="new">New culture</button><button id="undo">Undo</button><button id="nextSample">Next text</button><button id="chem" aria-pressed="false">Molecule letters</button><label class="row">Seed <input class="seed" id="seed" autocomplete="off" spellcheck="false" maxlength="40"></label></div></header>
 <div id="frieze"></div><div id="insig" class="band"></div>
 <style>#chance{background:var(--light);color:var(--dark);padding-top:0}#chance p{margin-bottom:12px}</style>
 <section class="band" id="chance"><p><b>Made by chance.</b> Everything here is made at random by a program. It does not choose any name, word, letter, emblem or flag for what it means in the real world, so a likeness to something real is an accident. Emblems are built so that some known hate symbols cannot form, but nothing can rule out every likeness. If one bothers you, redraw it. The letters share its shape, so they change too.</p><button id="redraw">Redraw this emblem</button></section>
@@ -72,8 +72,8 @@ function hero() {
 function draw() {
   const { I, L, S, p } = c, st = document.documentElement.style;
   for (const [k, v] of Object.entries({ deep: I.pal.deep, main: I.pal.main, accent: I.pal.accent, light: I.pal.light, dark: I.pal.ink })) st.setProperty('--' + k, v);
-  $('name').textContent = L.name; $('sub').textContent = `/${L.ipa(L.endonym)}/, “${L.endonymGloss}”. ${dialsOf(g.seed) ? (t => t[0].toUpperCase() + t.slice(1) + '. ')(describe(dialsOf(g.seed))) : ''}${p['script.medium'][0].toUpperCase() + p['script.medium'].slice(1)} ${p['script.type']}, ${{ ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom' }[S.dir]}.`;
-  $('seed').value = g.seed; $('undo').disabled = !past.length; hero(); li = 0; hand();
+  $('name').textContent = L.name; $('sub').textContent = `/${L.ipa(L.endonym)}/, “${L.endonymGloss}”. ${dialsOf(g.seed) ? (t => t[0].toUpperCase() + t.slice(1) + '. ')(describe(dialsOf(g.seed))) : ''}${p['script.style'] === 'molecule' ? 'Rings and chains, bonded' : p['script.medium'][0].toUpperCase() + p['script.medium'].slice(1) + ' ' + p['script.type']}, ${{ ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom' }[S.dir]}.`;
+  $('seed').value = g.seed; $('undo').disabled = !past.length; $('chem').setAttribute('aria-pressed', p['script.style'] === 'molecule'); hero(); li = 0; hand();
   $('frieze').innerHTML = fluid(I.frieze); $('insig').innerHTML = [I.flag, I.sigil, I.gate, I.sign].map(x => `<div>${fluid(x)}</div>`).join('');
   $('letters').innerHTML = [...S.glyphs.values()].map(q => `<button data-g="${q.id}">${c.glyph(q.id, 64)}<b>${q.id[0] === '#' ? q.id.slice(1) : q.id === '∅' || q.id === '×' ? '' : q.id}</b>${q.sound ? `/${q.sound.ipa}/<br>${q.sound.hint}<br>${(timeOf(q).ms / 1000).toFixed(1)} s` : q.kind === 'digit' ? 'digit' : q.id === '×' ? 'no vowel' : 'vowel holder'}</button>`).join('');
   $('stress').textContent = `Stress falls on the ${{ initial: 'first', penult: 'second-to-last', final: 'last' }[p['sound.stress']]} syllable.`;
@@ -124,8 +124,9 @@ function show(list, msg, from) {
   eye.disconnect(); document.querySelectorAll('.kid').forEach(k => eye.observe(k));
 }
 function breed() { batch = null; later('Breeding…', () => { const t = performance.now(), r = brood(g, { n: 6, locks, rate: +$('rate').value, salt }); show(r.kids, `${r.kids.length} mutants in ${Math.round(performance.now() - t)} ms, ${r.rejected} invalid discarded.`, 'breed'); }); }
-$('new').onclick = () => { let n; do n = random('kin-' + Math.random().toString(36).slice(2, 8)); while (!build(n).valid); go(n); };
+$('new').onclick = () => { let n; do n = random((Math.random() < .2 ? 'mol-' : 'kin-') + Math.random().toString(36).slice(2, 8)); while (!build(n).valid); go(n); };
 $('undo').onclick = () => { if (!past.length) return; const p = past.pop(), e = p.ev && log.find(x => x.id === p.ev); if (e) { e.undone = true; savePicks(); } go(p.g, true); };
+$('chem').onclick = () => { go(set(g, 'script.style', g.genes['script.style'] === 'molecule' ? 'strokes' : 'molecule')); $('chem').focus({ preventScroll: true }); };
 $('redraw').onclick = () => { let n = g; do n = reroll(reroll(n, 'motif'), 'sigil'); while (build(n, { checks: false }).I.sigil === c.I.sigil || !build(n).valid); go(n); $('redraw').focus({ preventScroll: true }); };
 $('nextSample').onclick = () => { si++; hero(); };
 $('seed').onchange = e => e.target.value.trim() && go(random(e.target.value.trim()));

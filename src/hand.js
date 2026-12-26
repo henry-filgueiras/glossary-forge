@@ -17,8 +17,19 @@ export function stroke(s, k = 1) {
 const flip = s => s.dot ? s : { ...s, a: s.b, b: s.a, bend: -s.bend || 0 };
 const ends = s => s.dot ? [s.dot, s.dot] : [s.a, s.b];
 // The quickest order and direction in which to draw the strokes. Returns { ms, lifts, steps: [{ stroke, at, ms }] }.
+function near(strokes, k) { // for letters of ten strokes or more: from every start, always take the nearest next stroke
+  let best = null; const reach = (p, q) => gap(ends(p)[1], ends(q)[0]) * k;
+  for (const first of strokes.flatMap(s => [s, flip(s)])) {
+    const left = strokes.filter(s => s !== first && !(first.a && s.a === first.b && s.b === first.a) && !(first.dot && s === first)), seq = [first];
+    while (left.length) { let w = Infinity, pick, i0; left.forEach((s, i) => { for (const q of [s, flip(s)]) { const v = reach(seq.at(-1), q); if (v < w) { w = v; pick = q; i0 = i; } } }); left.splice(i0, 1); seq.push(pick); }
+    let ms = 0, lifts = 0; const steps = seq.map((s, i) => { if (i) { const d = reach(seq[i - 1], s); if (d > .01 || s.dot || seq[i - 1].dot) { lifts++; ms += LIFT + (d > .01 ? AIR * line(d) : 0); } } const x = { stroke: s, at: ms, ms: stroke(s, k) }; ms += x.ms; return x; });
+    if (!best || ms < best.ms) best = { ms, lifts, steps };
+  }
+  return best;
+}
 export function route(strokes, k = 1) {
   const n = strokes.length; if (!n) return { ms: 0, lifts: 0, steps: [] };
+  if (n > 9) return near(strokes, k);
   const both = strokes.map(s => [s, flip(s)]), cost = strokes.map(s => stroke(s, k)), size = 1 << n, best = new Float64Array(size * n * 2).fill(Infinity), from = new Int32Array(size * n * 2).fill(-1);
   const hop = (p, q) => {
     const d = gap(ends(p)[1], ends(q)[0]) * k; if (d > .01) return LIFT + AIR * line(d); if (p.dot || q.dot) return LIFT;

@@ -1,9 +1,13 @@
 // Letters are strokes on a 3 x 4 node grid. The medium decides which strokes are legal.
 import { stream } from './genome.js';
 import { route } from './hand.js';
+import { ring, chain, tower, spine } from './molecule.js';
 const COLS = 3, ROWS = 4, U = .3; // grid step in em
 export const EM_H = (ROWS - 1) * U;
 export const MIN_DIST = .24;
+// Blurred shapes cannot tell a closed ring from an open chain, so molecule letters measure closer than they look.
+// Pairs at .19 were checked by eye and are plainly different; .18 is a judgement, not a measurement.
+export const floorFor = p => p['script.style'] === 'molecule' ? .18 : MIN_DIST;
 
 export function legal(medium, dx, dy) {
   if (!dx && !dy) return false;
@@ -118,7 +122,7 @@ export const dist = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) d 
 
 export const itemName = (id, kind) => kind === 'carrier' ? 'carrier' : kind === 'digit' ? 'digit' + id.slice(1) : kind === 'mark' ? 'mark:' + id : id; // the X in reroll letters:X
 export function makeScript(g, p, inv) {
-  const medium = p['script.medium'], motif = makeMotif(g, p), glyphs = new Map(), pool = [], markPool = [];
+  const mol = p['script.style'] === 'molecule', floor = floorFor(p), medium = p['script.medium'], motif = mol ? spine(stream(g, 'motif')) : makeMotif(g, p), glyphs = new Map(), pool = [], markPool = [];
   // With a pace set, it decides how many strokes a letter gets. Around a quarter of a second each, pen lifts included.
   const aim = p['script.pace'] * 1000, want = aim ? Math.min(6, aim / (aim > 700 ? 235 : 270)) : p['script.strokes'], n = k => Math.max(1, Math.round(want + k));
   // Letters the user has redrawn are placed last, so they work around the others and not the reverse.
@@ -129,24 +133,27 @@ export function makeScript(g, p, inv) {
     if (aim && P === pool) { // clear enough comes first, then as close to the pace as can be found
       let off = Infinity;
       for (; tries < 260 && off > .08 + tries * .002; tries++) {
-        const st = make(tries); if (!st.length || st.length > 9) continue;
+        const st = make(tries); if (!st.length || !mol && st.length > 9) continue;
         const ra = raster(st), d = Math.min(1, ...P.map(q => dist(q.ra, ra)));
-        if (d < MIN_DIST) { if (off === Infinity && d > bd) { bd = d; best = { st, ra }; } continue; }
+        if (d < floor) { if (off === Infinity && d > bd) { bd = d; best = { st, ra }; } continue; }
         const o = Math.abs(route(st).ms / aim - 1); if (o < off) { off = o; bd = d; best = { st, ra }; }
       }
-    } else for (; tries < 220; tries++) {
+    } else for (; tries < (mol ? 600 : 220); tries++) {
       const st = make(tries), ra = raster(st), d = Math.min(1, ...P.map(q => dist(q.ra, ra)));
       if (st.length && d > bd) { bd = d; best = { st, ra }; }
-      if (st.length && d >= MIN_DIST) break;
+      if (st.length && d >= floor) break;
     }
     P.push({ id, ra: best.ra }); glyphs.set(id, { id, kind, strokes: best.st, tries, ...extra });
   };
-  const free = (id, k) => t => letter(keyed(g, 'letters', id, t), t > 12 ? { ...p, 'script.motif': p['script.motif'] * Math.max(0, 1 - (t - 12) / 20) } : p, motif, aim ? Math.max(1, n(k) + (t < 6 ? 0 : t % 3 - 1) + (t > 60 ? t % 2 : 0) + (t > 140 ? t % 3 : 0)) : n(k) + (t > 30) + (t > 90)); // motif yields when it crowds letters together
+  const extra = t => Math.max(0, Math.round((aim ? aim / 330 - 1.2 : p['script.strokes'] - 2)) + (t > 6 ? t % 4 - 1 : 0));
+  const free = (id, k) => t => mol ? tower(keyed(g, 'letters', id, t), { loose: t }) : letter(keyed(g, 'letters', id, t), t > 12 ? { ...p, 'script.motif': p['script.motif'] * Math.max(0, 1 - (t - 12) / 20) } : p, motif, aim ? Math.max(1, n(k) + (t < 6 ? 0 : t % 3 - 1) + (t > 60 ? t % 2 : 0) + (t > 140 ? t % 3 : 0)) : n(k) + (t > 30) + (t > 90)); // motif yields when it crowds letters together
   // Related sounds share a skeleton (place) and an added stroke (manner), as often as coherence says.
   const skel = {}, skeleton = pl => skel[pl] ||= letter(keyed(g, 'skeletons', pl, 0), p, motif, n(-1));
   for (const c of inv.consonants) {
     const derived = keyed(g, 'letters', 'mode:' + c.id, 0).chance(p['script.coherence']);
     add(c.id, 'consonant', t => {
+      // the ring comes from where the sound is made, its first side group from how; voiced sounds carry double bonds
+      if (mol) return ring(t || !derived ? keyed(g, 'letters', c.id, t) : keyed(g, 'skeletons', 'manner:' + c.manner, 0), { place: c.place, voiced: c.voiced, sides: extra(t), loose: t });
       if (!derived || t > 15) return free(c.id, 0)(t);
       const base = skeleton(c.place), r = keyed(g, 'skeletons', 'manner:' + c.manner, t);
       const st = c.manner === 'stop' && !t ? [...base] : walk(r, p, motif, 1 + (t > 8 ? 1 : 0), base);
@@ -163,7 +170,8 @@ export function makeScript(g, p, inv) {
     return out;
   }, extra, markPool);
   for (const v of inv.vowels) {
-    if (!marks) add(v.id, 'vowel', free(v.id, p['script.type'] === 'block' ? -1 : -.5), { sound: v });
+    if (mol) add(v.id, 'vowel', t => chain(keyed(g, 'letters', v.id, t), { sides: Math.min(3, (v.id !== 'a' && 1) + (t > 6 ? t % 3 : 0)), loose: t }), { sound: v });
+    else if (!marks) add(v.id, 'vowel', free(v.id, p['script.type'] === 'block' ? -1 : -.5), { sound: v });
     else if (v.id !== inherent) mark(v.id, { sound: v, below: keyed(g, 'letters', 'pos:' + v.id, 0).chance(.3) });
   }
   if (marks || p['script.type'] === 'block') add('∅', 'carrier', free('carrier', -1));
@@ -192,6 +200,7 @@ export function outline(strokes, p) {
   for (const s of strokes) if (!s.dot) for (const q of [s.a, s.b]) deg[key(q)] = (deg[key(q)] || 0) + 1;
   for (const s of strokes) {
     if (s.dot) { const [x, y] = T(s.dot), r = W * .85 + 1; out.push(med === 'woven' ? poly([[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]]) : disc(x, y, r)); continue; }
+    if (s.wedge) { const a = T(s.a), b = T(s.b), l = Math.hypot(b[0] - a[0], b[1] - a[1]), h = W * 1.15, x = -(b[1] - a[1]) / l * h, y = (b[0] - a[0]) / l * h; out.push(poly([a, [b[0] + x, b[1] + y], [b[0] - x, b[1] - y]])); continue; }
     let P = sample(s, s.bend ? 14 : 6).map(T); const L = [], R = [], m = P.length - 1;
     if (med === 'woven') { const a = P[0], b = P[m], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ex = (b[0] - a[0]) / l * W / 2, ey = (b[1] - a[1]) / l * W / 2; P = [...P]; P[0] = [a[0] - ex, a[1] - ey]; P[m] = [b[0] + ex, b[1] + ey]; }
     let w0, w1, last;
@@ -247,14 +256,14 @@ function cell(S, c) { // -> {w, h, d:[[path, tx, ty, sx, sy]]}
     put(c.on, 0, 0, vx, H * 90); put([c.v], vx + 5, 0, 36, H * 90); if (c.co.length) put(c.co, 14, H * 90 + 10, 54, 90 - H * 90 - 8);
     return { w: 82, h: 94, d };
   }
-  const gl = G(c.base); d.push([gl.d, -gl.x0, 0, 1, 1]);
+  const gl = G(c.base), link = gl.strokes.link?.map(([x, y]) => [x * U * 100 - gl.x0, y * U * 100]); d.push([gl.d, -gl.x0, 0, 1, 1]);
   let w = gl.w;
   for (const m of c.marks) { const q = G(m), k = .46, x = w / 2 - (q.x0 + q.w / 2) * k; d.push([q.d, x, q.below ? 100 : -39, k, k]); }
-  return { w: Math.max(w, 14), h: 90, d };
+  return { w: Math.max(w, 14), h: 90, d, link };
 }
 export function setText(S, words, { size = 40, width = 600, height = 360 } = {}) {
   const k = size / 100, vert = S.dir === 'ttb', hasMarks = S.type === 'abugida' || S.type === 'abjad', items = [];
-  const lineH = hasMarks ? 196 : 138, top = hasMarks ? 46 : 12, bar = S.p['script.headline'], W = S.p['script.weight'] * 100;
+  const mol = S.p['script.style'] === 'molecule', lineH = hasMarks ? 196 : mol ? 172 : 138, top = hasMarks ? 46 : mol ? 42 : 12, bar = S.p['script.headline'], W = S.p['script.weight'] * 100;
   for (const w of words) {
     if (w.stop) { items.push({ cells: [{ w: 27, h: 40, d: [[S.stop.d, 0, vert ? 0 : 25, .42, .42]] }], stop: 1 }); continue; }
     items.push({ digits: !!w.digits, cells: w.digits ? w.digits.map(i => cell(S, { base: '#' + i, marks: [] })) : w.cells.map(c => cell(S, c)) });
@@ -267,10 +276,11 @@ export function setText(S, words, { size = 40, width = 600, height = 360 } = {})
   const put = (d, X, Y, sx, sy) => out.push(`<path d="${d}" transform="matrix(${+(sx * k).toFixed(4)} 0 0 ${+(sy * k).toFixed(4)} ${+(X * k).toFixed(2)} ${+(Y * k).toFixed(2)})"/>`);
   lines.forEach((l, li) => {
     for (const { it, x, L } of l) {
-      let u = x;
+      let u = x, prev = null;
       for (const c of it.cells) {
         const X = vert ? TW - (li + 1) * colW + (colW - c.w) / 2 : S.dir === 'rtl' ? TW - 6 - u - c.w : 6 + u, Y = vert ? u + (hasMarks ? 48 : 14) : li * lineH + top;
         for (const [d, dx, dy, sx, sy] of c.d) put(d, X + dx, Y + dy, sx, sy);
+        if (c.link && !it.digits) { const ends = c.link.map(q => [X + q[0], Y + q[1]]); if (prev) { const [a, b] = S.dir === 'rtl' ? [prev[0], ends[1]] : [prev[1], ends[0]], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * W / 2, ny = (b[0] - a[0]) / l * W / 2; put(poly([[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]]), 0, 0, 1, 1); } prev = ends; }
         u += adv(c);
       }
       if (bar !== 'none' && !it.stop && !it.digits) { const X = S.dir === 'rtl' ? TW - 6 - x - L + GAP : 6 + x, Y = li * lineH + top + (bar === 'top' ? 0 : 90); put(poly([[-5, -W / 2], [L - GAP + 5, -W / 2], [L - GAP + 5, W / 2], [-5, W / 2]]), X, Y, 1, 1); }
@@ -281,7 +291,7 @@ export function setText(S, words, { size = 40, width = 600, height = 360 } = {})
   return { w, h, inner: out.join(''), svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="currentColor">${out.join('')}</svg>` };
 }
 export function glyphSvg(S, id, size = 64) {
-  const gl = S.glyphs.get(id), m = gl.kind === 'mark', pad = 16, w = 60 + pad * 2, h = 90 + pad * 2;
+  const gl = S.glyphs.get(id), m = gl.kind === 'mark', pad = S.p['script.style'] === 'molecule' ? 32 : 16, w = 60 + pad * 2, h = 90 + pad * 2;
   const ghost = m ? `<path d="${S.glyphs.get('∅').d}" opacity=".16" transform="translate(${pad + 30 - S.glyphs.get('∅').x0 - S.glyphs.get('∅').w / 2} ${gl.below ? 0 : 44}) scale(1 .85)"/>` : '';
   const t = m ? `translate(${pad + 30 - (gl.x0 + gl.w / 2) * .6} ${gl.below ? 82 : 4}) scale(.6)` : `translate(${pad + 30 - gl.x0 - gl.w / 2} ${pad})`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h + (m ? 8 : 0)}" height="${size}" fill="currentColor">${ghost}<path d="${gl.d}" transform="${t}"/></svg>`;
