@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs'
 import { build, codex, pangram, dialsOf, describe } from './src/index.js';
 const ORDER = ['wizesemis', 'cahaklekete', 'narama', 'semuvodame', 'qridranuhanar', 'sukuthaal', 'culmahuwe', 'femame', 'muwumavu', 'nakramaeza'], OUT = 'site';
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(`${OUT}/demos`, { recursive: true });
-cpSync('src', `${OUT}/src`, { recursive: true }); cpSync('index.html', `${OUT}/workbench.html`); writeFileSync(`${OUT}/.nojekyll`, '');
+cpSync('src', `${OUT}/src`, { recursive: true }); cpSync('index.html', `${OUT}/workbench.html`); cpSync('rosetta.html', `${OUT}/rosetta.html`); writeFileSync(`${OUT}/.nojekyll`, '');
 cpSync('demos/early', `${OUT}/demos`, { recursive: true }); // so links to the first eight keep working
 const fluid = s => s.replace(/ width="\d+" height="\d+"/, ''), DIR = { ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom' };
 const HOW = { alphabet: 'a letter for every sound', abugida: 'consonant letters with vowel marks', abjad: 'consonant letters, with the vowels people usually leave out marked here', block: 'sounds stacked into syllable blocks' };
@@ -33,7 +33,7 @@ h1,h2,.say{font-family:"Gentium Book Plus",Georgia,serif}h1{font-size:clamp(36px
 nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}nav a{border:1.5px solid;border-radius:6px;padding:10px 16px;font-weight:600;text-decoration:none}.go{background:var(--accent);border-color:var(--accent);color:var(--ink)}header nav .go{background:#f4f1ec;color:#16171c;border-color:#f4f1ec}
 :focus-visible{outline:3px solid var(--accent,#fff);outline-offset:3px}@media(max-width:640px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><h1>Glossary forge</h1><p>“The quick brown fox jumps over the lazy dog” shows you every letter in one go. These ten invented cultures do that for the whole forge: between them they use every kind of script, flag, gateway, sign and grammar it can make. Each has its own quick brown fox, too.</p><nav><a class="go" href="workbench.html">Make your own</a></nav></header>
+<header><h1>Glossary forge</h1><p>“The quick brown fox jumps over the lazy dog” shows you every letter in one go. These ten invented cultures do that for the whole forge: between them they use every kind of script, flag, gateway, sign and grammar it can make. Each has its own quick brown fox, too.</p><nav><a class="go" href="rosetta.html">Read three languages at once</a><a href="workbench.html">Make your own</a></nav></header>
 <main>${bands.join('\n')}</main>
 <footer><p>Four dials, round to sharp, spare to packed, loose to formal and light to heavy, shape each whole culture at once. Letters and emblems also share one stroke pattern. Nothing here was drawn by hand.</p><p><b>Made by chance.</b> Everything here is made at random by a program. It does not choose any name, word, letter, emblem or flag for what it means in the real world, so a likeness to something real is an accident. Emblems are built so that some known hate symbols cannot form, but nothing can rule out every likeness.</p></footer></body></html>
 `);

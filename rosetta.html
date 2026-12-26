@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rosetta</title>
+<meta name="description" content="Invented languages that share no words and no word order, but draw every sentence as the same molecule of meaning. Learn 23 pieces and read a language nobody has ever spoken.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:wght@400;700&family=Figtree:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-padding-bottom:120px}
+body{margin:0;font:17px/1.5 Figtree,system-ui,sans-serif;background:#16171c;color:#f4f1ec;padding-bottom:110px;overflow-x:clip}
+h1,h2,h3,.en{font-family:"Gentium Book Plus",Georgia,serif;font-weight:700}h1{font-size:clamp(34px,8vw,58px);line-height:1.04;margin:0 0 8px}h2{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0 0 8px}h3{font-size:24px;line-height:1.1;margin:0}
+p{margin:0 0 14px;max-width:62ch}.in{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}section{padding-top:clamp(52px,9vw,96px)}header.in{padding-top:clamp(20px,4vw,48px)}
+button,select{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:6px;border:1.5px solid #f4f1ec66;background:transparent;padding:8px 14px;cursor:pointer}select{background:#16171c;padding:8px}
+button[aria-pressed=true],.go{background:#f4f1ec;color:#16171c;border-color:#f4f1ec;font-weight:600}
+:focus-visible{outline:3px solid #ffd479;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bar{justify-content:space-between;margin:14px 0 12px;gap:10px 18px}.en{font-size:clamp(23px,5vw,34px);line-height:1.15}.seg{display:flex;flex:none}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.own{margin:12px 0 2px}.own[hidden]{display:none}
+.langs{display:grid;gap:6px}@media(min-width:860px){.langs{grid-template-columns:repeat(3,1fr);gap:12px}}
+@media(max-width:859px){.langs.near{grid-template-columns:repeat(3,1fr);gap:4px}.near .lang{padding:10px 6px}.near .top{display:block}.near .top span{display:block;text-align:left;font-size:15px;line-height:1.25}.near .top small{display:block;margin:0}.near h3{font-size:19px}.near .script{padding:0 2px}}
+.lang{background:var(--deep);color:var(--light);border-radius:8px;padding:12px 14px 10px;overflow:hidden}.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.top span{text-align:right}.top small{opacity:.8;font-size:14px;margin-left:8px;display:inline-block;white-space:nowrap}
+.lang svg.mol{display:block;width:100%;height:auto;touch-action:manipulation}.script{margin-top:6px}.script svg{max-width:100%;display:block;opacity:.85}.script.rtl svg{margin-left:auto}
+.w{cursor:pointer;fill:currentColor;transition:transform .95s cubic-bezier(.6,0,.2,1),opacity .25s,fill .25s}.w rect{fill:transparent}.w path{transition:fill .2s,opacity .2s}
+.lk{fill:var(--accent);stroke:var(--accent);cursor:pointer;transition:opacity .4s .75s}.lk .f{stroke:none}.lk .l{stroke-width:2.8;fill:none}.lk .hit{stroke:transparent;stroke-width:26;fill:none}
+.lab{fill:currentColor;font:600 15px Figtree,system-ui,sans-serif;text-anchor:middle;transition:opacity .3s}
+.said .lk{opacity:0;pointer-events:none;transition:opacity .15s}.mol:not(.said) .lab{opacity:0}
+.pick .w,.pick .lk{opacity:.3}.pick .w.on,.pick .lk.on{opacity:1}.pick .w.on{fill:var(--accent)}.pick .w.some{opacity:1}.pick .w.some path{opacity:.3}.pick .w.some path.on{opacity:1;fill:var(--accent)}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin:18px 0}.key{display:block;border:0;background:#24262e;border-radius:6px;padding:10px 4px 8px;text-align:center;font-size:15px;line-height:1.2}.key svg{display:block;margin:0 auto 6px;height:62px;max-width:100%}.key[aria-pressed=true]{background:#f4f1ec}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 20px;margin:0;padding:0;list-style:none}.links li{display:flex;gap:14px;align-items:center}.links svg{width:74px;flex:none}
+.quiz{display:grid;gap:14px}@media(min-width:860px){.quiz{grid-template-columns:1.25fr 1fr;gap:32px;align-items:start}}.ans{display:grid;gap:8px}.ans button{text-align:left;font-size:18px;padding:12px 16px}.ans .right{background:#bfe8b0;color:#16171c;border-color:#bfe8b0}.ans .wrong{text-decoration:line-through;opacity:.6}
+.why{margin:0;padding:0;list-style:none}.why b{margin-right:8px}
+.words .key svg{height:74px}
+#tell{position:fixed;inset:auto 0 0;background:#f4f1ec;color:#16171c;padding:12px max(4vw,16px) max(12px,env(safe-area-inset-bottom));box-shadow:0 -1px 0 #16171c}#tell>div{max-width:1200px;margin:auto}#tell b{font:700 22px/1.2 "Gentium Book Plus",Georgia,serif;margin-right:8px}#tell .f{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:6px}#tell i{font-style:normal;font-weight:600;font-size:15px;border-radius:4px;padding:1px 8px}
+footer{padding:70px 0 20px;font-size:16px}a{color:inherit}
+@media(prefers-reduced-motion:reduce){.w,.lk,.lab,.w path{transition:none}}
+</style></head><body>
+<header class="in"><h1>Three languages, one molecule</h1>
+<p>They share no words, and they put them in different orders. Drawn by meaning, they match.</p>
+<div class="row bar"><div class="en" id="en" aria-live="polite"></div><div class="seg" role="group" aria-label="Show"><button id="say">As spoken</button><button id="fold">As meaning</button></div></div>
+<div class="langs" id="langs"></div>
+<div class="row" id="chips" style="margin-top:14px"></div><div class="row own" id="own" hidden></div>
+<p class="row" style="margin-top:8px"><button id="others">Three other languages</button></p></header>
+<main class="in">
+<section><h2>The 23 pieces</h2><p>Every word is a small riddle made from these. A ship is a house that goes on water. Change the water to a road and it’s a car.</p><div class="keys" id="keys"></div>
+<p>Thin links join words into sentences. They say who does what, which is the job word order does out loud.</p><ul class="links" id="links"></ul></section>
+<section><h2>Now read one you’ve never seen</h2><p id="qp">This language was made up a moment ago. Tap a piece if you’ve forgotten it.</p><div class="quiz"><div id="qm"></div><div><div class="ans" id="qa"></div><div id="qr" aria-live="polite" style="margin-top:14px"></div></div></div></section>
+<section><h2>All <span id="count"></span> words</h2><p>Tap one for its riddle.</p><div class="keys words" id="words"></div></section>
+<footer><p><b>What is chance and what isn’t.</b> The languages are rolled at random: their sounds, words, grammar, colours and the way they draw. The pieces and the riddles are not. They were chosen by hand, and every language here shares them. Real languages divide up the world differently, so a real one would need some riddles of its own.</p><p>Likenesses to real words, signs or emblems are accidents.</p><p><a href="./">See the cultures</a> or <a href="workbench.html">make your own</a>.</p></footer>
+</main>
+<aside id="tell" aria-live="polite"><div></div></aside>
+<script type="module">
+import { build, random, normalise, express, Rng } from './src/index.js';
+import * as M from './src/meaning.js';
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, rng = new Rng((Math.random() * 2 ** 32) >>> 0), START = ['kin-r49', 'kin-r69', 'kin-r70'], cap = s => s[0].toUpperCase() + s.slice(1);
+const SET = [['Blue car', { np: { n: 'car', adj: 'blue' } }], ['The old mountain remembers its name.', { v: 'remember', s: { n: 'mountain', adj: 'old' }, o: 'name' }], ['Stranger, give iron and take bread.', [{ v: 'give', s: 'stranger', o: 'iron', t: 'imp' }, { v: 'take', o: 'bread', t: 'imp' }]]];
+const TITLE = { before: 'in the past', after: 'in the future', order: 'a command' }, WHY = { before: 'an hourglass, with the arrow coming from it', after: 'an hourglass, with the arrow going to it', order: 'words from someone’s mouth, pointed at the deed' };
+const title = m => TITLE[m] || (m[0] === '#' ? m.slice(1) : m), why = m => WHY[m] || M.WORDS[m][1];
+let langs = [], now = SET[0], said = true, sel = null, clock = 0;
+const lang = seed => { const c = build(random(seed)); c.seed = seed; return c; };
+const roll = ok => { for (let i = 0; ; i++) { const s = 'kin-' + Math.floor(rng.f() * 36 ** 5).toString(36), g = normalise(random(s)), x = { g, p: express(g).p }; if (x.p['script.direction'] === 'ttb' || i < 2000 && !ok(x)) continue; const c = lang(s); if (c.valid && c.L.name.length < 10) return c; } }; // colour and word order are in the genes, so most misses cost nothing
+const hue = c => c.g.genes['culture.hue'], apartHue = (a, b) => Math.abs((hue(a) - hue(b) + 540) % 360 - 180);
+function trio() { const o = []; while (o.length < 3) o.push(roll(c => o.every(x => apartHue(x, c) > 55 && x.p['grammar.order'] !== c.p['grammar.order'] && (o.length < 2 || x.p['script.medium'] !== c.p['script.medium'] || o[0].p['script.medium'] !== o[1].p['script.medium'])) && (o.length < 2 || new Set([...o, c].map(x => x.p['grammar.modifier'])).size > 1))); return o; }
+// ---- one molecule, in one hand. Words can stand in the order they are spoken, or in their place in the molecule.
+function panel(c, frame, W, H) {
+  const D = M.drawMeaning(frame, c), S = M.spoken(frame, c.L), b = D.box, bw = b[2] - b[0], bh = b[3] - b[1], k = Math.min((W - 8) / bw, (H - 8) / bh, 1.25), ox = W / 2 - (b[0] + b[2]) / 2 * k, oy = H / 2 - (b[1] + b[3]) / 2 * k;
+  const home = D.words.map(w => [ox + w.at[0] * k, oy + w.at[1] * k, k]), away = home.map(h => [...h]), labs = [], rtl = c.p['script.direction'] === 'rtl';
+  for (let s = k; ; s *= .94) { // as large as fits
+    const slots = S.map(w => { const q = w.node === null ? null : D.words[w.node].box; return { ...w, w: Math.max(q ? (q[2] - q[0]) * s : 0, w.f.length * 9) + 16, h: q ? (q[3] - q[1]) * s : 0 }; }), rows = [[]]; let x = 0;
+    for (const q of slots) { if (x + q.w > W && x) { rows.push([]); x = 0; } rows.at(-1).push(q); x += q.w; }
+    const hs = rows.map(r => Math.max(20, ...r.map(q => q.h)) + 32), tall = hs.reduce((a, v) => a + v, 0); if (tall > H && s > .15) continue;
+    let y = (H - tall) / 2; rows.forEach((r, i) => { let x = (W - r.reduce((a, q) => a + q.w, 0)) / 2; for (const q of rtl ? [...r].reverse() : r) { const mid = x + q.w / 2; if (q.node !== null) { const z = D.words[q.node].box; away[q.node] = [mid - (z[0] + z[2]) / 2 * s, y + (hs[i] - 32) / 2 - (z[1] + z[3]) / 2 * s + 4, s]; } labs.push([mid, y + hs[i] - 8, q.f, q.node]); x += q.w; } y += hs[i]; });
+    D.words.forEach((w, i) => { if (['before', 'after', 'order'].includes(w.m)) away[i] = [...away[M.tree(frame)[i].up].slice(0, 2), .01]; }); break; // said with an ending, so it hides behind its verb
+  }
+  const at = q => `transform:translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) scale(${q[2].toFixed(3)})`;
+  return `<svg class="mol" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.L.name}: a molecule of ${D.words.map(w => title(w.m)).join(', ')}"><g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${k.toFixed(3)})">${D.links.map((l, i) => `<g class="lk" data-l="${i}" data-k="${l.link}"><path class="hit" d="${l.line}"/><path class="l" d="${l.line}"/>${l.fill ? `<path class="f" d="${l.fill}"/>` : ''}</g>`).join('')}</g>${D.words.map((w, i) => `<g class="w" data-w="${i}" data-m="${w.m}" data-home="${at(home[i])}" data-away="${at(away[i])}"><rect x="${w.box[0] - 5}" y="${w.box[1] - 5}" width="${w.box[2] - w.box[0] + 10}" height="${w.box[3] - w.box[1] + 10}"/><path d="${w.bonds}"/>${w.pieces.map(q => `<path data-p="${q.id}" d="${q.d}"/>`).join('')}</g>`).join('')}${labs.map(l => `<text class="lab" x="${l[0].toFixed(1)}" y="${l[1].toFixed(1)}">${l[2]}</text>`).join('')}</svg>`;
+}
+const colours = c => `--deep:${c.I.pal.deep};--light:${c.I.pal.light};--accent:${c.I.pal.accent}`;
+const card = (c, frame, W, H, words) => `<article class="lang" style="${colours(c)}"><div class="top"><h3>${c.L.name}</h3><span>${words.map(w => w.f).join(' ')}${c.p['script.direction'] === 'rtl' ? '<small>right to left</small>' : ''}</span></div>${panel(c, frame, W, H)}<div class="script ${c.p['script.direction']}">${c.write(words, { size: 24, width: W, height: 90 }).svg}</div></article>`;
+function pose(root, spoken) { root.querySelectorAll('.mol').forEach(m => { m.classList.toggle('said', spoken); m.querySelectorAll('.w').forEach(w => w.style = spoken ? w.dataset.away : w.dataset.home); }); }
+const near3 = () => innerWidth < 860 && !!now[1].np;
+const widthOf = el => { const w = el.clientWidth; return el !== $('langs') ? w - 28 : near3() ? (w - 8) / 3 - 12 : innerWidth >= 860 ? (w - 24) / 3 - 28 : w - 28; };
+const trim = root => root.querySelectorAll('.script svg').forEach(s => { const b = s.getBBox(), k = Math.min(1, (s.parentNode.clientWidth - 2) / b.width, 32 / b.height * Math.max(1, Math.round(b.height / 50))); s.setAttribute('viewBox', `${b.x - 1} ${b.y - 1} ${b.width + 2} ${b.height + 2}`); s.setAttribute('width', b.width * k); s.setAttribute('height', b.height * k); });
+const need = (list, frame, W, most) => Math.min(most, Math.max(near3() && list === langs ? 210 : 130, ...list.map(c => { const b = M.drawMeaning(frame, c).box, bw = b[2] - b[0], bh = b[3] - b[1]; return bh * Math.min((W - 8) / bw, 1.25) + 8; })));
+function draw() {
+  const W = widthOf($('langs')), small = innerWidth < 860, H = Math.round(need(langs, now[1], W, near3() ? 250 : small ? 250 : 340));
+  $('langs').classList.toggle('near', near3()); $('en').textContent = now[0]; $('langs').innerHTML = langs.map(c => card(c, now[1], W, H, c.L.say(now[1]))).join(''); trim($('langs')); pose($('langs'), said); buttons(); mark();
+  try { history.replaceState(null, '', '#' + encodeURIComponent(JSON.stringify([langs.map(c => c.seed), now]))); } catch {}
+}
+function buttons() { $('say').setAttribute('aria-pressed', said); $('fold').setAttribute('aria-pressed', !said); [...$('chips').children].forEach((b, i) => b.setAttribute('aria-pressed', i < 3 ? now === SET[i] : i === 4 && !$('own').hidden)); }
+const turn = s => { clearTimeout(clock); said = s; pose($('langs'), s); buttons(); };
+// Every new sentence is spoken first, then folds by itself.
+function put(next, wait = 1500) { now = next; sel = null; clearTimeout(clock); said = !calm; draw(); tell('', said ? 'Three ways to say it. Watch them fold.' : 'The same molecule, three times. Tap any part of it.'); if (!calm) clock = setTimeout(() => { turn(false); tell('', 'The same molecule, three times. Tap any part of it.'); }, wait); }
+// ---- tapping
+function tell(name, text, forms = []) { $('tell').firstChild.innerHTML = `${name ? `<b>${name}</b>` : ''}${text}${forms.length ? `<div class="f">${forms.map(([c, f]) => `<i style="background:${c.I.pal.deep};color:${c.I.pal.light}">${f}</i>`).join('')}</div>` : ''}`; }
+function mark(root = $('langs')) {
+  root.querySelectorAll('.mol').forEach(m => { m.classList.toggle('pick', !!sel);
+    m.querySelectorAll('.w').forEach(w => { const P = [...w.querySelectorAll('[data-p]')], piece = sel?.piece && P.some(p => p.dataset.p === sel.piece); w.classList.toggle('on', sel?.w === +w.dataset.w); w.classList.toggle('some', !!piece); P.forEach(p => p.classList.toggle('on', p.dataset.p === sel?.piece)); });
+    m.querySelectorAll('.lk').forEach(l => l.classList.toggle('on', sel?.l === +l.dataset.l)); });
+}
+const pieceSay = id => M.PARTS[id].say, REST = 'The same molecule, three times. Tap any part of it.';
+const LINK = { tells: 'A plain link joins a word to what describes it, or a deed to whoever does it.', object: 'A double link goes to whatever the deed is done to.', in: 'A ring means in, or when.', to: 'An arrow means towards.', from: 'An arrow means coming from.', with: 'A dot means together with.', of: 'A broken link means belonging to.', and: 'A crossbar means and.' };
+$('langs').onclick = e => {
+  const l = e.target.closest('.lk'), w = e.target.closest('.w'), p = e.target.dataset?.p;
+  if (l) { const i = +l.dataset.l; if (sel?.l === i) { sel = null; tell('', REST); } else { sel = { l: i }; tell('', LINK[l.dataset.k]); } }
+  else if (w) { const i = +w.dataset.w, m = w.dataset.m, many = M.wordShape(m).pieces.length > 1;
+    if (sel?.last === i && p && many && sel.piece !== p) { sel = { piece: p, last: i }; tell(pieceSay(p), 'one of the pieces, wherever it turns up'); }
+    else if (sel?.last === i) { sel = null; tell('', REST); }
+    else { sel = { w: i, last: i }; tell(title(m), why(m) + (many ? '. Tap again for a single piece.' : ''), langs.map(c => [c, M.spoken(now[1], c.L).find(x => x.node === i)?.f]).filter(x => x[1])); } }
+  else { sel = null; tell('', REST); }
+  mark();
+};
+// ---- choosing what to say
+$('chips').innerHTML = ['Blue car', 'The old mountain', 'Stranger, give iron', 'Surprise me', 'Write your own'].map(t => `<button>${t}</button>`).join('');
+const pick = (id, list, none) => `<select id="${id}" aria-label="${{ a1: 'What the doer is like', s: 'Who', v: 'Does what', a2: 'What the other thing is like', o: 'To what', at: 'Where or when' }[id]}">${none ? `<option value="">${none}</option>` : ''}${list.map(x => `<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`, same = l => l.map(x => [x, x]);
+$('own').innerHTML = 'The ' + pick('a1', same(M.CHOICES.like), '…') + pick('s', same([...new Set([...M.CHOICES.who, ...M.CHOICES.what])])) + pick('v', M.CHOICES.does.map(v => [v, v === 'cross' ? 'crosses' : v + 's'])) + ' the ' + pick('a2', same(M.CHOICES.like), '…') + pick('o', same(M.CHOICES.what)) + pick('at', M.CHOICES.where.map(x => [x, { night: 'at night', winter: 'in winter' }[x] || 'in the ' + x]), '…');
+const own = () => { const v = id => $(id).value, n = (a, n) => a ? { n, adj: a } : n, f = { v: v('v'), s: n(v('a1'), v('s')), o: n(v('a2'), v('o')) }; if (v('at')) f.in = v('at'); return [M.english(f), f]; };
+$('own').onchange = () => put(own(), 1100);
+$('chips').onclick = e => { const i = [...$('chips').children].indexOf(e.target); if (i < 0) return; $('own').hidden = i !== 4; put(i < 3 ? SET[i] : i === 3 ? (f => [M.english(f), f])(M.anySentence(rng, 2 + rng.int(2))) : own()); if (i !== 4) upTop(); };
+$('say').onclick = () => turn(true); $('fold').onclick = () => turn(false);
+const upTop = () => { if ($('en').getBoundingClientRect().top < 0) $('en').parentNode.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); };
+$('others').onclick = () => { langs = trio(); put(now); upTop(); };
+// ---- the key and the dictionary, in a plain hand
+const plain = { map: q => q, bow: 0, flip: 1, ink: { 'script.medium': 'reed', 'script.weight': .05, 'script.contrast': 0, 'script.nib': 0, 'script.slant': 0, 'script.terminal': 'plain' } };
+const tile = (box, d, id, label) => `<button class="key" data-id="${id}"><svg viewBox="${box[0] * 30 - 7} ${box[1] * 30 - 7} ${(box[2] - box[0]) * 30 + 14} ${(box[3] - box[1]) * 30 + 14}" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>${label}</button>`;
+$('keys').innerHTML = M.PIECES.map(k => tile([-1.45, -1.3, 1.45, 1.3], M.drawPiece(k, plain), k, pieceSay(k))).join('');
+$('words').innerHTML = M.DICTIONARY.map(m => { const w = M.drawWord(m, plain), b = M.wordShape(m).box, x = Math.max(0, 2.4 - (b[2] - b[0])) / 2, y = Math.max(0, 2.4 - (b[3] - b[1])) / 2; return tile([b[0] - x, b[1] - y, b[2] + x, b[3] + y], w.bonds + w.pieces.map(q => q.d).join(''), m, m); }).join(''); $('count').textContent = M.DICTIONARY.length;
+$('links').innerHTML = ['tells', 'object', 'in', 'and', 'to'].map(k => { const l = M.drawLink({ a: [0, 0], b: [2.4, 0], link: k }, plain); return `<li><svg viewBox="-4 -12 80 24"><g class="lk" style="--accent:#ffd479"><path class="l" d="${l.line}"/>${l.fill ? `<path class="f" d="${l.fill}"/>` : ''}</g></svg>${{ tells: 'describes it, or does it', object: 'has it done to them', in: 'in, at or during', and: 'and', to: 'towards' }[k]}</li>`; }).join('');
+const press = (root, b) => root.querySelectorAll('.key').forEach(x => x.setAttribute('aria-pressed', x === b));
+$('keys').onclick = e => { const b = e.target.closest('.key'); if (!b) return; press($('keys'), b); const id = b.dataset.id, uses = M.DICTIONARY.filter(m => M.wordShape(m).pieces.length > 1 && M.wordShape(m).pieces.some(q => q.id === id)); tell(pieceSay(id), uses.length ? 'helps make ' + uses.join(', ') : ''); };
+$('words').onclick = e => { const b = e.target.closest('.key'); if (!b) return; press($('words'), b); const m = b.dataset.id; tell(m, why(m), langs.map(c => [c, m === 'question' ? c.L.words[m] : c.L.say({ np: { n: m } })[0].f])); };
+// ---- a language nobody has seen
+let level = 0, q = null;
+const kin = m => M.CHOICES.what.filter(x => x !== m && M.wordShape(x).pieces.some(a => M.wordShape(m).pieces.some(b => a.id === b.id)));
+function near(f) { // the same sentence with one thing changed, so the pieces have to be read
+  const g = structuredClone(f), noun = (o, k) => { const n = o[k].n || o[k], to = rng.pick(kin(n).length ? kin(n) : M.CHOICES.what); if (o[k].n) o[k].n = to; else o[k] = to; };
+  if (g.np) { if (rng.chance(.5)) noun(g, 'np'); else g.np.adj = rng.pick(M.CHOICES.like); return g; }
+  const t = rng.int(4); if (t === 0) [g.s, g.o] = [g.o, g.s]; else if (t === 1) g.v = rng.pick(M.CHOICES.does); else if (t === 2) noun(g, 'o'); else if (g.s.adj) g.s.adj = rng.pick(M.CHOICES.like); else if (g.o.adj) g.o.adj = rng.pick(M.CHOICES.like); else noun(g, 's'); return g;
+}
+function ask() {
+  const c = roll(x => langs.every(y => apartHue(x, y) > 25)), f = M.anySentence(rng, Math.min(3, level)), opts = [f]; while (opts.length < 3) { const g = near(f); if (opts.every(o => M.english(o) !== M.english(g))) opts.push(g); }
+  for (let i = 2; i > 0; i--) { const j = rng.int(i + 1); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+  q = { c, f, opts, done: false }; $('qa').innerHTML = opts.map((o, i) => `<button data-i="${i}">${cap(M.english(o))}</button>`).join(''); $('qr').innerHTML = ''; paint();
+}
+function paint() { const W = widthOf($('qm')), D = need([q.c], q.f, W, innerWidth < 860 ? 310 : 400); $('qm').innerHTML = card(q.c, q.f, W, Math.round(D), q.c.L.say(q.f)); trim($('qm')); pose($('qm'), false); }
+$('qm').onclick = e => { const p = e.target.dataset?.p, l = e.target.closest('.lk'); $('qm').querySelectorAll('.mol').forEach(m => m.classList.toggle('pick', !!(p || l))); $('qm').querySelectorAll('.w').forEach(w => { w.classList.toggle('some', !!p && w === e.target.parentNode); w.querySelectorAll('[data-p]').forEach(x => x.classList.toggle('on', x === e.target)); }); $('qm').querySelectorAll('.lk').forEach(x => x.classList.toggle('on', x === l)); tell(p ? pieceSay(p) : '', p ? '' : l ? LINK[l.dataset.k] : 'Tap a piece to see what it is.'); };
+$('qa').onclick = e => { const i = e.target.dataset?.i; if (i === undefined || q.done) return; tell('', 'Tap a piece to see what it is.'); const ok = q.opts[i] === q.f;
+  if (!ok) { e.target.classList.add('wrong'); e.target.disabled = true; $('qr').innerHTML = '<p>Not that one. It’s close, but one thing is different. Look again.</p>'; q.slip = true; return; }
+  q.done = true; if (!q.slip) level++; e.target.classList.add('right');
+  $('qr').innerHTML = `<p>${q.slip ? 'That’s it.' : `Yes. You just read ${q.c.L.name}, and you don’t know a word of it.`}</p><ul class="why">${M.tree(q.f).map(n => `<li><b>${title(n.m)}</b>${why(n.m)}</li>`).join('')}</ul><p style="margin-top:14px"><button class="go" id="next">${level < 4 && !q.slip ? 'A harder one' : 'Another one'}</button></p>`; $('next').onclick = () => { ask(); $('qp').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); }; };
+// ---- begin, from a shared link if there is one
+let first = null; try { const [s, n] = JSON.parse(decodeURIComponent(location.hash.slice(1))); const L = s.slice(0, 3).map(x => lang(String(x).slice(0, 40))); if (L.length === 3 && typeof n[0] === 'string' && M.layoutMeaning(n[1])) { L.forEach(c => c.L.say(n[1])); first = [L, SET.find(x => x[0] === n[0]) || [n[0].slice(0, 120), n[1]]]; } } catch {}
+langs = first ? first[0] : START.map(lang); put(first ? first[1] : SET[0]); ask();
+let rw = innerWidth, rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth !== rw) { rw = innerWidth; draw(); paint(); } }, 150); });
+</script></body></html>

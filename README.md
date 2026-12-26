@@ -33,6 +33,10 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
 ### Branching words: seeds that start with `grow-`
 `script.grow=free` lets a molecule word turn up, down, left and right (`src/grow.js`) instead of running along a line. Each word starts at an open circle, and following the bonds from there gives its letters in order. Letters never rotate, and nothing touches or crosses anything it is not bonded to. The same word always takes the same shape in the same culture. The words themselves still run left to right or right to left.
 
+## Molecules of meaning
+
+`rosetta.html` shows several cultures saying one sentence in their own words and order, then folding it into one molecule. `src/meaning.js` holds it: 23 pieces, 89 words built from them ("ship: a house that goes on water"), and links that say who does what, so word order leaves no trace. The skeleton is the same in every culture. A culture only changes the hand: weight, lean, curve, stretch, medium, and mirror image if it writes right to left. Pieces never turn. It takes the same frames as `L.say`, so any sentence a culture can say, it can also draw. "Blue" and "car" were added to the word list for this; they are coined last and only on request, so no older word moved.
+
 ## Drawing time
 `src/hand.js` estimates how long a person takes to draw a letter: it finds the quickest order for the strokes, then times lines and curves with the model from Cao and Zhai, "Modeling human performance of pen stroke gestures" (CHI 2007). In that study corners cost next to nothing by themselves, but short strokes are slow for their length. Pen lifts, dots and the letter height (8 mm) are **guesses**, and the study measured longer strokes than most of ours. The workbench lets people trace letters and compare; those timings stay in their browser.
 
@@ -64,6 +68,7 @@ Add genes to `SCHEMA`, a module that reads them (insignia.js is the model), a ca
 
 ## Known limits
 - About one culture in five has a letter its sentence cannot reach. The demo search skips those.
+- `src/meaning.js` decides by hand what 23 pieces mean and which pieces make each of 89 words. That is one person's idea of meaning, not a finding about language, and every culture here shares it. Real languages divide the world differently. `rosetta.html` says so too.
 - Letters are compared twice: where they stand on the line, and again with position and size taken away. Until 0.8.0 only the first was done, so about one culture in five had two letters that were the same shape at different heights. Fixing that redrew some letters in roughly half of all existing seeds; their words did not change.
 - The distinctness check compares blurred shapes. It is a stand-in for human confusion, not a measurement of it.
 - Display rates and reading accuracy in presence.js are invented starting values. The rivals are five fixed random cultures; related neighbours will be harder to tell apart.

@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { check } from './src/checks.js';
 import { FAMOUS, parse, match, lookalikes, wordGraph } from './src/famous.js';
 import { bare, bareFor, dist } from './src/script.js';
-import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written, layout, apart } from './src/index.js';
+import * as M from './src/meaning.js';
+import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written, layout, apart, Rng } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
 const shapes = c => Object.fromEntries([...c.S.glyphs].map(([k, v]) => [k, v.d]));
@@ -67,6 +68,27 @@ test('no two letters are one shape moved or resized, in rows, molecules or branc
     const c = build(g, { checks: false }), G = [...c.S.glyphs.values()].filter(q => q.sound || q.id[0] === '#').map(q => [q.id, q.kind === 'mark', bare(q.strokes)]);
     G.forEach((a, i) => G.slice(0, i).forEach(b => { if (a[1] === b[1]) assert.ok(dist(a[2], b[2]) > bareFor(c.p) - 1e-9, `${g.seed}: ${b[0]} and ${a[0]}`); }));
   }
+});
+test('molecules of meaning: every word has its own formula, and swapping who does what changes the sentence', () => {
+  const seen = new Map(); for (const m of M.DICTIONARY) { const f = M.formula(m); assert.ok(!seen.has(f), `${m} and ${seen.get(f)}`); seen.set(f, m); M.wordShape(m); }
+  assert.notEqual(M.sentenceFormula({ v: 'fear', s: 'horse', o: 'child' }), M.sentenceFormula({ v: 'fear', s: 'child', o: 'horse' }));
+  assert.equal(M.PIECES.length, 23); assert.equal(M.DICTIONARY.length, 89);
+});
+test('every sentence fits, nothing in it touches what it is not bonded to, and every language can say it', () => {
+  const r = new Rng(11), C = ['kin-r49', 'kin-r69', 'kin-r70', 'mol-3', 'q4'].map(s => build(random(s), { checks: false })), orders = new Set();
+  for (let i = 0; i < 160; i++) {
+    const f = M.anySentence(r, i % 4), L = M.layoutMeaning(f), say = M.english(f); assert.ok(L, say);
+    const S = L.words.map(w => M.wordShape(w.m).segs.map(s => s.map(q => [q[0] + w.at[0], q[1] + w.at[1]])));
+    S.forEach((a, x) => S.slice(0, x).forEach((b, y) => assert.ok(a.every(s => b.every(t => apart(s, t) > .3)), `${say} ${x} ${y}`)));
+    const flat = C.map(c => { const o = M.spoken(f, c.L).map(w => w.node).filter(n => n !== null); assert.deepEqual([...o].sort((a, b) => a - b), M.tree(f).map((_, k) => k), `${c.g.seed}: ${say}`); return o.join(); }); if (i % 4) orders.add(new Set(flat).size > 1);
+  }
+  assert.deepEqual([...orders], [true]);
+});
+test('pieces learned in a plain hand are still nearest to themselves in other hands, mirrored or not', () => {
+  const hand = k => ({ map: ([x, y]) => [k * x, y], bow: 0, flip: k }), K = M.PIECES.map(id => [id, bare(M.lines(id, hand(1))), bare(M.lines(id, hand(-1)))]); let wrong = 0, all = 0;
+  K.forEach((a, i) => K.slice(0, i).forEach(b => assert.ok(Math.min(dist(a[1], b[1]), dist(a[1], b[2])) > .14, `${a[0]} and ${b[0]}`)));
+  for (let i = 0; i < 120; i++) { const d = M.dress(build(random('kin-d' + i), { checks: false })); for (const [id] of K) { const b = bare(M.lines(id, d)), near = K.map(x => [Math.min(dist(b, x[1]), dist(b, x[2])), x[0]]).sort((x, y) => x[0] - y[0])[0][1]; all++; wrong += near !== id; } }
+  console.log(`      ${wrong} of ${all} pieces look more like another`); assert.ok(wrong / all < .005);
 });
 test('drawing time: longer, more broken and more numerous strokes take longer, and order is chosen well', () => {
   const s = (a, b, bend = 0) => ({ a, b, bend }), ms = (...x) => route(x).ms;
