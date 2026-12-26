@@ -3,10 +3,12 @@
  "seed": "kin-152",
  "genes": {
   "script.type": "abugida",
+  "script.style": "strokes",
   "script.direction": "rtl",
   "script.medium": "brush",
   "script.curve": 0.8,
   "script.strokes": 2.25,
+  "script.pace": 0,
   "script.weight": 0.125,
   "script.contrast": 0.35,
   "script.nib": 75,

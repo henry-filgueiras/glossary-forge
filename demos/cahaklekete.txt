@@ -1,0 +1,129 @@
+# Cahaklekete
+“horse people” · seed mol-1 · score 0.87 · valid
+
+## Sounds
+| Letter | IPA | As in |
+|---|---|---|
+| p | p | p in spin |
+| t | t | t in stop |
+| d | d | d in dog |
+| k | k | k in sky |
+| m | m | m in man |
+| s | s | s in sun |
+| š | ʃ | sh in ship |
+| h | h | h in hat |
+| c | ts | ts in cats |
+| j | dʒ | j in jam |
+| l | l | l in let |
+| y | j | y in yes |
+| a | a | a in father |
+| e | e | e in bed |
+| i | i | ee in see |
+| o | o | o in more |
+| u | u | oo in food |
+
+Stress falls on the second-to-last syllable.
+
+## Grammar
+- **Word order.** Sentences run subject, object, verb: “to tejam ca klayopi”, we keep the law.
+- **Describing words.** Adjectives, numbers and owners come before the noun: “somcam ye”, old city; “ceka co cate”, mother’s hand.
+- **Place words.** “In”, “to”, “from” and “with” stand before the noun: ma, ki, klam, je.
+- **Marks.** Grammatical marks are separate short words that follow the word they modify. Objects take ca.
+- **Time.** Past lo, future li, command cu. The present is unmarked. “lakul ka lo”, the child came.
+- **Plural.** Nouns have no plural. Numbers and context do the work.
+- **Negation and questions.** “Not” is sa, before the verb. A yes, no or “who” question adds ke at the end.
+- **Numbers.** Counting is in base 6: sasu, kimi, kla, pama, tal, keco, then etel for 6.
+
+## Limits
+- Every consonant and vowel has its own letter. It is written left to right.
+- Consonants are rings, and the ring shows where in the mouth the sound is made. Voiced consonants carry double bonds. Vowels are zigzag chains. The letters of a word are bonded together, so each word is one molecule. The shapes are invented: none is meant as a real compound.
+- Easiest letters to confuse: j and e; p and u; š and e.
+- Below about 18 pixels tall, some letters merge.
+- A syllable may close only with m, l. Foreign words get reshaped to fit.
+- Two consonants open a syllable only as a stop plus l or r.
+- script.type was abugida in the genome but is expressed as alphabet: every sound is its own ring or chain, bonded in a row.
+- script.curve was 0.55 in the genome but is expressed as 0: bonds are straight.
+- script.contrast was 0.6 in the genome but is expressed as 0: bonds are all one thickness.
+- script.slant was 6 in the genome but is expressed as 0: rings stand upright.
+- script.terminal was dot in the genome but is expressed as plain: loose ends carry atoms instead.
+
+## Writing by hand
+About 1.0 seconds a letter with a pen, by estimate. Quickest a (0.3), slowest s (1.8).
+
+## Samples
+
+**Gate inscription.** Stranger, give iron and take bread.
+> yulkle yima ca klese cu hem jalo ca yaplil cu  
+> /ˈjul.kle ˈji.ma tsa ˈkle.se tsu hem ˈdʒa.lo tsa ˈja.plil tsu/  
+> yulkle (stranger) yima (iron) ca (OBJECT) klese (give) cu (COMMAND) hem (and) jalo (bread) ca (OBJECT) yaplil (take) cu (COMMAND)
+
+**Proverb.** The old mountain remembers its name.
+> somcam temi sajem ca ušo  
+> /ˈsom.tsam ˈte.mi ˈsa.dʒem tsa ˈu.ʃo/  
+> somcam (old) temi (mountain) sajem (name) ca (OBJECT) ušo (remember)
+
+**Oath.** We keep the law and the law keeps us.
+> to tejam ca klayopi hem tejam to ca klayopi  
+> /to ˈte.dʒam tsa klaˈjo.pi hem ˈte.dʒam to tsa klaˈjo.pi/  
+> to (we) tejam (law) ca (OBJECT) klayopi (keep) hem (and) tejam (law) to (we) ca (OBJECT) klayopi (keep)
+
+**Chronicle.** The ruler closed the harbour in winter.
+> yapla teyaše ca ma kaseja elo lo  
+> /ˈja.pla teˈja.ʃe tsa ma kaˈse.dʒa ˈe.lo lo/  
+> yapla (ruler) teyaše (harbour) ca (OBJECT) ma (in) kaseja (winter) elo (close) lo (PAST)
+
+**Witness statement.** I saw three strangers at the gate.
+> ple pama yulkle ca ma seca hal lo  
+> /ple ˈpa.ma ˈjul.kle tsa ma ˈse.tsa hal lo/  
+> ple (I) pama (3) yulkle (stranger) ca (OBJECT) ma (in) seca (gate) hal (see) lo (PAST)
+
+**Warning notice.** Do not cross the bridge at night.
+> kisum ca ma tiye sa dayitem cu  
+> /ˈki.sum tsa ma ˈti.je sa daˈji.tem tsu/  
+> kisum (bridge) ca (OBJECT) ma (in) tiye (night) sa (not) dayitem (cross) cu (COMMAND)
+
+**Child’s question.** Who built the big wall?
+> am šilsi klolmatel ca haša lo ke  
+> /am ˈʃil.si klolˈma.tel tsa ˈha.ʃa lo ke/  
+> am (who) šilsi (big) klolmatel (wall) ca (OBJECT) haša (build) lo (PAST) ke (question)
+
+**Lullaby.** The moon will see the sea, and, child, sleep.
+> aci me ca hal li hem lakul somklaye cu  
+> /ˈa.tsi me tsa hal li hem ˈla.kul somˈkla.je tsu/  
+> aci (moon) me (sea) ca (OBJECT) hal (see) li (FUTURE) hem (and) lakul (child) somklaye (sleep) cu (COMMAND)
+
+## Places
+- Taceye, “stone city”
+- Tacekisum, “stone bridge”
+- Somcamtemi, “old mountain”
+- Klayekleteya, “new market”
+- Cahaseca, “horse gate”
+- Taceseca, “stone gate”
+
+## Vocabulary
+water kiha · river ci · sea me · mountain temi · forest kade · plain tade · desert ata · field ayel · road amsu · gate seca · bridge kisum · house yaše · city ye · ship te · stone tace · iron yima · salt tamsa · grain tamposi · bread jalo · fire amel · sun kela · moon aci · star tepa · night tiye · day edem · winter kaseja · rain dimta · wind jaho · hand cate · heart cota · mouth esa · child lakul · mother ceka · friend saka · stranger yulkle · ruler yapla · people klekete · word jekli · name sajem · law tejam · horse caha · bird samel · fish tesa · tree mipa · market kleteya · bell tidetam · wall klolmatel · debt teltami · song pima · be il · come ka · go yu · see hal · give klese · take yaplil · hold sajel · keep klayopi · make metapu · speak lekeki · eat kete · know klitil · open yatatam · close elo · cross dayitem · remember ušo · fear kimlol · love daka · sleep somklaye · build haša · big šilsi · small tam · old somcam · new klaye · good jataplum · red tamkle · white ite · black kate · cold keto · deep meto · long tekli · quiet ledem
+
+## Presence
+| Place | Shows nothing | Likely carriers |
+|---|---|---|
+| main road | 71% | sign 23%, flag 2%, writing 7% |
+| market street | 47% | writing 34%, flag 7%, frieze 14%, sign 11% |
+| civic building | 12% | flag 38%, sigil 36%, gateway 41%, frieze 32%, writing 27% |
+| house front | 62% | gateway 20%, frieze 18%, sigil 5% |
+| private room | 66% | writing 18%, frieze 12%, sigil 7%, flag 2% |
+| open country | 97% | sign 3% |
+
+## Checks
+- pass · letters are distinct: closest pair j and e, distance 0.18 (floor 0.18)
+- pass · strokes suit the medium: every stroke can be made by brush
+- pass · words obey the sound rules: 111 forms tested, inflected ones included
+- pass · no two words sound alike: 99 roots
+- pass · writing reads back exactly: spelling to sound, no loss
+- pass · signs have contrast: 11.2 to 1
+- weak · readable when small: letters stay distinct down to about 18 pixels tall
+- pass · few mirror twins: no letter is another one reversed
+- pass · room for more letters: 6.1 redraws per letter to keep them distinct
+- pass · comfortable word length: 1.6 syllables per word in running text
+- pass · signs are short: the capital takes 6 written units
+- pass · recognisable from sparse cues: median 3 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 8
+- pass · not plastered everywhere: 61% of places show no identity at all

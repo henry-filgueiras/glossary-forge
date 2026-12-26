@@ -50,6 +50,9 @@ Stress falls on the last syllable.
 - script.slant was 2 in the genome but is expressed as 0: thread steps on a grid.
 - culture.fold was 5 in the genome but is expressed as 4: a loom only turns by quarter and eighth.
 
+## Writing by hand
+About 0.6 seconds a letter with a pen, by estimate. Quickest m (0.4), slowest g (1.0).
+
 ## Samples
 
 **Gate inscription.** Stranger, give iron and take bread.

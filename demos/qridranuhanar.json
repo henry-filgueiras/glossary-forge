@@ -3,10 +3,12 @@
  "seed": "kin-355",
  "genes": {
   "script.type": "abugida",
+  "script.style": "strokes",
   "script.direction": "rtl",
   "script.medium": "woven",
   "script.curve": 0,
   "script.strokes": 3.75,
+  "script.pace": 0,
   "script.weight": 0.09,
   "script.contrast": 0.35,
   "script.nib": 10,

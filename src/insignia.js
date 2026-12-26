@@ -17,7 +17,7 @@ export function makeInsignia(g, p, S, L) {
   const pal = { deep: hex(.34, .13, h), main: hex(.5, .18, h), accent: hex(.78, .16, h2), light: hex(.96, .02, h2), ink: hex(.2, .04, h) };
   const fold = p['culture.fold'], straight = S.motif.filter(s => !s.bend).length >= 2, rolled = r.pick(['none', 'circle', 'polygon', 'double']), ring = fold === 4 && straight && rolled !== 'none' ? 'polygon' : rolled, out = r.range(4, 22), turn = r.pick([0, 180 / fold]), flip = r.chance(.5) && fold % 2 === 0;
   const pts = S.motif.flatMap(s => sample(s)).map(([x, y]) => [x * 30, y * 30]), xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
-  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, by = Math.max(...ys), mh = by - Math.min(...ys), fit = Math.min(1, 44 / Math.max(1, (Math.max(...xs) - cx) * fold / 5));
+  const cx = p['script.style'] === 'molecule' ? 30 : (Math.min(...xs) + Math.max(...xs)) / 2, by = Math.max(...ys), mh = by - Math.min(...ys), fit = Math.min(1, 44 / Math.max(1, (Math.max(...xs) - cx) * fold / 5));
   const q = { ...p, 'script.weight': Math.max(.085, p['script.weight']), 'script.slant': 0 }, md = outline(S.motif, q);
 const reach = Math.max(...pts.map(([x, y]) => Math.hypot((x - cx) * fit, out + (by - y) * fit))) + q['script.weight'] * 100 * fit + 6, poly = n => Array.from({ length: n }, (_, i) => { const a = (i / n) * 2 * Math.PI - Math.PI / 2 + turn * Math.PI / 180, R = reach / Math.cos(Math.PI / n); return `${(R * Math.cos(a)).toFixed(1)},${(R * Math.sin(a)).toFixed(1)}`; }).join(' ');
   const n = Math.max(4, fold), scale = 96 / (ring === 'polygon' ? reach / Math.cos(Math.PI / n) + 4 : ring === 'none' ? reach : reach + 5);

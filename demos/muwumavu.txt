@@ -50,6 +50,9 @@ Stress falls on the first syllable.
 - Two consonants open a syllable only as a stop plus l or r.
 - script.headline was top in the genome but is expressed as none: stacked syllables have no shared line to hang from.
 
+## Writing by hand
+About 0.7 seconds a letter with a pen, by estimate. Quickest u (0.4), slowest f (1.0).
+
 ## Samples
 
 **Gate inscription.** Stranger, give iron and take bread.

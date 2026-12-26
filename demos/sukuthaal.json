@@ -3,10 +3,12 @@
  "seed": "kin-232",
  "genes": {
   "script.type": "abjad",
+  "script.style": "strokes",
   "script.direction": "ltr",
   "script.medium": "brush",
   "script.curve": 0.75,
   "script.strokes": 4,
+  "script.pace": 0,
   "script.weight": 0.115,
   "script.contrast": 0.8,
   "script.nib": 35,

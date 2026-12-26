@@ -43,6 +43,9 @@ Stress falls on the second-to-last syllable.
 - script.curve was 0.25 in the genome but is expressed as 0: thread steps on a grid.
 - culture.fold was 3 in the genome but is expressed as 2: a loom only turns by quarter and eighth.
 
+## Writing by hand
+About 0.3 seconds a letter with a pen, by estimate. Quickest t (0.2), slowest g (0.6).
+
 ## Samples
 
 **Gate inscription.** Stranger, give iron and take bread.

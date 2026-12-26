@@ -3,10 +3,12 @@
  "seed": "kin-27",
  "genes": {
   "script.type": "abjad",
+  "script.style": "strokes",
   "script.direction": "rtl",
   "script.medium": "woven",
   "script.curve": 0.25,
   "script.strokes": 2.25,
+  "script.pace": 0,
   "script.weight": 0.05,
   "script.contrast": 0.55,
   "script.nib": 60,

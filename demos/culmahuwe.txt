@@ -40,6 +40,9 @@ Stress falls on the last syllable.
 - Two consonants open a syllable only as a stop plus l or r.
 - script.curve was 0.3 in the genome but is expressed as 0: a blade cannot turn in wood.
 
+## Writing by hand
+About 0.5 seconds a letter with a pen, by estimate. Quickest e (0.3), slowest ʼ (0.7).
+
 ## Samples
 
 **Gate inscription.** Stranger, give iron and take bread.

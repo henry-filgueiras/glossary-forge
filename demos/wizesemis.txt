@@ -48,6 +48,9 @@ Stress falls on the second-to-last syllable.
 - A syllable may close only with p, t, k, g, m, n, v, đ, s, z, š, č, r. Foreign words get reshaped to fit.
 - Two consonants open a syllable only as a stop plus l or r.
 
+## Writing by hand
+About 0.9 seconds a letter with a pen, by estimate. Quickest t (0.4), slowest g (1.2).
+
 ## Samples
 
 **Gate inscription.** Stranger, give iron and take bread.

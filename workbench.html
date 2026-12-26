@@ -18,9 +18,9 @@ button{cursor:pointer}button.go{background:var(--accent);color:var(--dark);borde
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dim{opacity:.78}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>#hero{background:var(--deep);color:var(--light)}#text{margin:22px auto;min-height:170px}.seed{width:9.5em;font-weight:400}#en{font-size:18px;margin:0 auto 18px}#insig{background:var(--light);color:var(--deep);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3vw,36px);align-items:center}#insig svg{width:100%;max-height:210px}#insig div:first-child svg,.kid .b>svg{outline:1.5px solid currentColor}#frieze svg{width:100%;height:auto}@media(max-width:600px){#insig{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<style>#chem[aria-pressed=true]{background:var(--light);color:var(--deep)}#hero{background:var(--deep);color:var(--light)}#text{margin:22px auto;min-height:170px}.seed{width:9.5em;font-weight:400}#en{font-size:18px;margin:0 auto 18px}#insig{background:var(--light);color:var(--deep);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3vw,36px);align-items:center}#insig svg{width:100%;max-height:210px}#insig div:first-child svg,.kid .b>svg{outline:1.5px solid currentColor}#frieze svg{width:100%;height:auto}@media(max-width:600px){#insig{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <header class="band" id="hero"><h1 id="name">Script and culture forge</h1><div id="sub" class="dim"></div><div id="text"></div><p id="en"></p>
-<div class="row"><button class="go" id="new">New culture</button><button id="undo">Undo</button><button id="nextSample">Next text</button><label class="row">Seed <input class="seed" id="seed" autocomplete="off" spellcheck="false" maxlength="40"></label></div></header>
+<div class="row"><button class="go" id="new">New culture</button><button id="undo">Undo</button><button id="nextSample">Next text</button><button id="chem" aria-pressed="false">Molecule letters</button><label class="row">Seed <input class="seed" id="seed" autocomplete="off" spellcheck="false" maxlength="40"></label></div></header>
 <div id="frieze"></div><div id="insig" class="band"></div>
 <style>#chance{background:var(--light);color:var(--dark);padding-top:0}#chance p{margin-bottom:12px}</style>
 <section class="band" id="chance"><p><b>Made by chance.</b> Everything here is made at random by a program. It does not choose any name, word, letter, emblem or flag for what it means in the real world, so a likeness to something real is an accident. Emblems are built so that some known hate symbols cannot form, but nothing can rule out every likeness. If one bothers you, redraw it. The letters share its shape, so they change too.</p><button id="redraw">Redraw this emblem</button></section>
@@ -30,6 +30,10 @@ button{cursor:pointer}button.go{background:var(--accent);color:var(--dark);borde
 <div id="bmsg" class="dim" style="margin-top:10px" role="status"></div><div id="kids"></div></section>
 <style>#letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}#letters button{border-color:var(--line);display:grid;justify-items:center;padding:8px 4px;font-weight:400;font-size:13px;line-height:1.3;align-content:start;text-align:center}#letters svg{height:64px;width:auto}#letters b{font:700 19px "Gentium Book Plus",serif}</style>
 <section class="band"><h2>Letters and sounds</h2><p>Tap a letter to redraw it. A few others may shift the first time, to stay distinct from it.</p><div id="letters"></div><p id="stress" style="margin:14px auto 0"></p></section>
+<style>#pad{width:min(100%,300px);aspect-ratio:11/13;border:1.5px solid var(--line);border-radius:8px;touch-action:none;cursor:crosshair;display:block}#hand .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;align-items:start}#hand label{display:grid;gap:4px;font-weight:600}#hand input{width:100%;height:44px;margin:0;accent-color:var(--main)}#pad path{fill:none;stroke-linecap:round;stroke-linejoin:round}#pad .ghost{fill:var(--ink);opacity:.16}#pad .pen{stroke:var(--main);stroke-width:5}#pad .you{stroke:var(--accent);stroke-width:4}</style>
+<section class="band" id="hand" style="padding-top:0"><h2>How long it takes to draw</h2><p id="ht"></p>
+<div class="two"><div><label for="pace"><span>Seconds per letter: <output id="pv"></output></span><input type="range" id="pace" min="0.3" max="1.2" step="0.1"></label><p class="dim">Slide left for quick, plain letters, right for slow, fussy ones.</p><div id="hs" style="margin:0 0 16px;min-height:80px"></div><button id="paceoff">Back to how it came</button></div>
+<div><svg id="pad" viewBox="-25 -20 110 130" role="img" aria-label="A letter being drawn. Trace over it to time yourself."></svg><p id="hm" role="status" style="margin-top:10px"></p><div class="row"><button class="go" id="watch">Watch it drawn</button><button id="nextl">Next letter</button></div></div></div></section>
 <style>#dark{background:var(--deep);color:var(--light)}#samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:34px}#samples svg{margin:10px 0}.say{font-size:19px}.gl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:8px}.gl span{display:grid}.gl i{font:15px "Gentium Book Plus",serif}</style>
 <section class="band" id="dark"><h2>Writing samples</h2><p>Each word carries its pieces and their meanings. Capitals are grammatical marks.</p><div id="samples"></div></section>
 <style>#two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px}dl{margin:0}dt{font-weight:700}dd{margin:0 0 12px}ul{padding-left:20px;margin:0}li{margin-bottom:8px}</style>
@@ -42,7 +46,7 @@ button{cursor:pointer}button.go{background:var(--accent);color:var(--dark);borde
 <section class="band" style="padding-top:0"><h2>Your picks</h2><p>Adopting a mutant counts as a yes. Mutants that were on screen when you adopted another, or asked for more, count as passed over. Undoing an adoption takes the yes back. The record stays in this browser until you copy it.</p><p id="pt"></p><div class="row"><button id="cp">Copy picks</button><button id="xp">Clear picks</button><span id="pmsg" role="status"></span></div></section>
 <section class="band" style="padding-top:0"><h2>Genome</h2><p>This text is the whole culture. The command-line tool reads the same format.</p><textarea id="json" spellcheck="false" aria-label="Genome JSON"></textarea><div class="row" style="margin-top:10px"><button id="load">Load edited genome</button><button id="cg">Copy genome</button><button id="cc">Copy codex</button><span id="msg" role="status"></span></div></section>
 <script type="module">
-import { build, random, set, reroll, brood, evolve, codex, sections, normalise, itemName, picks, pangram, dialsOf, describe, SCHEMA, GROUPS } from './src/index.js';
+import { build, random, set, reroll, brood, evolve, codex, sections, normalise, itemName, picks, pangram, dialsOf, describe, pace, lineTime, route, timeOf, encode, SCHEMA, GROUPS } from './src/index.js';
 const $ = i => document.getElementById(i), KEY = 'forge:v1', PK = 'forge:picks:v1';
 let g, c, past = [], locks = [], salt = 0, si = 0, kids = [], job = 0, log = [], batch = null, seen = new Set();
 const fluid = s => s.replace(/ width="\d+" height="\d+"/, '');
@@ -68,10 +72,10 @@ function hero() {
 function draw() {
   const { I, L, S, p } = c, st = document.documentElement.style;
   for (const [k, v] of Object.entries({ deep: I.pal.deep, main: I.pal.main, accent: I.pal.accent, light: I.pal.light, dark: I.pal.ink })) st.setProperty('--' + k, v);
-  $('name').textContent = L.name; $('sub').textContent = `/${L.ipa(L.endonym)}/, “${L.endonymGloss}”. ${dialsOf(g.seed) ? (t => t[0].toUpperCase() + t.slice(1) + '. ')(describe(dialsOf(g.seed))) : ''}${p['script.medium'][0].toUpperCase() + p['script.medium'].slice(1)} ${p['script.type']}, ${{ ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom' }[S.dir]}.`;
-  $('seed').value = g.seed; $('undo').disabled = !past.length; hero();
+  $('name').textContent = L.name; $('sub').textContent = `/${L.ipa(L.endonym)}/, “${L.endonymGloss}”. ${dialsOf(g.seed) ? (t => t[0].toUpperCase() + t.slice(1) + '. ')(describe(dialsOf(g.seed))) : ''}${p['script.style'] === 'molecule' ? 'Rings and chains, bonded' : p['script.medium'][0].toUpperCase() + p['script.medium'].slice(1) + ' ' + p['script.type']}, ${{ ltr: 'left to right', rtl: 'right to left', ttb: 'top to bottom' }[S.dir]}.`;
+  $('seed').value = g.seed; $('undo').disabled = !past.length; $('chem').setAttribute('aria-pressed', p['script.style'] === 'molecule'); hero(); li = 0; hand();
   $('frieze').innerHTML = fluid(I.frieze); $('insig').innerHTML = [I.flag, I.sigil, I.gate, I.sign].map(x => `<div>${fluid(x)}</div>`).join('');
-  $('letters').innerHTML = [...S.glyphs.values()].map(q => `<button data-g="${q.id}">${c.glyph(q.id, 64)}<b>${q.id[0] === '#' ? q.id.slice(1) : q.id === '∅' || q.id === '×' ? '' : q.id}</b>${q.sound ? `/${q.sound.ipa}/<br>${q.sound.hint}` : q.kind === 'digit' ? 'digit' : q.id === '×' ? 'no vowel' : 'vowel holder'}</button>`).join('');
+  $('letters').innerHTML = [...S.glyphs.values()].map(q => `<button data-g="${q.id}">${c.glyph(q.id, 64)}<b>${q.id[0] === '#' ? q.id.slice(1) : q.id === '∅' || q.id === '×' ? '' : q.id}</b>${q.sound ? `/${q.sound.ipa}/<br>${q.sound.hint}<br>${(timeOf(q).ms / 1000).toFixed(1)} s` : q.kind === 'digit' ? 'digit' : q.id === '×' ? 'no vowel' : 'vowel holder'}</button>`).join('');
   $('stress').textContent = `Stress falls on the ${{ initial: 'first', penult: 'second-to-last', final: 'last' }[p['sound.stress']]} syllable.`;
   const sw = Math.min(520, innerWidth * .88);
   $('samples').innerHTML = c.samples.map(s => `<div><b>${s.kind}</b><br>${s.en}${c.write([...s.words, { stop: true }], { size: 34, width: sw, height: 230 }).svg}<div class="say">${s.words.map(w => w.f).join(' ')}</div><div class="gl">${s.words.map(w => `<span><i>${w.morphs.map(m => m[0]).join('-')}</i>${w.morphs.map(m => m[1]).join('-')}</span>`).join('')}</div></div>`).join('');
@@ -84,6 +88,35 @@ function draw() {
   $('gl').innerHTML = [...new Set(SCHEMA.map(s => s.key.split('.')[0]))].map((k, i) => `<details${open[i] ? ' open' : ''}><summary>${k[0].toUpperCase() + k.slice(1)}</summary><div class="gs">${SCHEMA.filter(s => s.key.startsWith(k + '.')).map(s => { const v = g.genes[s.key], id = 'g-' + s.key.replace('.', '-'), n = s.key.split('.')[1]; return `<label for="${id}"><span>${n}${s.kind === 'num' ? `: <output>${v}</output>` : ''}</span>${s.kind === 'num' ? `<input type="range" id="${id}" data-k="${s.key}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v}">` : `<select id="${id}" data-k="${s.key}">${s.opts.map(q => `<option${q === v ? ' selected' : ''}>${q}</option>`).join('')}</select>`}<small>${s.doc}</small></label>`; }).join('')}</div></details>`).join('');
   $('json').value = JSON.stringify(g, null, 1); drawLocks();
 }
+// ---- drawing by hand: watch a letter being drawn at the estimated speed, then trace it and compare
+const PX = matchMedia('(pointer:coarse)').matches ? .166 : .265, TK = 'forge:hand:v1'; let li = 0, tick = 0, tries = [], ink = null;
+try { tries = JSON.parse(localStorage.getItem(TK)) || []; } catch {}
+const lettersNow = () => [...c.S.glyphs.values()].filter(q => q.sound && q.kind !== 'mark'), onPad = () => { const gl = lettersNow()[li % lettersNow().length], h = $('pad').clientHeight || 350; return { gl, r: route(gl.strokes, h * 90 / 130 * PX / 8) }; }; // time at the size shown
+const spot = q => [q[0] * 30, q[1] * 30].join(' '), pen = s => { if (s.dot) return `M${spot(s.dot)}l.01 0`; const [a, b] = [s.a, s.b], m = [(a[0] + b[0]) / 2 - (b[1] - a[1]) * (s.bend || 0), (a[1] + b[1]) / 2 + (b[0] - a[0]) * (s.bend || 0)]; return `M${spot(a)}Q${spot(m)} ${spot(b)}`; };
+const typical = () => { const v = tries.map(t => t[1] / t[0]).sort((a, b) => a - b); return v.length > 2 ? ` Over ${v.length} tries, you usually take ${v[v.length >> 1].toFixed(1)} times the estimate.` : ''; };
+function pad(say) { const { gl, r } = onPad(); cancelAnimationFrame(tick); ink = null; $('pad').innerHTML = `<path class="ghost" d="${gl.d}"/>` + r.steps.map(s => `<path class="pen" d="${pen(s.stroke)}" pathLength="1" stroke-dasharray="1 2" opacity="0"/>`).join(''); $('hm').textContent = say || `This is ${gl.id}. At this size it should take about ${(r.ms / 1000).toFixed(1)} seconds. Trace it with your finger or mouse and I’ll time you.${typical()}`; }
+function watch() {
+  pad(); const { r } = onPad(), P = [...$('pad').querySelectorAll('.pen')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let t0;
+  const go1 = t => { t0 ??= t; const u = calm ? Infinity : t - t0; r.steps.forEach((s, i) => { const f = Math.min(1, Math.max(0, (u - s.at) / s.ms)); P[i].setAttribute('opacity', f > 0 ? 1 : 0); P[i].setAttribute('stroke-dashoffset', 1 - f); }); if (u < r.ms) tick = requestAnimationFrame(go1); }; tick = requestAnimationFrame(go1);
+}
+function hand() {
+  const h = pace(c.S), P = c.shown[0], o = g.genes['script.pace'], q = h.letters[0], z = h.letters.at(-1), sec = lineTime(c.S, P.words.map(w => encode(c.S, c.L, w.f, { pointed: true })));
+  $('ht').textContent = `About ${h.mean.toFixed(1)} seconds a letter with a pen. ${q.id} is quickest at ${q.s.toFixed(1)}, ${z.id} slowest at ${z.s.toFixed(1)}. Their long sentence at the top takes about ${Math.round(sec)} seconds to write. These are estimates, from a study of pen strokes plus a guess at pen lifts. Trace a few letters below to see how you compare.`;
+  $('pace').value = o || h.mean; $('pv').textContent = o ? o.toFixed(1) : `${h.mean.toFixed(1)}, as it came`; $('paceoff').disabled = !o; $('hs').innerHTML = c.write(P.words, { size: 30, width: Math.min(420, innerWidth * .86), height: 190, pointed: true }).svg; pad();
+}
+const where = e => { const b = $('pad').getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 110 - 25, (e.clientY - b.top) / b.height * 130 - 20]; };
+$('pad').onpointerdown = e => { e.preventDefault(); $('pad').setPointerCapture(e.pointerId); if (!ink) { pad(' '); ink = { t0: e.timeStamp, len: 0 }; } clearTimeout(ink.wait); ink.at = where(e); ink.el = document.createElementNS('http://www.w3.org/2000/svg', 'path'); ink.el.setAttribute('class', 'you'); ink.d = 'M' + ink.at.join(' ') + 'l.01 0'; ink.el.setAttribute('d', ink.d); $('pad').append(ink.el); };
+$('pad').onpointermove = e => { if (!ink?.at) return; const q = where(e); ink.len += Math.hypot(q[0] - ink.at[0], q[1] - ink.at[1]); ink.at = q; ink.d += 'L' + q.map(v => v.toFixed(1)).join(' '); ink.el.setAttribute('d', ink.d); };
+$('pad').onpointerup = $('pad').onpointercancel = e => { if (!ink?.at) return; ink.at = null; ink.end = e.timeStamp; ink.wait = setTimeout(() => {
+  const { gl, r } = onPad(), need = gl.strokes.reduce((t, s) => t + (s.dot ? 0 : Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]) * 30), 0), took = ink.end - ink.t0, all = ink.len > need * .6; ink = null;
+  if (!all) { $('hm').textContent = 'That was only part of the letter, so I didn’t count it. Try again.'; return; }
+  tries = [...tries, [Math.round(r.ms), Math.round(took)]].slice(-60); try { localStorage.setItem(TK, JSON.stringify(tries)); } catch {}
+  $('hm').textContent = `You took ${(took / 1000).toFixed(1)} seconds. The estimate was ${(r.ms / 1000).toFixed(1)}.${typical()}`;
+}, 900); };
+$('watch').onclick = watch; $('nextl').onclick = () => { li++; watch(); };
+$('pace').oninput = e => $('pv').textContent = (+e.target.value).toFixed(1);
+$('pace').onchange = e => { go(set(g, 'script.pace', e.target.value)); $('pace').focus({ preventScroll: true }); watch(); };
+$('paceoff').onclick = () => { go(set(g, 'script.pace', 0)); $('pace').focus({ preventScroll: true }); };
 const drawLocks = () => $('locks').innerHTML = '<span>Lock</span>' + GROUPS.map(k => `<button class="lock" data-l="${k}" aria-pressed="${locks.includes(k)}">${k}</button>`).join('');
 function show(list, msg, from) {
   kids = list; seen = new Set(); batch = { from, locks: [...locks], rate: +$('rate').value, parent: g, kids: list }; $('bmsg').textContent = msg;
@@ -91,8 +124,9 @@ function show(list, msg, from) {
   eye.disconnect(); document.querySelectorAll('.kid').forEach(k => eye.observe(k));
 }
 function breed() { batch = null; later('Breeding…', () => { const t = performance.now(), r = brood(g, { n: 6, locks, rate: +$('rate').value, salt }); show(r.kids, `${r.kids.length} mutants in ${Math.round(performance.now() - t)} ms, ${r.rejected} invalid discarded.`, 'breed'); }); }
-$('new').onclick = () => { let n; do n = random('kin-' + Math.random().toString(36).slice(2, 8)); while (!build(n).valid); go(n); };
+$('new').onclick = () => { let n; do n = random((Math.random() < .2 ? 'mol-' : 'kin-') + Math.random().toString(36).slice(2, 8)); while (!build(n).valid); go(n); };
 $('undo').onclick = () => { if (!past.length) return; const p = past.pop(), e = p.ev && log.find(x => x.id === p.ev); if (e) { e.undone = true; savePicks(); } go(p.g, true); };
+$('chem').onclick = () => { go(set(g, 'script.style', g.genes['script.style'] === 'molecule' ? 'strokes' : 'molecule')); $('chem').focus({ preventScroll: true }); };
 $('redraw').onclick = () => { let n = g; do n = reroll(reroll(n, 'motif'), 'sigil'); while (build(n, { checks: false }).I.sigil === c.I.sigil || !build(n).valid); go(n); $('redraw').focus({ preventScroll: true }); };
 $('nextSample').onclick = () => { si++; hero(); };
 $('seed').onchange = e => e.target.value.trim() && go(random(e.target.value.trim()));

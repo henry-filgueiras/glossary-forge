@@ -3,10 +3,12 @@
  "seed": "kin-360",
  "genes": {
   "script.type": "abugida",
+  "script.style": "strokes",
   "script.direction": "ttb",
   "script.medium": "brush",
   "script.curve": 0.75,
   "script.strokes": 4,
+  "script.pace": 0,
   "script.weight": 0.105,
   "script.contrast": 0.55,
   "script.nib": 40,

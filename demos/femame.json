@@ -3,10 +3,12 @@
  "seed": "kin-990",
  "genes": {
   "script.type": "block",
+  "script.style": "strokes",
   "script.direction": "ltr",
   "script.medium": "reed",
   "script.curve": 0.8,
   "script.strokes": 2.25,
+  "script.pace": 0,
   "script.weight": 0.065,
   "script.contrast": 0.6,
   "script.nib": 55,

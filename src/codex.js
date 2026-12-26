@@ -1,3 +1,4 @@
+import { pace } from './hand.js';
 // The codex is written from the live engine: every example is generated, none is typed in.
 const T = {
   type: { alphabet: 'Every consonant and vowel has its own letter.', abugida: 'Letters are consonants with a built-in “a”. Marks change the vowel; one special mark silences it.', abjad: 'Letters are consonants. Vowels are left out in ordinary writing and added as marks only for teaching.', block: 'Sounds are stacked into one square per syllable: opening consonant left, vowel right, closing consonant below.' },
@@ -18,8 +19,10 @@ export function sections(c) {
   rule('Numbers', `Counting is in base ${p['grammar.base']}: ${Array.from({ length: p['grammar.base'] }, (_, i) => w['#' + i]).join(', ')}, then ${w['#base']} for ${p['grammar.base']}.`);
   if (L.harmony) rule('Vowel harmony', 'Front vowels (e, i, ü, ö) and back vowels (o, u, ë) never share a word. Marks change their vowel to match.');
   const X = [], cl = S.pairs.slice(0, 3).map(q => `${q[1]} and ${q[2]}`);
+  const mol = p['script.style'] === 'molecule';
   X.push(T.type[S.type] + ` It is written ${T.dir[S.dir]}.`);
-  X.push({ carved: 'Made for a blade on wood: no curves, and no horizontal strokes, because a cut along the grain splits the plank.', woven: 'Made for thread: only horizontal, vertical and 45-degree strokes, all one thickness.', brush: 'Made for a brush: strokes start heavy and thin out, so very small text fills in.', reed: `Made for a broad pen held at ${p['script.nib']} degrees: thickness depends on direction.` }[p['script.medium']]);
+  if (mol) X.push('Consonants are rings, and the ring shows where in the mouth the sound is made. Voiced consonants carry double bonds. Vowels are zigzag chains. The letters of a word are bonded together, so each word is one molecule. The shapes are invented: none is meant as a real compound.');
+  else X.push({ carved: 'Made for a blade on wood: no curves, and no horizontal strokes, because a cut along the grain splits the plank.', woven: 'Made for thread: only horizontal, vertical and 45-degree strokes, all one thickness.', brush: 'Made for a brush: strokes start heavy and thin out, so very small text fills in.', reed: `Made for a broad pen held at ${p['script.nib']} degrees: thickness depends on direction.` }[p['script.medium']]);
   X.push(`Easiest letters to confuse: ${cl.join('; ')}.` + (N.mirror.length ? ` Mirror twins, a trap for learners: ${N.mirror.slice(0, 4).join(', ')}.` : ''));
   X.push(`Below about ${N.minpx} pixels tall, some letters merge.`);
   if (S.type === 'abjad') X.push(N.homographs.length ? `Unmarked spelling is ambiguous. ${N.homographs.slice(0, 3).map(h => h.join(' and ')).join('; ')} are written the same.` : 'Unmarked spelling loses vowels, but no two basic words currently collide.');
@@ -29,7 +32,7 @@ export function sections(c) {
   return { grammar: G, limits: X };
 }
 export function codex(c) {
-  const { p, L, S } = c, s = sections(c), o = [`# ${L.name}`, `“${L.endonymGloss}” · seed ${c.g.seed} · score ${c.score.toFixed(2)} · ${c.valid ? 'valid' : 'INVALID'}`, '', '## Sounds', '| Letter | IPA | As in |', '|---|---|---|', ...[...L.consonants, ...L.vowels].map(x => `| ${x.id} | ${x.ipa} | ${x.hint} |`), `\nStress falls on the ${{ initial: 'first', penult: 'second-to-last', final: 'last' }[p['sound.stress']]} syllable.`, '', '## Grammar', ...s.grammar.map(([h, t]) => `- **${h}.** ${t}`), '', '## Limits', ...s.limits.map(t => `- ${t}`), '', '## Samples'];
+  const { p, L, S } = c, s = sections(c), o = [`# ${L.name}`, `“${L.endonymGloss}” · seed ${c.g.seed} · score ${c.score.toFixed(2)} · ${c.valid ? 'valid' : 'INVALID'}`, '', '## Sounds', '| Letter | IPA | As in |', '|---|---|---|', ...[...L.consonants, ...L.vowels].map(x => `| ${x.id} | ${x.ipa} | ${x.hint} |`), `\nStress falls on the ${{ initial: 'first', penult: 'second-to-last', final: 'last' }[p['sound.stress']]} syllable.`, '', '## Grammar', ...s.grammar.map(([h, t]) => `- **${h}.** ${t}`), '', '## Limits', ...s.limits.map(t => `- ${t}`), '', '## Writing by hand', (h => `About ${h.mean.toFixed(1)} seconds a letter with a pen, by estimate. Quickest ${h.letters[0].id} (${h.letters[0].s.toFixed(1)}), slowest ${h.letters.at(-1).id} (${h.letters.at(-1).s.toFixed(1)}).`)(pace(S)), '', '## Samples'];
   for (const x of c.samples) o.push(`\n**${x.kind}.** ${x.en}`, `> ${x.words.map(w => w.f).join(' ')}  `, `> /${x.words.map(w => L.ipa(w.f)).join(' ')}/  `, `> ${x.words.map(w => w.morphs.map(m => m[0]).join('-') + ' (' + w.morphs.map(m => m[1]).join('-') + ')').join(' ')}`);
   o.push('', '## Places', ...L.places.map(x => `- ${x.name}, “${x.gloss}”`), '', '## Vocabulary', L.vocabulary.map(k => `${k} ${L.words[k]}`).join(' · '), '', '## Presence', '| Place | Shows nothing | Likely carriers |', '|---|---|---|', ...c.presence.table.map(t => `| ${t.place} | ${Math.round(t.nothing * 100)}% | ${Object.entries(t.carriers).filter(q => q[1] > .02).map(q => `${q[0]} ${Math.round(q[1] * 100)}%`).join(', ')} |`), '', '## Checks', ...c.checks.map(x => `- ${x.ok ? 'pass' : x.hard ? 'FAIL' : 'weak'} · ${x.id}: ${x.say}`));
   return o.join('\n') + '\n';

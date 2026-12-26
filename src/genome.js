@@ -1,7 +1,7 @@
 // Genome = { seed, genes, salts }. Everything downstream is a pure function of it.
 // Every random decision draws from its own named stream, so editing one part
 // does not reshuffle the others. That locality is what makes the edit loop usable.
-import { isKin, DIALS, PULL, favour, spread } from './kin.js';
+import { isKin, isMolecule, DIALS, PULL, favour, spread } from './kin.js';
 export function hash(s) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
@@ -31,10 +31,12 @@ const E = (key, opts, doc, w) => ({ key, kind: 'enum', opts, w: w || opts.map(()
 const N = (key, min, max, step, doc) => ({ key, kind: 'num', min, max, step, doc });
 export const SCHEMA = [
   E('script.type', ['alphabet', 'abugida', 'abjad', 'block'], 'how glyphs map to sounds', [3, 3, 1.5, 2]),
+  { ...E('script.style', ['strokes', 'molecule'], 'free strokes, or rings and chains joined by bonds'), still: 'strokes', hand: true },
   E('script.direction', ['ltr', 'rtl', 'ttb'], 'reading direction', [4, 2, 2]),
   E('script.medium', ['carved', 'brush', 'reed', 'woven'], 'original writing medium; limits which strokes exist'),
   N('script.curve', 0, 1, .05, 'share of curved strokes, where the medium allows them'),
   N('script.strokes', 2, 4.5, .25, 'average strokes per letter'),
+  { ...N('script.pace', 0, 1.2, .1, 'seconds to draw a letter by hand; 0 leaves it to the other genes, and under .3 letters cannot stay distinct'), still: 0, hand: true },
   N('script.weight', .05, .13, .005, 'stroke thickness, in em'),
   N('script.contrast', 0, 1, .05, 'thick-to-thin variation'),
   N('script.nib', 0, 90, 5, 'pen angle in degrees (reed only)'),
@@ -80,7 +82,8 @@ export function random(seed) {
   const g = { v: 1, seed: String(seed), genes: {}, salts: {} }, dials = dialsOf(g.seed);
   for (const s of SCHEMA) {
     const r = stream(g, 'gene:' + s.key), pull = dials && PULL[s.key]?.(dials), like = dials && favour(s.key, dials);
-    if (s.kind === 'enum') g.genes[s.key] = r.weighted(s.opts, like ? s.w.map((w, i) => w * like(s.opts[i])) : s.w);
+    if (s.key === 'script.style') g.genes[s.key] = isMolecule(g.seed) ? 'molecule' : s.still;
+    else if (s.kind === 'enum') g.genes[s.key] = r.weighted(s.opts, like ? s.w.map((w, i) => w * like(s.opts[i])) : s.w);
     else if (s.still !== undefined && !pull) g.genes[s.key] = s.still;
     else { const v = r.range(s.min, s.max); g.genes[s.key] = snap(s, pull ? v + (s.min + pull[0] * (s.max - s.min) - v) * pull[1] : v); }
   }
@@ -109,7 +112,7 @@ const REROLL = { script: ['motif', 'skeletons', 'letters'], sound: ['inventory']
 export const GROUPS = Object.keys(REROLL);
 export function mutate(g, rng, { locks = [], rate = 2 } = {}) {
   const locked = k => locks.some(l => k === l || k.startsWith(l + '.'));
-  const genes = SCHEMA.filter(s => !locked(s.key));
+  const genes = SCHEMA.filter(s => !s.hand && !locked(s.key));
   const rolls = Object.entries(REROLL).filter(([k]) => !locks.includes(k)).flatMap(([, v]) => v);
   let out = { ...g, genes: { ...g.genes }, salts: { ...g.salts } }; const log = [];
   const n = 1 + rng.int(rate * 2);
@@ -122,15 +125,24 @@ export function mutate(g, rng, { locks = [], rate = 2 } = {}) {
   }
   return { genome: out, log };
 }
+const ROLLED = SCHEMA.filter(s => !s.hand); // `hand` genes are only ever set by a person
 export function distance(a, b) {
   let d = 0;
-  for (const s of SCHEMA) { const x = a.genes[s.key], y = b.genes[s.key]; d += s.kind === 'enum' ? +(x !== y) : Math.abs(x - y) / (s.max - s.min); }
-  return d / SCHEMA.length;
+  for (const s of ROLLED) { const x = a.genes[s.key], y = b.genes[s.key]; d += s.kind === 'enum' ? +(x !== y) : Math.abs(x - y) / (s.max - s.min); }
+  return d / ROLLED.length;
 }
 // Genes that contradict each other are resolved here, in the open, and reported.
 export function express(g) {
   const p = { ...g.genes }, notes = [];
   const fix = (k, v, why) => { if (p[k] !== v) { notes.push({ gene: k, from: p[k], to: v, why }); p[k] = v; } };
+  if (p['script.style'] === 'molecule') {
+    fix('script.type', 'alphabet', 'every sound is its own ring or chain, bonded in a row');
+    if (['carved', 'woven'].includes(p['script.medium'])) fix('script.medium', 'reed', 'rings need angles a blade or loom cannot follow');
+    if (p['script.direction'] === 'ttb') fix('script.direction', 'ltr', 'bonds join letters side by side');
+    fix('script.curve', 0, 'bonds are straight'); fix('script.contrast', 0, 'bonds are all one thickness'); fix('script.slant', 0, 'rings stand upright');
+    fix('script.headline', 'none', 'the bonds already join the letters'); fix('script.terminal', 'plain', 'loose ends carry atoms instead');
+    fix('culture.fold', 6, 'the emblem grows like a ring');
+  }
   if (p['script.medium'] === 'carved') {
     fix('script.curve', 0, 'a blade cannot turn in wood');
     fix('script.headline', 'none', 'a cut along the grain splits the plank');

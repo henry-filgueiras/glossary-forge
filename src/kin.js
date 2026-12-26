@@ -1,8 +1,9 @@
 // Kinship: four shared dials tilt many genes the same way, so a culture looks like the work of one people.
 // Only seeds that start with "kin-" use this. Every other seed rolls each gene on its own, exactly as before.
 // Grammar and colour are left alone on purpose: a people's look says nothing about its word order.
-export const PREFIX = 'kin-';
-export const isKin = seed => String(seed).startsWith(PREFIX);
+// "mol-" seeds have the dials too, and write in the molecule style (molecule.js).
+export const PREFIX = 'kin-', MOLECULE = 'mol-';
+export const isKin = seed => [PREFIX, MOLECULE].some(x => String(seed).startsWith(x)), isMolecule = seed => String(seed).startsWith(MOLECULE);
 export const DIALS = {
   angle: ['round', 'sharp'], density: ['spare', 'packed'], symmetry: ['loose', 'formal'], weight: ['light', 'heavy'],
 };

@@ -44,6 +44,9 @@ Stress falls on the last syllable.
 - A syllable may close only with m, n, l, r. Foreign words get reshaped to fit.
 - Two consonants open a syllable only as a stop plus l or r.
 
+## Writing by hand
+About 0.4 seconds a letter with a pen, by estimate. Quickest þ (0.3), slowest b (0.5).
+
 ## Samples
 
 **Gate inscription.** Stranger, give iron and take bread.
