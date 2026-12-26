@@ -44,14 +44,14 @@ Stress falls on the first syllable.
 ## Limits
 - Letters are consonants. Vowels are left out in ordinary writing and added as marks only for teaching. It is written left to right.
 - Made for a brush: strokes start heavy and thin out, so very small text fills in.
-- Easiest letters to confuse: ʼ and #5; b and s; g and w.
+- Easiest letters to confuse: k and x; x and #3; g and l. Mirror twins, a trap for learners: k/r.
 - Below about 14 pixels tall, some letters merge.
 - Unmarked spelling is ambiguous. ru and ri; lune and luni; lape and lip are written the same.
 - A syllable may close only with p, b, t, k, g, ʼ, m, n, þ, đ, s, š, ž, x, č, l, r. Foreign words get reshaped to fit.
 - Two consonants open a syllable only as a stop plus l or r.
 
 ## Writing by hand
-About 0.8 seconds a letter with a pen, by estimate. Quickest p (0.7), slowest n (0.9).
+About 0.8 seconds a letter with a pen, by estimate. Quickest w (0.6), slowest ž (1.4).
 
 ## Samples
 
@@ -117,15 +117,15 @@ water žim · river kiʼaʼ · sea ri · mountain žeru · forest lure · plain 
 | open country | 95% | sign 5% |
 
 ## Checks
-- pass · letters are distinct: closest pair ʼ and #5, distance 0.25 (floor 0.24)
+- pass · letters are distinct: closest pair k and x, distance 0.24 (floor 0.24)
 - pass · strokes suit the medium: every stroke can be made by brush
 - pass · words obey the sound rules: 124 forms tested, inflected ones included
 - pass · no two words sound alike: 99 roots
 - pass · writing reads back exactly: with vowel marks added
 - pass · signs have contrast: 10.9 to 1
 - pass · readable when small: letters stay distinct down to about 14 pixels tall
-- pass · few mirror twins: no letter is another one reversed
-- pass · room for more letters: 3.5 redraws per letter to keep them distinct
+- pass · few mirror twins: mirror pairs like b and d: k/r
+- pass · room for more letters: 1.9 redraws per letter to keep them distinct
 - pass · comfortable word length: 2.2 syllables per word in running text
 - pass · few lookalike words: 10% of roots share a spelling without vowel marks
 - pass · signs are short: the capital takes 4 written units

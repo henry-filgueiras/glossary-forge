@@ -37,7 +37,7 @@ export const SCHEMA = [
   E('script.medium', ['carved', 'brush', 'reed', 'woven'], 'original writing medium; limits which strokes exist'),
   N('script.curve', 0, 1, .05, 'share of curved strokes, where the medium allows them'),
   N('script.strokes', 2, 4.5, .25, 'average strokes per letter'),
-  { ...N('script.pace', 0, 1.2, .1, 'seconds to draw a letter by hand; 0 leaves it to the other genes, and under .3 letters cannot stay distinct'), still: 0, hand: true },
+  { ...N('script.pace', 0, 1.2, .1, 'seconds to draw a letter by hand; 0 leaves it to the other genes, and under .3 letters cannot stay distinct; stroke letters top out near .9, molecules near 1.2'), still: 0, hand: true },
   N('script.weight', .05, .13, .005, 'stroke thickness, in em'),
   N('script.contrast', 0, 1, .05, 'thick-to-thin variation'),
   N('script.nib', 0, 90, 5, 'pen angle in degrees (reed only)'),

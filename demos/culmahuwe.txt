@@ -34,14 +34,14 @@ Stress falls on the last syllable.
 ## Limits
 - Every consonant and vowel has its own letter. It is written right to left.
 - Made for a blade on wood: no curves, and no horizontal strokes, because a cut along the grain splits the plank.
-- Easiest letters to confuse: n and h; m and c; #0 and #7. Mirror twins, a trap for learners: č/#6.
+- Easiest letters to confuse: #2 and #5; s and c; š and č.
 - Below about 14 pixels tall, some letters merge.
 - A syllable may close only with m, n, l. Foreign words get reshaped to fit.
 - Two consonants open a syllable only as a stop plus l or r.
 - script.curve was 0.3 in the genome but is expressed as 0: a blade cannot turn in wood.
 
 ## Writing by hand
-About 0.5 seconds a letter with a pen, by estimate. Quickest e (0.3), slowest ʼ (0.7).
+About 0.5 seconds a letter with a pen, by estimate. Quickest e (0.3), slowest s (0.7).
 
 ## Samples
 
@@ -107,15 +107,15 @@ water čamim · river nun · sea šacal · mountain leme · forest huwe · plain
 | open country | 98% | sign 2% |
 
 ## Checks
-- pass · letters are distinct: closest pair n and h, distance 0.25 (floor 0.24)
+- pass · letters are distinct: closest pair #2 and #5, distance 0.25 (floor 0.24)
 - pass · strokes suit the medium: every stroke can be made by carving
 - pass · words obey the sound rules: 130 forms tested, inflected ones included
 - pass · no two words sound alike: 105 roots
 - pass · writing reads back exactly: spelling to sound, no loss
 - pass · signs have contrast: 11.2 to 1
 - pass · readable when small: letters stay distinct down to about 14 pixels tall
-- pass · few mirror twins: mirror pairs like b and d: č/#6
-- pass · room for more letters: 1.6 redraws per letter to keep them distinct
+- pass · few mirror twins: no letter is another one reversed
+- pass · room for more letters: 2.0 redraws per letter to keep them distinct
 - pass · comfortable word length: 2.1 syllables per word in running text
 - weak · signs are short: the capital takes 10 written units
 - pass · recognisable from sparse cues: median 5 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 11

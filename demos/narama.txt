@@ -39,13 +39,13 @@ Stress falls on the last syllable.
 ## Limits
 - Letters are consonants with a built-in “a”. Marks change the vowel; one special mark silences it. It is written right to left.
 - Made for a brush: strokes start heavy and thin out, so very small text fills in.
-- Easiest letters to confuse: b and n; ∅ and #6; ∅ and #8. Mirror twins, a trap for learners: k/#0.
+- Easiest letters to confuse: s and š; p and s; n and š.
 - Below about 14 pixels tall, some letters merge.
 - A syllable may close only with m, n, l, r. Foreign words get reshaped to fit.
 - Two consonants open a syllable only as a stop plus l or r.
 
 ## Writing by hand
-About 0.4 seconds a letter with a pen, by estimate. Quickest þ (0.3), slowest b (0.5).
+About 0.3 seconds a letter with a pen, by estimate. Quickest y (0.2), slowest b (0.5).
 
 ## Samples
 
@@ -111,15 +111,15 @@ water miče · river pečil · sea yayil · mountain meni · forest anar · plai
 | open country | 97% | sign 3% |
 
 ## Checks
-- pass · letters are distinct: closest pair b and n, distance 0.25 (floor 0.24)
+- pass · letters are distinct: closest pair s and š, distance 0.25 (floor 0.24)
 - pass · strokes suit the medium: every stroke can be made by brush
 - pass · words obey the sound rules: 115 forms tested, inflected ones included
 - pass · no two words sound alike: 103 roots
 - pass · writing reads back exactly: spelling to sound, no loss
 - pass · signs have contrast: 10.2 to 1
 - pass · readable when small: letters stay distinct down to about 14 pixels tall
-- pass · few mirror twins: mirror pairs like b and d: k/#0
-- pass · room for more letters: 0.4 redraws per letter to keep them distinct
+- pass · few mirror twins: no letter is another one reversed
+- pass · room for more letters: 0.7 redraws per letter to keep them distinct
 - pass · comfortable word length: 1.7 syllables per word in running text
 - pass · signs are short: the capital takes 6 written units
 - pass · recognisable from sparse cues: median 4 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 12

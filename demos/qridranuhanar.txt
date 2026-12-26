@@ -1,5 +1,5 @@
 # Qridranuhanar
-“horse people” · seed kin-355 · score 0.86 · valid
+“horse people” · seed kin-355 · score 0.79 · valid
 
 ## Sounds
 | Letter | IPA | As in |
@@ -43,7 +43,7 @@ Stress falls on the last syllable.
 ## Limits
 - Letters are consonants with a built-in “a”. Marks change the vowel; one special mark silences it. It is written right to left.
 - Made for thread: only horizontal, vertical and 45-degree strokes, all one thickness.
-- Easiest letters to confuse: q and j; d and č; j and y. Mirror twins, a trap for learners: s/š.
+- Easiest letters to confuse: q and j; š and y; h and j. Mirror twins, a trap for learners: k/#2, č/#4, ∅/#7.
 - Below about 18 pixels tall, some letters merge.
 - A syllable may close only with t, d, k, g, q, ʼ, m, n, v, þ, s, š, ž, x, č, j, r. Foreign words get reshaped to fit.
 - Two consonants open a syllable only as a stop plus l or r.
@@ -51,7 +51,7 @@ Stress falls on the last syllable.
 - culture.fold was 5 in the genome but is expressed as 4: a loom only turns by quarter and eighth.
 
 ## Writing by hand
-About 0.6 seconds a letter with a pen, by estimate. Quickest m (0.4), slowest g (1.0).
+About 0.6 seconds a letter with a pen, by estimate. Quickest n (0.3), slowest g (1.1).
 
 ## Samples
 
@@ -124,8 +124,8 @@ water jukaž · river našuk · sea na · mountain gradar · forest midran · pl
 - pass · writing reads back exactly: spelling to sound, no loss
 - pass · signs have contrast: 10.2 to 1
 - weak · readable when small: letters stay distinct down to about 18 pixels tall
-- pass · few mirror twins: mirror pairs like b and d: s/š
-- pass · room for more letters: 7.3 redraws per letter to keep them distinct
+- weak · few mirror twins: mirror pairs like b and d: k/#2, č/#4, ∅/#7
+- pass · room for more letters: 7.7 redraws per letter to keep them distinct
 - pass · comfortable word length: 1.6 syllables per word in running text
 - pass · signs are short: the capital takes 3 written units
 - pass · recognisable from sparse cues: median 2 places to be 95% sure, against five fixed rivals; 9 in 10 observers by 6
