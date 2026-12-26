@@ -23,6 +23,7 @@ water river sea mountain forest plain desert field road gate bridge house city s
 big small old new good red white black cold deep long quiet`.split('\n').map(l => l.trim().split(' '));
 const [VERBS, NOUNS, ADJS] = LEX;
 const FUNCT = ['I', 'you', 'we', 'who', 'and', 'not', 'in', 'to', 'from', 'with', 'question'];
+const LATER = ['blue', 'car'];
 const AFFIX = ['past', 'future', 'command', 'object', 'to', 'in', 'of', 'plural', 'witnessed', 'reported'];
 const COMPOUND = { harbour: ['ship', 'house'], school: ['word', 'house'], capital: ['ruler', 'city'], winterroad: ['winter', 'road'], tollgate: ['debt', 'gate'], lighthouse: ['fire', 'wall'] };
 export const BIOMES = { coast: ['sea', 'ship', 'fish'], river: ['river', 'bridge', 'fish'], mountain: ['mountain', 'stone', 'horse'], steppe: ['plain', 'horse', 'grain'], forest: ['forest', 'tree', 'bird'], desert: ['desert', 'star', 'salt'] };
@@ -101,7 +102,9 @@ export function makeLanguage(g, p) {
   const pre = p['grammar.modifier'] === 'before', morph = p['grammar.morph'];
   L.compound = (m, h) => { const a = L.words[m] || L.compoundOf(m), b = L.words[h] || L.compoundOf(h); return pre ? L.join(a, b) : L.join(b, a); };
   L.compoundOf = c => { if (!COMPOUND[c]) throw Error(`no word for ${c}`); return L.compound(...COMPOUND[c]); };
-  const word = m => { const f = L.words[m] || L.compoundOf(m); return { f, morphs: [[f, m]] }; };
+  const late = {}; // words added after the first list. They are coined last and on request, so nothing older changes.
+  const learn = m => { if (LATER.includes(m) && !late[m]) for (const x of LATER) late[x] = coin('lexicon', x, [2, 2, 3]); return late[m]; };
+  const word = m => { const f = L.words[m] || learn(m) || L.compoundOf(m); return { f, morphs: [[f, m]] }; };
   const attach = (w, aff) => { // returns list of words
     const a = L.affixes[aff], tag = aff.toUpperCase();
     if (morph === 'particle') return [w, { f: a, morphs: [[a, tag]] }];
