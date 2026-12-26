@@ -40,6 +40,9 @@ Overlapping exports are safe to combine. Each event records the engine version: 
 ## To add a world feature
 Add genes to `SCHEMA`, a module that reads them (insignia.js is the model), a carrier in `presence.js`, and a check.
 
+## worlds/: a second, smaller engine
+`worlds/` is separate from `src/` and shares no code with it. Four dials shape a whole place, skyline included. See [worlds/README.md](worlds/README.md).
+
 ## Known limits
 - The distinctness check compares blurred shapes. It is a stand-in for human confusion, not a measurement of it.
 - Display rates and reading accuracy in presence.js are invented starting values. The rivals are five fixed random cultures; related neighbours will be harder to tell apart.

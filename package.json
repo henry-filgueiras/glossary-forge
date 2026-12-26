@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Procedural scripts, languages and insignia from one genome",
   "scripts": {
-    "test": "node test.mjs",
+    "test": "node test.mjs && node worlds/test.mjs",
     "watch": "node --watch test.mjs",
     "site": "node site.mjs",
     "publish-site": "./publish-site.sh"
