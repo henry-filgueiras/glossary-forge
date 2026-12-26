@@ -1,6 +1,7 @@
 // Genome = { seed, genes, salts }. Everything downstream is a pure function of it.
 // Every random decision draws from its own named stream, so editing one part
 // does not reshuffle the others. That locality is what makes the edit loop usable.
+import { isKin, DIALS, PULL, favour, spread } from './kin.js';
 export function hash(s) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
@@ -44,6 +45,7 @@ export const SCHEMA = [
   N('script.motif', .1, .9, .05, 'how strongly letters reuse the house motif'),
   N('sound.consonants', 8, 22, 1, 'consonant count'),
   N('sound.vowels', 3, 7, 1, 'vowel count'),
+  { ...N('sound.throat', 0, 1, .05, 'lean toward sounds made far back in the throat; 0.5 is neutral'), still: .5 },
   N('sound.coda', 0, 1, .05, 'how often syllables end in a consonant'),
   E('sound.codaset', ['sonorant', 'any'], 'which consonants may end a syllable'),
   N('sound.clusters', 0, 1, .05, 'how often a consonant plus liquid opens a syllable'),
@@ -71,11 +73,16 @@ export const SCHEMA = [
 export const BY_KEY = Object.fromEntries(SCHEMA.map(s => [s.key, s]));
 const snap = (s, v) => +(Math.round((Math.min(s.max, Math.max(s.min, v)) - s.min) / s.step) * s.step + s.min).toFixed(4);
 
+// The shared dials behind a kin seed, 0 to 1 each; null for every other seed.
+export const dialsOf = seed => !isKin(seed) ? null : Object.fromEntries(Object.keys(DIALS).map(k => [k, spread(stream({ seed }, 'dial:' + k).f())]));
+// A gene with `still` was added later: it keeps that value unless the dials move it, so older seeds never change.
 export function random(seed) {
-  const g = { v: 1, seed: String(seed), genes: {}, salts: {} };
+  const g = { v: 1, seed: String(seed), genes: {}, salts: {} }, dials = dialsOf(g.seed);
   for (const s of SCHEMA) {
-    const r = stream(g, 'gene:' + s.key);
-    g.genes[s.key] = s.kind === 'enum' ? r.weighted(s.opts, s.w) : snap(s, r.range(s.min, s.max));
+    const r = stream(g, 'gene:' + s.key), pull = dials && PULL[s.key]?.(dials), like = dials && favour(s.key, dials);
+    if (s.kind === 'enum') g.genes[s.key] = r.weighted(s.opts, like ? s.w.map((w, i) => w * like(s.opts[i])) : s.w);
+    else if (s.still !== undefined && !pull) g.genes[s.key] = s.still;
+    else { const v = r.range(s.min, s.max); g.genes[s.key] = snap(s, pull ? v + (s.min + pull[0] * (s.max - s.min) - v) * pull[1] : v); }
   }
   return g;
 }
