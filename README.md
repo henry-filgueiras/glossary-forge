@@ -64,6 +64,7 @@ Add genes to `SCHEMA`, a module that reads them (insignia.js is the model), a ca
 
 ## Known limits
 - About one culture in five has a letter its sentence cannot reach. The demo search skips those.
+- Letters are compared twice: where they stand on the line, and again with position and size taken away. Until 0.8.0 only the first was done, so about one culture in five had two letters that were the same shape at different heights. Fixing that redrew some letters in roughly half of all existing seeds; their words did not change.
 - The distinctness check compares blurred shapes. It is a stand-in for human confusion, not a measurement of it.
 - Display rates and reading accuracy in presence.js are invented starting values. The rivals are five fixed random cultures; related neighbours will be harder to tell apart.
 - The score rewards legibility and restraint, not beauty.

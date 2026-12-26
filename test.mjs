@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { check } from './src/checks.js';
 import { FAMOUS, parse, match, lookalikes, wordGraph } from './src/famous.js';
+import { bare, bareFor, dist } from './src/script.js';
 import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written, layout, apart } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
@@ -53,7 +54,20 @@ test('the demos between them show every option, each with a sentence that uses e
   const all = new Set(); for (let i = 1; i <= 1200; i++) for (const t of traits(random((i % 6 ? 'kin-' : i % 12 ? 'mol-' : 'grow-') + i))) all.add(t);
   assert.deepEqual([...all].filter(t => !have.has(t)), []);
 });
-test('seeds without the kin- prefix keep the letters, words and signs they had before the dials', () => { const h = createHash('sha1'); for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); h.update([...c.S.glyphs.values()].map(v => v.d).join() + JSON.stringify([c.L.words, c.L.affixes, c.L.places, c.samples]) + c.I.sign); } assert.equal(h.digest('hex'), '0ddb07cbd8bc6bb69df2aa5ff171a931b84c1261'); });
+test('plain seeds keep the words they always had, and the letters they have had since 0.8.0', () => {
+  const words = createHash('sha1'), letters = createHash('sha1');
+  for (let i = 0; i < 40; i++) { const c = build(random('q' + i)); words.update(JSON.stringify([c.L.words, c.L.affixes, c.L.places, c.samples.map(s => s.words.map(w => w.f))])); letters.update([...c.S.glyphs.values()].map(v => v.d).join() + c.I.sign); }
+  assert.equal(words.digest('hex'), 'fb5a146eac8b7923524a171db3edecea9dacb609'); assert.equal(letters.digest('hex'), '65248c482b96a43bd736c10db6011df362ad70bf');
+});
+test('no two letters are one shape moved or resized, in rows, molecules or branching words', () => {
+  const sq = [[0, 0], [1, 0], [1, 1], [0, 1]], box = (k, x, y) => sq.map((q, i) => ({ a: [x + q[0] * k, y + q[1] * k], b: [x + sq[(i + 1) % 4][0] * k, y + sq[(i + 1) % 4][1] * k], bend: 0 }));
+  assert.ok(dist(bare(box(1, 0, 0)), bare(box(1, .7, 1.2))) < 1e-6, 'moving'); assert.ok(dist(bare(box(1, 0, 0)), bare(box(1.8, 0, .5))) < .02, 'resizing');
+  const his = set(set(random('kin-lzuyot'), 'script.style', 'molecule'), 'script.grow', 'free'); // where p and m were one pentagon at two heights
+  for (const g of [his, ...['kin-b', 'mol-b', 'grow-b', 'b'].flatMap(s => Array.from({ length: 40 }, (_, i) => random(s + i)))]) {
+    const c = build(g, { checks: false }), G = [...c.S.glyphs.values()].filter(q => q.sound || q.id[0] === '#').map(q => [q.id, q.kind === 'mark', bare(q.strokes)]);
+    G.forEach((a, i) => G.slice(0, i).forEach(b => { if (a[1] === b[1]) assert.ok(dist(a[2], b[2]) > bareFor(c.p) - 1e-9, `${g.seed}: ${b[0]} and ${a[0]}`); }));
+  }
+});
 test('drawing time: longer, more broken and more numerous strokes take longer, and order is chosen well', () => {
   const s = (a, b, bend = 0) => ({ a, b, bend }), ms = (...x) => route(x).ms;
   assert.ok(ms(s([0, 0], [0, 3])) > ms(s([0, 0], [0, 1]))); assert.ok(ms(s([0, 0], [0, 1]), s([0, 1], [0, 3])) - ms(s([0, 0], [0, 3])) < 1e-6);

@@ -8,6 +8,8 @@ export const EM_H = (ROWS - 1) * U;
 export const MIN_DIST = .24;
 // Blurred shapes cannot tell a closed ring from an open chain, so molecule letters measure closer than they look.
 // Pairs at .19 were checked by eye and are plainly different; .18 is a judgement, not a measurement.
+// The same floor for bare shapes, also set by eye: under these, two letters look like one letter moved or resized.
+export const bareFor = p => p['script.style'] === 'molecule' ? .12 : .1;
 export const floorFor = p => p['script.style'] === 'molecule' ? .18 : MIN_DIST;
 
 export function legal(medium, dx, dy) {
@@ -119,32 +121,42 @@ export function raster(strokes, w = RW, h = RH) {
   n = Math.sqrt(n) || 1; for (let i = 0; i < o.length; i++) o[i] /= n;
   return o;
 }
+// The same strokes with position and size taken away: centred, and scaled until the longer side fills the box.
+// Writing slides every letter into place, and branching words put it anywhere, so neither can tell two letters apart.
+export function bare(strokes) {
+  const P = strokes.flatMap(s => s.dot ? [s.dot] : sample(s, s.bend ? 8 : 2)), xs = P.map(q => q[0]), ys = P.map(q => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = 3 / Math.max(x1 - x0, y1 - y0, .3), r = v => Math.round(v * 1e4) / 1e4, f = q => [r(1 + (q[0] - (x0 + x1) / 2) * k), r(1.5 + (q[1] - (y0 + y1) / 2) * k)];
+  return raster(strokes.map(s => s.dot ? { ...s, dot: f(s.dot) } : { ...s, a: f(s.a), b: f(s.b) }), 22, 28);
+}
 export const dist = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) d += a[i] * b[i]; return 1 - d; };
 
 export const itemName = (id, kind) => kind === 'carrier' ? 'carrier' : kind === 'digit' ? 'digit' + id.slice(1) : kind === 'mark' ? 'mark:' + id : id; // the X in reroll letters:X
 export function makeScript(g, p, inv) {
-  const mol = p['script.style'] === 'molecule', floor = floorFor(p), medium = p['script.medium'], motif = mol ? spine(stream(g, 'motif')) : makeMotif(g, p), glyphs = new Map(), pool = [], markPool = [];
+  const mol = p['script.style'] === 'molecule', floor = floorFor(p), bareFloor = bareFor(p), medium = p['script.medium'], motif = mol ? spine(stream(g, 'motif')) : makeMotif(g, p), glyphs = new Map(), pool = [], markPool = [];
   // With a pace set, it decides how many strokes a letter gets. Around a quarter of a second each, pen lifts included.
   const aim = p['script.pace'] * 1000, want = aim ? Math.min(6, aim / (aim > 700 ? 235 : 270)) : p['script.strokes'], n = k => Math.max(1, Math.round(want + k));
   // Letters the user has redrawn are placed last, so they work around the others and not the reverse.
   const queue = [], redrawn = q => g.salts['letters:' + itemName(q[0], q[1])] ? 1 : 0;
   const add = (...a) => queue.push(a);
+  // Two letters must differ where they stand and also as bare shapes. The second distance is put on the first one's scale.
+  const gapTo = (P, ra, ba) => Math.min(1, ...P.map(q => Math.min(dist(q.ra, ra), dist(q.ba, ba) * floor / bareFloor)));
   const place = (id, kind, make, extra = {}, P = pool) => {
     let best, bd = -1, tries = 0;
     if (aim && P === pool) { // clear enough comes first, then as close to the pace as can be found
       let off = Infinity;
       for (; tries < 260 && off > .08 + tries * .002; tries++) {
         const st = make(tries); if (!st.length || !mol && st.length > 9) continue;
-        const ra = raster(st), d = Math.min(1, ...P.map(q => dist(q.ra, ra)));
-        if (d < floor) { if (off === Infinity && d > bd) { bd = d; best = { st, ra }; } continue; }
-        const o = Math.abs(route(st).ms / aim - 1); if (o < off) { off = o; bd = d; best = { st, ra }; }
+        const ra = raster(st), ba = bare(st), d = gapTo(P, ra, ba);
+        if (d < floor) { if (off === Infinity && d > bd) { bd = d; best = { st, ra, ba }; } continue; }
+        const o = Math.abs(route(st).ms / aim - 1); if (o < off) { off = o; bd = d; best = { st, ra, ba }; }
       }
-    } else for (; tries < (mol ? 600 : 220); tries++) {
-      const st = make(tries), ra = raster(st), d = Math.min(1, ...P.map(q => dist(q.ra, ra)));
-      if (st.length && d > bd) { bd = d; best = { st, ra }; }
-      if (st.length && d >= floor) break;
+    } else for (; tries < 600; tries++) {
+      const st = make(tries); if (!st.length) continue;
+      const ra = raster(st), ba = bare(st), d = gapTo(P, ra, ba);
+      if (d > bd) { bd = d; best = { st, ra, ba }; }
+      if (d >= floor) break;
     }
-    P.push({ id, ra: best.ra }); glyphs.set(id, { id, kind, strokes: best.st, tries, ...extra });
+    P.push({ id, ra: best.ra, ba: best.ba }); glyphs.set(id, { id, kind, strokes: best.st, tries, ...extra });
   };
   const extra = t => Math.max(0, Math.round((aim ? aim / 330 - 1.2 : p['script.strokes'] - 2)) + (t > 6 ? t % 4 - 1 : 0));
   const free = (id, k) => t => mol ? tower(keyed(g, 'letters', id, t), { loose: t }) : letter(keyed(g, 'letters', id, t), t > 12 ? { ...p, 'script.motif': p['script.motif'] * Math.max(0, 1 - (t - 12) / 20) } : p, motif, aim ? Math.max(1, n(k) + (t < 6 ? 0 : t % 3 - 1) + (t > 60 ? t % 2 : 0) + (t > 140 ? t % 3 : 0)) : n(k) + (t > 30) + (t > 90)); // motif yields when it crowds letters together
@@ -180,7 +192,7 @@ export function makeScript(g, p, inv) {
   for (let i = 0; i < p['grammar.base']; i++) add('#' + i, 'digit', free('digit' + i, -.75));
   for (const q of [...queue].sort((a, b) => redrawn(a) - redrawn(b))) place(...q);
   const inOrder = queue.map(q => glyphs.get(q[0])); glyphs.clear(); for (const q of inOrder) glyphs.set(q.id, q);
-  const sorted = []; for (const P of [pool, markPool]) for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) sorted.push([dist(P[i].ra, P[j].ra), P[j].id, P[i].id]);
+  const sorted = []; for (const P of [pool, markPool]) for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) sorted.push([Math.min(dist(P[i].ra, P[j].ra), dist(P[i].ba, P[j].ba) * floor / bareFloor), P[j].id, P[i].id]);
   sorted.sort((a, b) => a[0] - b[0]);
   const S = { seed: g.seed, type: p['script.type'], dir: p['script.direction'], p, motif, glyphs, pairs: sorted, inherent, pool, interpunct: medium === 'carved' };
   for (const gl of glyphs.values()) finish(gl, p);
@@ -311,8 +323,11 @@ export function setText(S, words, { size = 40, width = 600, height = 360 } = {})
   return { w, h, inner: out.join(''), svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="currentColor">${out.join('')}</svg>` };
 }
 export function glyphSvg(S, id, size = 64) {
-  const gl = S.glyphs.get(id), m = gl.kind === 'mark', pad = S.p['script.style'] === 'molecule' ? 32 : 16, w = 60 + pad * 2, h = 90 + pad * 2;
-  const ghost = m ? `<path d="${S.glyphs.get('∅').d}" opacity=".16" transform="translate(${pad + 30 - S.glyphs.get('∅').x0 - S.glyphs.get('∅').w / 2} ${gl.below ? 0 : 44}) scale(1 .85)"/>` : '';
-  const t = m ? `translate(${pad + 30 - (gl.x0 + gl.w / 2) * .6} ${gl.below ? 82 : 4}) scale(.6)` : `translate(${pad + 30 - gl.x0 - gl.w / 2} ${pad})`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h + (m ? 8 : 0)}" height="${size}" fill="currentColor">${ghost}<path d="${gl.d}" transform="${t}"/></svg>`;
+  const gl = S.glyphs.get(id), m = gl.kind === 'mark', pad = S.p['script.style'] === 'molecule' ? 32 : 16;
+  // one frame for the whole script, so sizes compare fairly, and big enough that nothing is cut off
+  const box = S.frame ||= [...S.glyphs.values()].filter(q => q.kind !== 'mark').map(q => extent(q.strokes).map(v => v * U * 100)).reduce((a, e) => [Math.min(a[0], e[1] - 22), Math.max(a[1], e[3] + 22), Math.max(a[2], e[2] - e[0] + 44)], [-pad, 90 + pad, 60 + pad * 2]);
+  const w = box[2], top = -box[0], h = box[1] + top;
+  const ghost = m ? `<path d="${S.glyphs.get('∅').d}" opacity=".16" transform="translate(${w / 2 - S.glyphs.get('∅').x0 - S.glyphs.get('∅').w / 2} ${gl.below ? 0 : 44}) scale(1 .85)"/>` : '';
+  const t = m ? `translate(${w / 2 - (gl.x0 + gl.w / 2) * .6} ${gl.below ? 82 : 4}) scale(.6)` : `translate(${w / 2 - gl.x0 - gl.w / 2} ${top})`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${m ? -18 : 0} ${w} ${h + (m ? 46 : 0)}" height="${size}" fill="currentColor">${ghost}<path d="${gl.d}" transform="${t}"/></svg>`;
 }
