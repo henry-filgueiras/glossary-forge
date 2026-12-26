@@ -21,13 +21,14 @@ export function sections(c) {
   const X = [], cl = S.pairs.slice(0, 3).map(q => `${q[1]} and ${q[2]}`);
   const mol = p['script.style'] === 'molecule';
   X.push(T.type[S.type] + ` It is written ${T.dir[S.dir]}.`);
-  if (mol) X.push('Consonants are rings, and the ring shows where in the mouth the sound is made. Voiced consonants carry double bonds. Vowels are zigzag chains. The letters of a word are bonded together, so each word is one molecule. The shapes are invented: none is meant as a real compound.');
+  if (mol) X.push('Consonants are rings, and the ring shows where in the mouth the sound is made. Voiced consonants carry double bonds. Vowels are zigzag chains. The letters of a word are bonded together, so each word is one molecule. The shapes are invented. Words are kept away from the outlines of about fifty famous molecules, but one may still match something real.');
   else X.push({ carved: 'Made for a blade on wood: no curves, and no horizontal strokes, because a cut along the grain splits the plank.', woven: 'Made for thread: only horizontal, vertical and 45-degree strokes, all one thickness.', brush: 'Made for a brush: strokes start heavy and thin out, so very small text fills in.', reed: `Made for a broad pen held at ${p['script.nib']} degrees: thickness depends on direction.` }[p['script.medium']]);
   X.push(`Easiest letters to confuse: ${cl.join('; ')}.` + (N.mirror.length ? ` Mirror twins, a trap for learners: ${N.mirror.slice(0, 4).join(', ')}.` : ''));
   X.push(`Below about ${N.minpx} pixels tall, some letters merge.`);
   if (S.type === 'abjad') X.push(N.homographs.length ? `Unmarked spelling is ambiguous. ${N.homographs.slice(0, 3).map(h => h.join(' and ')).join('; ')} are written the same.` : 'Unmarked spelling loses vowels, but no two basic words currently collide.');
   const codas = [...L.codaOk]; X.push(codas.length ? `A syllable may close only with ${codas.join(', ')}. Foreign words get reshaped to fit.` : 'Syllables never close with a consonant, so foreign words gain extra vowels.');
   X.push(p['sound.clusters'] > 0 ? 'Two consonants open a syllable only as a stop plus l or r.' : 'No syllable opens with two consonants.');
+  for (const r of c.redrawn || []) X.push(`The letter ${r.id} was redrawn, because ${r.word} had the outline of ${r.like}.`);
   for (const n of c.notes) X.push(`${n.gene} was ${n.from} in the genome but is expressed as ${n.to}: ${n.why}.`);
   return { grammar: G, limits: X };
 }

@@ -1,5 +1,6 @@
 import { floorFor, illegalStrokes, raster, dist, encode, decode } from './script.js';
 import { contrast } from './insignia.js';
+import { lookalikes } from './famous.js';
 import { observe } from './presence.js';
 const band = (v, lo, hi, soft) => v < lo ? Math.max(0, 1 - (lo - v) / soft) : v > hi ? Math.max(0, 1 - (v - hi) / soft) : 1;
 export function check(c) {
@@ -8,6 +9,7 @@ export function check(c) {
   const soft = (id, score, say) => out.push({ id, hard: false, ok: score >= .6, score, say });
   const forms = [...Object.values(L.words), ...samples.flatMap(s => s.words.map(w => w.f)), L.endonym, ...L.places.map(x => x.form)];
   hard('letters are distinct', S.pairs.filter(q => q[0] < MIN).map(q => q[1] + '/' + q[2]), `closest pair ${S.pairs[0][1]} and ${S.pairs[0][2]}, distance ${S.pairs[0][0].toFixed(2)} (floor ${MIN})`);
+  if (p['script.style'] === 'molecule') { const seen = lookalikes(S, [...forms, ...L.consonants.map(x => x.id), ...L.vowels.map(x => x.id)]); hard('no word is a famous molecule', seen.map(x => x.join(' is ')), 'none shares its outline with about fifty well-known ones'); }
   hard('strokes suit the medium', [...S.glyphs.values()].filter(q => illegalStrokes(p['script.medium'], q.strokes).length).map(q => q.id), `every stroke can be made by ${p['script.medium'] === 'carved' ? 'carving' : p['script.medium'] === 'woven' ? 'weaving' : p['script.medium']}`);
   hard('words obey the sound rules', [...new Set(forms)].filter(w => L.violations(w).length).map(w => `${w} (${L.violations(w)[0]})`), `${new Set(forms).size} forms tested, inflected ones included`);
   const inv = {}; for (const [k, w] of Object.entries(L.words)) (inv[w] ||= []).push(k);

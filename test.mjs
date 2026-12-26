@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { check } from './src/checks.js';
-import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route } from './src/index.js';
+import { FAMOUS, parse, match, lookalikes, wordGraph } from './src/famous.js';
+import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
 const shapes = c => Object.fromEntries([...c.S.glyphs].map(([k, v]) => [k, v.d]));
@@ -70,6 +71,17 @@ test('molecule letters pass every check, join up within words, and only appear w
     const [a, b] = c.L.consonants, one = w => c.write([{ f: w }]).svg.split('<path').length; assert.equal(one(a.id + 'a' + b.id) - one(a.id) - one('a') - one(b.id) + 2, 2); // two bonds join three letters
   }
   const g = random('kin-9'); assert.equal(g.genes['script.style'], 'strokes'); for (const k of brood(g, { n: 12, rate: 5 }).kids) assert.equal(k.genome.genes['script.style'], 'strokes');
+});
+test('famous molecules are recognised, told apart from near misses, and never left in a culture', () => {
+  for (const [name, text] of Object.entries(FAMOUS)) assert.equal(match(parse(text)), name);
+  assert.equal(match(parse('C1CCCCC1')), null); // a plain ring is nobody
+  assert.equal(match(parse('CCCC1CCC(CC1C)C')), null); // dopamine with one side group moved along
+  let redrawn = 0, rtl = 0;
+  for (let i = 0; i < 120; i++) { const c = build(random('mol-f' + i)); assert.deepEqual(lookalikes(c.S, written(c)), [], 'mol-f' + i); assert.ok(c.valid, 'mol-f' + i); if (c.redrawn.length) { redrawn++; if (c.S.dir === 'rtl') rtl++; assert.deepEqual(shapes(c), shapes(build(random('mol-f' + i)))); } }
+  assert.ok(redrawn > 5 && rtl > 0, `${redrawn} redrawn, ${rtl} right to left`);
+  // the graph must be the drawing: in a right-to-left word the next letter hangs off the previous one's left end
+  const c = build(set(random('mol-f1'), 'script.direction', 'ltr'), { checks: false }), two = c.L.consonants[0].id + 'a', flat = a => JSON.stringify(a);
+  assert.notEqual(flat(wordGraph({ ...c.S, dir: 'rtl' }, [...two])), flat(wordGraph(c.S, [...two])));
 });
 test('the dials tie a culture together, and separate rolls do not', () => {
   const link = pre => { const G = Array.from({ length: 400 }, (_, i) => random(pre + i)), round = f => { const s = G.filter(f); return s.filter(g => g.genes['culture.arch'] === 'round').length / s.length; }; return round(g => g.genes['script.curve'] > .7) - round(g => g.genes['script.curve'] < .3); };
