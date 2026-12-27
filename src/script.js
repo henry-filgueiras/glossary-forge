@@ -1,6 +1,7 @@
 // Letters are strokes on a 3 x 4 node grid. The medium decides which strokes are legal.
 import { stream } from './genome.js';
-import { route } from './hand.js';
+import { route, MARK } from './hand.js';
+import { usage, deal } from './usage.js';
 import { layout, START } from './grow.js';
 import { ring, chain, tower, spine } from './molecule.js';
 const COLS = 3, ROWS = 4, U = .3; // grid step in em
@@ -252,6 +253,17 @@ export function makeScript(g, p, inv) {
   if (inherent) mark('×', { below: true });
   for (let i = 0; i < p['grammar.base']; i++) add('#' + i, 'digit', free('digit' + i, -.75));
   for (const q of [...queue].sort((a, b) => redrawn(a) - redrawn(b))) place(...q);
+  // With thrift, letters trade shapes, so clarity, distinctness and the look of a page stay exactly as they were. The price
+  // is that related sounds stop looking alike. Letters with the voicing sign trade only with each other, so it stays true.
+  // In molecules a ring shows how its consonant is said, so only vowels trade. Letters a person redrew keep their shape.
+  const thrift = p['script.thrift'];
+  if (thrift) {
+    const use = usage({ type: p['script.type'], inherent }, inv), own = new Set(queue.filter(redrawn).map(q => q[0])), signed = q => q.strokes.some(s => s.dot || s.small);
+    for (const [P, ok] of [[pool, q => mol ? q.kind === 'vowel' : q.kind !== 'digit' && !signed(q)], [pool, q => !mol && q.kind === 'consonant' && signed(q)], [markPool, () => true]]) {
+      const A = P.filter(e => ok(glyphs.get(e.id)) && !own.has(e.id)), was = A.map(e => ({ ...e, strokes: glyphs.get(e.id).strokes, tries: glyphs.get(e.id).tries })), to = deal(A.length, was.map(e => route(e.strokes, P === markPool ? MARK : 1).ms), A.map(e => use.get(e.id) || 0), thrift);
+      A.forEach((e, i) => { const x = was[to[i]]; if (x.id === e.id) return; e.ra = x.ra; e.ba = x.ba; Object.assign(glyphs.get(e.id), { strokes: x.strokes, tries: x.tries, traded: true }); });
+    }
+  }
   const inOrder = queue.map(q => glyphs.get(q[0])); glyphs.clear(); for (const q of inOrder) glyphs.set(q.id, q);
   const sorted = []; for (const P of [pool, markPool]) for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) sorted.push([Math.min(dist(P[i].ra, P[j].ra), dist(P[i].ba, P[j].ba) * floor / bareFloor), P[j].id, P[i].id]);
   sorted.sort((a, b) => a[0] - b[0]);

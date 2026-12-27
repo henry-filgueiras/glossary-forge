@@ -6,7 +6,7 @@ import { makeInsignia } from './insignia.js';
 import { check } from './checks.js';
 import { lookalikes } from './famous.js';
 import { pangram as sentence } from './pangram.js';
-export * from './genome.js'; export * as picks from './picks.js'; export { pace, lineTime, timeOf, route } from './hand.js'; export { layout, apart } from './grow.js'; export { describe, PREFIX, MOLECULE, GROW } from './kin.js'; export { pangram, showcase, traits } from './pangram.js'; export { encode, decode, setText, glyphSvg, itemName } from './script.js'; export { codex } from './codex.js';
+export * from './genome.js'; export * as picks from './picks.js'; export { pace, lineTime, timeOf, route } from './hand.js'; export { layout, apart } from './grow.js'; export { describe, PREFIX, MOLECULE, GROW } from './kin.js'; export { usage, effort } from './usage.js'; export { pangram, showcase, traits } from './pangram.js'; export { encode, decode, setText, glyphSvg, itemName } from './script.js'; export { codex } from './codex.js';
 // Everything a culture is seen to write: its letters, words, names and sample sentences.
 export const written = c => [...c.L.consonants.map(x => x.id), ...c.L.vowels.map(x => x.id), ...Object.values(c.L.words), c.L.endonym, ...c.L.places.map(x => x.form), ...[...c.samples.flatMap(s => s.words), ...sentence(c.L).words].map(w => w.f)];
 // In the molecule style, a word with the outline of a famous molecule has one letter redrawn, until none is left.
