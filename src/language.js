@@ -21,7 +21,7 @@ const STOPS = ['stop', 'hiss', 'burst'], SONOR = ['nasal', 'liquid', 'trill'];
 const LEX = `be come go see give take hold keep make speak eat know open close cross remember fear love sleep build
 water river sea mountain forest plain desert field road gate bridge house city ship stone iron salt grain bread fire sun moon star night day winter rain wind hand heart mouth child mother friend stranger ruler people word name law horse bird fish tree market bell wall debt song
 big small old new good red white black cold deep long quiet`.split('\n').map(l => l.trim().split(' '));
-const [VERBS, NOUNS, ADJS] = LEX;
+export const [VERBS, NOUNS, ADJS] = LEX;
 const FUNCT = ['I', 'you', 'we', 'who', 'and', 'not', 'in', 'to', 'from', 'with', 'question'];
 const LATER = ['blue', 'car'];
 const AFFIX = ['past', 'future', 'command', 'object', 'to', 'in', 'of', 'plural', 'witnessed', 'reported'];

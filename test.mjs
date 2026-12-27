@@ -5,6 +5,7 @@ import { check } from './src/checks.js';
 import { FAMOUS, parse, match, lookalikes, wordGraph } from './src/famous.js';
 import { bare, bareFor, dist, tread, bumps, pinch, counters, TREAD } from './src/script.js';
 import * as M from './src/meaning.js';
+import { deal } from './src/usage.js'; import { usage, effort, timeOf } from './src/index.js';
 import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written, layout, apart, Rng } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
@@ -107,6 +108,20 @@ test('strokes keep clear of each other and enclosed areas stay open', () => {
   assert.equal(counters(tri.slice(0, 2), thin).length, 0, 'nothing enclosed'); assert.equal(counters([s([0, 0], [2, 2]), s([2, 0], [0, 2]), s([0, 0], [2, 0])], thin).length, 1, 'crossings enclose areas too');
   let n = 0, bad = 0; for (let i = 0; i < 80; i++) { const c = build(random((i % 4 ? 'kin-' : '') + 'clear' + i), { checks: false }); for (const q of c.S.glyphs.values()) { n++; if (tread(q.strokes, c.p['script.weight']) > TREAD || bumps(q.strokes, c.p) || pinch(q.strokes, c.p) < 1) bad++; } }
   console.log(`      ${bad} of ${n} letters break a rule`); assert.ok(bad / n < .005);
+});
+test('thrift hands quick shapes to busy letters and changes nothing else', () => {
+  assert.deepEqual(deal(3, [30, 10, 20], [.5, .1, .4], 0), [0, 1, 2], 'off moves nothing'); assert.deepEqual(deal(3, [30, 10, 20], [.5, .1, .4], 1), [1, 0, 2], 'full: busiest gets quickest');
+  let saved = 0; const N = 40; for (let i = 0; i < N; i++) {
+    const g0 = random('kin-use' + i), a = build(g0), b = build(set(g0, 'script.thrift', 1)), shapes = (c, f) => [...c.S.glyphs.values()].filter(f).map(q => JSON.stringify(q.strokes)).sort().join();
+    assert.equal(g0.genes['script.thrift'], 0, 'off until a person sets it'); assert.ok(b.valid, g0.seed); assert.deepEqual(b.L.words, a.L.words); assert.equal(b.I.sigil, a.I.sigil);
+    const u = usage(b.S, b.L); assert.ok(Math.abs([...u.values()].reduce((x, y) => x + y) - 1) < 1e-9); assert.deepEqual([...u], [...usage(a.S, a.L)], 'usage does not depend on shapes');
+    assert.equal(shapes(b, () => true), shapes(a, () => true), 'the same shapes, dealt again');
+    const signed = q => q.strokes.some(s => s.dot || s.small), L = c => [...c.S.glyphs.values()]; assert.deepEqual(L(b).filter(q => q.kind === 'consonant' && signed(q)).map(q => q.id), L(a).filter(q => q.kind === 'consonant' && signed(q)).map(q => q.id), 'the voicing sign stays with its sounds');
+    for (const f of [q => q.kind === 'mark', q => q.kind === 'consonant' && signed(q), q => !['mark', 'digit'].includes(q.kind) && !signed(q)]) { const o = L(b).filter(q => f(q) && u.has(q.id)).sort((x, y) => u.get(y.id) - u.get(x.id) || 0); o.slice(1).forEach((q, j) => assert.ok(u.get(q.id) === u.get(o[j].id) || timeOf(q).ms >= timeOf(o[j]).ms - 1e-6, `${g0.seed} ${q.id}`)); }
+    saved += 1 - effort(b.S, b.L) / effort(a.S, a.L);
+  }
+  console.log(`      writing is ${(saved / N * 100).toFixed(1)}% quicker on average`); assert.ok(saved / N > .1);
+  const m = random('mol-use'), x = build(m), y = build(set(m, 'script.thrift', 1)); for (const q of x.S.glyphs.values()) if (q.kind === 'consonant' && !y.redrawn.length && !x.redrawn.length) assert.equal(JSON.stringify(q.strokes), JSON.stringify(y.S.glyphs.get(q.id).strokes), 'rings show their sound');
 });
 test('the pace knob is hit, keeps letters distinct, and is off unless a person sets it', () => {
   for (const aim of [.3, .5, .8, .9]) { const got = []; for (let i = 0; i < 25; i++) { const c = build(set(random('kin-h' + i), 'script.pace', aim)); assert.ok(c.valid, `kin-h${i} at ${aim}`); got.push(pace(c.S).mean); } const m = got.reduce((a, b) => a + b) / got.length; assert.ok(Math.abs(m / aim - 1) < .15, `${aim} gave ${m.toFixed(2)}`); }

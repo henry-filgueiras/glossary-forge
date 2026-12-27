@@ -46,7 +46,7 @@ export function route(strokes, k = 1) {
   const ms = best[at], steps = []; for (let q = at; q >= 0; q = from[q]) { const i = (q >> 1) % n; steps.unshift({ stroke: both[i][q & 1], at: best[q] - cost[i], ms: cost[i] }); }
   return { ms, lifts: steps.slice(1).filter((s, i) => gap(ends(steps[i].stroke)[1], ends(s.stroke)[0]) > .01 || s.stroke.dot || steps[i].stroke.dot).length, steps };
 }
-const MARK = .46; // vowel marks are drawn at this share of full size, as in script.js
+export const MARK = .46; // vowel marks are drawn at this share of full size, as in script.js
 export const timeOf = gl => gl.route ||= route(gl.strokes, gl.kind === 'mark' ? MARK : 1);
 // Seconds for each letter, quickest first, and their average. Digits and holders are left out.
 export function pace(S) {

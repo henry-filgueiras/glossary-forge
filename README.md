@@ -42,6 +42,11 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
 
 `script.pace` is the knob: seconds per letter, 0.3 to 1.2, or 0 to leave it alone. Staying distinct always beats hitting the pace. Below 0.3 letters cannot stay distinct (0.6 for molecules, since a ring has many sides), and stroke letters top out near 0.9, because the rules below leave no room for more (molecules reach 1.2). It is off for every seed until a person sets it, and mutation never touches it. Carving and weaving would be far slower; the estimate is for copying with a pen.
 
+## Busy letters, quick shapes
+`node cli.mjs usage FILE` lists how often each letter is written and how long it takes to draw; the workbench shows the same under "Which letters work hardest". To count, `src/usage.js` says the same 500 plain sentences in every language. Which words are common is an assumption: the word list runs from common to rare, and the nth word is used about 1/n as often as the first.
+
+`script.thrift` is the knob, 0 to 1. At 1 the most used letter gets the quickest shape, the next gets the next, and so on; between, letters lean that way. Letters only trade shapes, so nothing gets muddier or harder to tell apart, and everyday writing is about 14% quicker at 1. The price is that related sounds, such as k and g, stop looking alike. Letters with the voicing sign trade only with each other, digits and redrawn letters stay put, and in molecules only vowels trade, because a ring shows how its consonant is said. It is 0 for every seed until a person sets it.
+
 ## Clear strokes
 Since 0.10.0 every stroke letter obeys three rules, all in `src/script.js` and all aware of stroke width. Before them about 36% of letters broke at least one; now about 1 in 2,000 does.
 - **No treading beside a line that is already there** (`tread`): at most 45% of a stroke may run within a sliver of other ink. Crossings, corners and carrying straight on are fine. The old check, `overlaps()`, only caught exact retraces.
