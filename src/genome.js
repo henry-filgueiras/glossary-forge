@@ -38,6 +38,7 @@ export const SCHEMA = [
   N('script.curve', 0, 1, .05, 'share of curved strokes, where the medium allows them'),
   N('script.strokes', 2, 4.5, .25, 'average strokes per letter'),
   { ...N('script.pace', 0, 1.2, .1, 'seconds to draw a letter by hand; 0 leaves it to the other genes, and under .3 letters cannot stay distinct; stroke letters top out near .9, molecules near 1.2'), still: 0, hand: true },
+  { ...E('script.pairs', ['loose', 'alike'], 'alike: a voiced consonant is always its partner plus a mark, as g to k'), still: 'loose', hand: true },
   { ...N('script.thrift', 0, 1, .1, 'how far the most used letters get the quickest shapes; 0 leaves shapes where they fell'), still: 0, hand: true },
   N('script.weight', .05, .13, .005, 'stroke thickness, in em'),
   N('script.contrast', 0, 1, .05, 'thick-to-thin variation'),
@@ -49,6 +50,7 @@ export const SCHEMA = [
   N('script.motif', .1, .9, .05, 'how strongly letters reuse the house motif'),
   N('sound.consonants', 8, 22, 1, 'consonant count'),
   N('sound.vowels', 3, 7, 1, 'vowel count'),
+  { ...N('sound.ease', 0, 1, .1, 'how far common words lean toward sounds that are easy to say; changes the words'), still: 0, hand: true },
   { ...N('sound.throat', 0, 1, .05, 'lean toward sounds made far back in the throat; 0.5 is neutral'), still: .5 },
   N('sound.coda', 0, 1, .05, 'how often syllables end in a consonant'),
   E('sound.codaset', ['sonorant', 'any'], 'which consonants may end a syllable'),
@@ -86,6 +88,7 @@ export function random(seed) {
     const r = stream(g, 'gene:' + s.key), pull = dials && PULL[s.key]?.(dials), like = dials && favour(s.key, dials);
     if (s.key === 'script.style') g.genes[s.key] = isMolecule(g.seed) ? 'molecule' : s.still;
     else if (s.key === 'script.grow') g.genes[s.key] = isGrown(g.seed) ? 'free' : s.still;
+    else if (s.kind === 'enum' && s.hand) g.genes[s.key] = s.still;
     else if (s.kind === 'enum') g.genes[s.key] = r.weighted(s.opts, like ? s.w.map((w, i) => w * like(s.opts[i])) : s.w);
     else if (s.still !== undefined && !pull) g.genes[s.key] = s.still;
     else { const v = r.range(s.min, s.max); g.genes[s.key] = snap(s, pull ? v + (s.min + pull[0] * (s.max - s.min) - v) * pull[1] : v); }

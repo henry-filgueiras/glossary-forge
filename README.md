@@ -45,7 +45,16 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
 ## Busy letters, quick shapes
 `node cli.mjs usage FILE` lists how often each letter is written and how long it takes to draw; the workbench shows the same under "Which letters work hardest". To count, `src/usage.js` says the same 500 plain sentences in every language. Which words are common is an assumption: the word list runs from common to rare, and the nth word is used about 1/n as often as the first.
 
-`script.thrift` is the knob, 0 to 1. At 1 the most used letter gets the quickest shape, the next gets the next, and so on; between, letters lean that way. Letters only trade shapes, so nothing gets muddier or harder to tell apart, and everyday writing is about 14% quicker at 1. The price is that related sounds, such as k and g, stop looking alike. Letters with the voicing sign trade only with each other, digits and redrawn letters stay put, and in molecules only vowels trade, because a ring shows how its consonant is said. It is 0 for every seed until a person sets it.
+`script.thrift` is the knob, 0 to 1. At 1 the most used letter gets the quickest shape, the next gets the next, and so on; between, letters lean that way. Letters only trade shapes, so nothing gets muddier or harder to tell apart, and everyday writing is about 14% quicker at 1. The price is that related sounds, such as k and g, stop looking alike, unless pairs are kept alike. Letters with the voicing sign trade only with each other, digits stay put, and in molecules only vowels trade, because a ring shows how its consonant is said. It is 0 for every seed until a person sets it.
+
+`script.pairs=alike` makes each voiced consonant its partner plus a mark, always: g is k with a dot. The pair then queues as one letter with the work of both, and redrawing either redraws both. Left `loose`, pairs only sometimes share a skeleton. A pair differs by its mark alone, so it is exempt from the usual distance check; the mark must instead keep clear of the letter.
+
+`sound.ease`, 0 to 1, does the same for the mouth: common words lean toward sounds that are little work (`WORK` in `src/language.js`, a ranking by hand, not a measurement) and toward simple syllables. At 1 everyday speech takes a little over half the work. The set of sounds stays, but the words change, names included.
+
+All three are off for every seed until a person sets them. The workbench has them at the top, under "Shape the language".
+
+## Redrawing a letter
+`reroll FILE letters:k` changes k and nothing else, and a new shape is never close to the old one. Order does not matter: the genome only counts redraws. Until 0.12.0 a letter's first redraw moved a neighbour more than half the time, and about one time in nine a neighbour took the old shape, so it looked as if the wrong letter had changed. Genomes with letters redrawn before then may show a different shape for them.
 
 ## Clear strokes
 Since 0.10.0 every stroke letter obeys three rules, all in `src/script.js` and all aware of stroke width. Before them about 36% of letters broke at least one; now about 1 in 2,000 does.

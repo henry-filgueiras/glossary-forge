@@ -14,6 +14,9 @@ export const CONSONANTS = [
 const V = (id, ipa, hint) => ({ id, ipa, hint });
 const VOWELS = { a: V('a', 'a', 'a in father'), i: V('i', 'i', 'ee in see'), u: V('u', 'u', 'oo in food'), e: V('e', 'e', 'e in bed'), o: V('o', 'o', 'o in more'), ë: V('ë', 'ə', 'a in about'), ü: V('ü', 'y', 'ü in German über'), ö: V('ö', 'ø', 'ö in German schön') };
 const VSETS = { 3: 'aiu', 4: 'aeiu', 5: 'aeiou', 6: 'aeiouë', 7: 'aeiouüö' };
+// How much work each sound is to say, 0 to 1. A ranking by hand, not a measurement: plain stops, nasals and open vowels are
+// easy, as they are for babies; sounds from far back, between the teeth or over the sides of the tongue are not.
+export const WORK = { t: 0, m: 0, n: 0, p: .1, k: .1, s: .15, y: .15, w: .15, l: .2, d: .2, h: .2, b: .25, g: .35, f: .35, ŋ: .4, š: .4, v: .5, z: .5, č: .5, ʼ: .5, c: .6, j: .6, r: .6, ž: .65, x: .7, þ: .75, đ: .8, q: .85, ğ: .85, ł: .95, a: 0, i: .1, u: .1, e: .2, o: .2, ë: .25, ü: .6, ö: .65 };
 const FRONT = 'eiüö', BACK = 'ouë', FLIP = { e: 'o', i: 'u', o: 'e', u: 'i', ü: 'u', ö: 'o', ë: 'e' };
 const STOPS = ['stop', 'hiss', 'burst'], SONOR = ['nasal', 'liquid', 'trill'];
 
@@ -68,29 +71,33 @@ export function makeLanguage(g, p) {
   };
   const classOf = w => { for (const c of [...w].reverse()) { if (FRONT.includes(c)) return 'F'; if (BACK.includes(c)) return 'B'; } return null; };
   const toClass = (w, cls) => !L.harmony || !cls ? w : [...w].map(c => isV(c) && (cls === 'F' ? BACK : FRONT).includes(c) ? (vset.has(FLIP[c]) ? FLIP[c] : 'a') : c).join('');
-  const syl = (r, first, last, coda = p['sound.coda'] * .75) => {
-    let on = first && r.chance(.14) ? '' : r.weighted(consonants, cw).id;
-    if (on && by[on].manner === 'stop' && liquids.length && r.chance(p['sound.clusters'] * .45)) { const l = r.pick(liquids).id; if (clusterOk(on, l)) on += l; }
+  // With ease, common words lean toward sounds that are little work, and toward open, simple syllables. `common` runs from
+  // 1 for the smallest words down to 0 for the rarest. The set of sounds never changes, only how often each is used.
+  const ease = p['sound.ease'], lean = (xs, ws, k) => k ? xs.map((x, i) => ws[i] * Math.exp(-7 * k * WORK[x.id])) : ws;
+  const syl = (r, first, last, coda = p['sound.coda'] * .75, k = 0) => {
+    coda *= 1 - .6 * k;
+    let on = first && r.chance(.14) ? '' : r.weighted(consonants, lean(consonants, cw, k)).id;
+    if (on && by[on].manner === 'stop' && liquids.length && r.chance(p['sound.clusters'] * .45 * (1 - .7 * k))) { const l = r.pick(liquids).id; if (clusterOk(on, l)) on += l; }
     const co = codaOk.size && r.chance(last ? coda : coda * .55) ? r.pick(codas).id : '';
-    return on + r.weighted(vowels, vw).id + co;
+    return on + r.weighted(vowels, lean(vowels, vw, k)).id + co;
   };
   const taken = new Set();
-  const coin = (path, id, lens) => {
+  const coin = (path, id, lens, common = .2) => {
     for (let t = 0; ; t++) {
       const r = stream({ ...g, seed: `${g.seed}|${id}|${t}|${g.salts[path + ':' + id] || 0}`, salts: g.salts }, path), n = r.pick(lens) + (t > 30 ? 1 : 0); let w = '';
-      for (let i = 0; i < n; i++) w += syl(r, !i, i === n - 1);
+      for (let i = 0; i < n; i++) w += syl(r, !i, i === n - 1, undefined, ease * common * Math.max(0, 1 - t / 80)); // the easy words run out
       w = toClass(w, classOf(w));
       if (w.length < 2 && t < 30 || taken.has(w) || /(.)\1/u.test(w) || L.violations(w).length) { if (t < 300) continue; }
       taken.add(w); return w;
     }
   };
-  for (const f of FUNCT) L.words[f] = coin('lexicon', 'f:' + f, [1]);
-  for (const l of [VERBS, NOUNS, ADJS]) l.forEach((w, i) => { L.words[w] = coin('lexicon', w, i < l.length / 3 ? [1, 2, 2] : [2, 2, 2, 3]); });
-  for (let i = 0; i < p['grammar.base']; i++) L.words['#' + i] = coin('lexicon', 'n' + i, [1, 1, 2]);
+  for (const f of FUNCT) L.words[f] = coin('lexicon', 'f:' + f, [1], 1);
+  for (const l of [VERBS, NOUNS, ADJS]) l.forEach((w, i) => { L.words[w] = coin('lexicon', w, i < l.length / 3 ? [1, 2, 2] : [2, 2, 2, 3], 1 - .85 * i / l.length); });
+  for (let i = 0; i < p['grammar.base']; i++) L.words['#' + i] = coin('lexicon', 'n' + i, [1, 1, 2], .6);
   L.words['#base'] = coin('lexicon', 'nbase', [2]);
   const affTaken = new Set();
   for (const a of AFFIX) for (let t = 0; ; t++) {
-    const r = stream({ ...g, seed: `${g.seed}|aff|${a}|${t}` }, 'affixes'), w = syl(r, false, true, codaOk.size && t > 8 ? .5 : 0), key = L.harmony ? toClass(w, 'F') : w;
+    const r = stream({ ...g, seed: `${g.seed}|aff|${a}|${t}` }, 'affixes'), w = syl(r, false, true, codaOk.size && t > 8 ? .5 : 0, ease * Math.max(0, 1 - t / 80)), key = L.harmony ? toClass(w, 'F') : w;
     if ((affTaken.has(key) || w.length > 3 || (p['grammar.morph'] === 'particle' && taken.has(w))) && t < 200) continue;
     affTaken.add(key); L.affixes[a] = w; break;
   }

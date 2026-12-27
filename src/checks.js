@@ -17,7 +17,7 @@ export function check(c) {
   hard('writing reads back exactly', [...new Set(forms)].filter(w => decode(S, encode(S, L, w, { pointed: true })) !== w), S.type === 'abjad' ? 'with vowel marks added' : 'spelling to sound, no loss');
   const cr = contrast(I.pal.deep, I.pal.light); hard('signs have contrast', cr < 4.5 ? [cr.toFixed(1)] : [], `${cr.toFixed(1)} to 1`);
   // legibility: shrink every letter until some pair can no longer be told apart
-  const px = [6, 8, 10, 12, 14, 18, 24].find(h => { const R = S.pool.map(q => raster(S.glyphs.get(q.id).strokes, Math.round(h * .78), h)); return R.every((a, i) => R.slice(0, i).every(b => dist(a, b) > MIN / 2)); }) || 32; N.minpx = px;
+  const ink = [6, 8, 10, 12, 14, 18, 24].find(h => { const R = S.pool.map(q => raster(S.glyphs.get(q.id).strokes, Math.round(h * .78), h)); const twin = (i, j) => S.twins.some(t => t.includes(S.pool[i].id) && t.includes(S.pool[j].id)); return R.every((a, i) => R.slice(0, i).every((b, j) => twin(i, j) || dist(a, b) > MIN / 2)); }) || 32, dot = S.twins.length ? Math.ceil(1.5 / (1.7 * p['script.weight'])) : 0, px = Math.max(ink, dot); N.minpx = px; // a pair told apart by its mark needs that mark to be about 1.5 pixels wide
   soft('readable when small', band(px, 0, 10, 14), `letters stay distinct down to about ${px} pixels tall`);
   const mir = []; const flip = st => st.map(s => s.dot ? { dot: [2 - s.dot[0], s.dot[1]] } : { ...s, a: [2 - s.a[0], s.a[1]], b: [2 - s.b[0], s.b[1]], bend: -s.bend });
   S.pool.forEach((a, i) => { const m = raster(flip(S.glyphs.get(a.id).strokes)); S.pool.slice(0, i).forEach(b => { if (dist(m, b.ra) < .1) mir.push(`${b.id}/${a.id}`); }); }); N.mirror = mir;

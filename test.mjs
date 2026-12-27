@@ -5,7 +5,7 @@ import { check } from './src/checks.js';
 import { FAMOUS, parse, match, lookalikes, wordGraph } from './src/famous.js';
 import { bare, bareFor, dist, tread, bumps, pinch, counters, TREAD } from './src/script.js';
 import * as M from './src/meaning.js';
-import { deal } from './src/usage.js'; import { usage, effort, timeOf } from './src/index.js';
+import { deal } from './src/usage.js'; import { usage, effort, mouth, timeOf, itemName } from './src/index.js'; import { TWIN } from './src/script.js';
 import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written, layout, apart, Rng } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
@@ -15,13 +15,15 @@ test('same genome, same output, also after a JSON round trip', () => { const g =
 test(`${N} random seeds pass every hard check`, () => { for (let i = 0; i < N; i++) { const c = build(random('t' + i)); assert.ok(c.valid, `t${i}: ` + c.checks.filter(x => x.hard && !x.ok).map(x => x.id + ' ' + x.say)); } });
 test('grammar edits leave every letter and root alone', () => { for (let i = 0; i < 10; i++) { const g = random('loc' + i), a = build(g, { checks: false }), b = build(set(set(g, 'grammar.order', g.genes['grammar.order'] === 'VSO' ? 'SOV' : 'VSO'), 'grammar.plural', 'double'), { checks: false }); assert.deepEqual(shapes(a), shapes(b)); assert.deepEqual(a.L.words, b.L.words); } });
 test('hue edits leave everything but colour alone', () => { const g = random('hue'), a = build(g), b = build(set(g, 'culture.hue', (g.genes['culture.hue'] + 90) % 360)); assert.deepEqual(shapes(a), shapes(b)); assert.deepEqual(a.samples, b.samples); assert.notEqual(a.I.flag, b.I.flag); });
-test('redrawing a letter disturbs few others the first time and none after', () => {
-  let s = 0;
-  for (let i = 0; i < 40; i++) {
-    const g = random('one' + i), a = build(g, { checks: false }), id = a.L.consonants[2].id, g1 = reroll(g, 'letters:' + id), b = shapes(build(g1, { checks: false })), d = shapes(build(reroll(g1, 'letters:' + id), { checks: false }));
-    s += same(shapes(a), b) / 40; delete b[id]; delete d[id]; assert.deepEqual(b, d);
+test('redrawing a letter changes that letter and nothing else, in any order', () => {
+  const at = (c, id) => JSON.stringify(c.S.glyphs.get(id).strokes), bit = q => 'letters:' + itemName(q.id, q.kind), quick = g => build(g, { checks: false }); let n = 0, still = 0;
+  for (let i = 0; i < 40; i++) for (const extra of [{}, { 'script.thrift': 1 }, { 'script.pairs': 'alike' }]) {
+    const g = Object.entries(extra).reduce((q, [k, v]) => set(q, k, v), random((i % 8 ? 'kin-' : 'mol-') + 'one' + i)), a = quick(g), L = [...a.S.glyphs.values()], x = L[i % L.length], y = L[(i * 7 + 3) % L.length], pair = id => a.S.twins.find(t => t.includes(id)) || [id];
+    const b = quick(reroll(g, bit(x))); if (b.redrawn.length === a.redrawn.length) for (const q of L) if (!pair(x.id).includes(q.id)) assert.equal(at(b, q.id), at(a, q.id), `${g.seed}: ${x.id} moved ${q.id}`);
+    n++; if (at(b, x.id) === at(a, x.id)) still++;
+    if (x.id !== y.id) assert.deepEqual([...quick(reroll(reroll(g, bit(x)), bit(y))).S.glyphs.values()].map(q => q.d), [...quick(reroll(reroll(g, bit(y)), bit(x))).S.glyphs.values()].map(q => q.d), 'order');
   }
-  console.log(`      first redraw leaves ${(s * 100).toFixed(0)}% of letters untouched`); assert.ok(s > .85);
+  assert.equal(still, 0, 'every tap brings a new shape');
 });
 test('locks hold through mutation', () => { const g = random('lock'), { kids } = brood(g, { n: 8, locks: ['script', 'sound', 'words'] }); assert.equal(kids.length, 8); for (const k of kids) for (const key in g.genes) if (/^(script|sound)/.test(key)) assert.equal(k.genome.genes[key], g.genes[key]); });
 test('old genomes with missing genes load; bad values are refused', () => { const g = random('old'); delete g.genes['script.nib']; assert.deepEqual(normalise(g), random('old')); assert.throws(() => set(g, 'script.type', 'emoji')); assert.throws(() => set(g, 'nope', 1)); });
@@ -122,6 +124,18 @@ test('thrift hands quick shapes to busy letters and changes nothing else', () =>
   }
   console.log(`      writing is ${(saved / N * 100).toFixed(1)}% quicker on average`); assert.ok(saved / N > .1);
   const m = random('mol-use'), x = build(m), y = build(set(m, 'script.thrift', 1)); for (const q of x.S.glyphs.values()) if (q.kind === 'consonant' && !y.redrawn.length && !x.redrawn.length) assert.equal(JSON.stringify(q.strokes), JSON.stringify(y.S.glyphs.get(q.id).strokes), 'rings show their sound');
+});
+test('pairs kept alike: a voiced consonant is its partner plus a mark, whatever else is set', () => {
+  let n = 0; for (let i = 0; i < 60; i++) for (const t of [0, 1]) {
+    const g = set(set(random('kin-pair' + i), 'script.pairs', 'alike'), 'script.thrift', t), c = build(g); assert.ok(c.valid, g.seed); const sign = s => s.dot || s.small;
+    for (const [u, v] of c.S.twins) { n++; assert.equal(TWIN[v], u); const U = c.S.glyphs.get(u).strokes, V = c.S.glyphs.get(v).strokes; assert.deepEqual(V.slice(0, -1), U); assert.ok(sign(V.at(-1)) && !U.some(sign)); }
+    for (const q of c.L.consonants) assert.equal(c.S.glyphs.get(q.id).strokes.some(sign), q.voiced, 'the mark means voiced, always'); assert.equal(c.S.glyphs.size, build(random(g.seed), { checks: false }).S.glyphs.size);
+  }
+  assert.ok(n > 150); assert.equal(random('kin-x').genes['script.pairs'], 'loose');
+});
+test('ease makes everyday speech easier without changing which sounds exist', () => {
+  let a = 0, b = 0; for (let i = 0; i < 60; i++) { const g = random((i % 4 ? 'kin-' : '') + 'ease' + i), x = build(g, { checks: false }), y = build(set(g, 'sound.ease', 1)); assert.equal(g.genes['sound.ease'], 0); assert.ok(y.valid, g.seed); assert.deepEqual(y.L.consonants.map(q => q.id), x.L.consonants.map(q => q.id)); a += mouth(x.S, x.L); b += mouth(y.S, y.L); }
+  console.log(`      everyday speech is ${((1 - b / a) * 100).toFixed(0)}% easier`); assert.ok(b < a * .7);
 });
 test('the pace knob is hit, keeps letters distinct, and is off unless a person sets it', () => {
   for (const aim of [.3, .5, .8, .9]) { const got = []; for (let i = 0; i < 25; i++) { const c = build(set(random('kin-h' + i), 'script.pace', aim)); assert.ok(c.valid, `kin-h${i} at ${aim}`); got.push(pace(c.S).mean); } const m = got.reduce((a, b) => a + b) / got.length; assert.ok(Math.abs(m / aim - 1) < .15, `${aim} gave ${m.toFixed(2)}`); }
