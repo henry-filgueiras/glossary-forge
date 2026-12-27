@@ -5,7 +5,7 @@ import { check } from './src/checks.js';
 import { FAMOUS, parse, match, lookalikes, wordGraph } from './src/famous.js';
 import { bare, bareFor, dist, tread, bumps, pinch, counters, TREAD } from './src/script.js';
 import * as M from './src/meaning.js';
-import { deal } from './src/usage.js'; import { usage, effort, mouth, timeOf, itemName } from './src/index.js'; import { TWIN } from './src/script.js';
+import { deal } from './src/usage.js'; import { usage, effort, mouth, timeOf, itemName } from './src/index.js'; import { TWIN, TURNS, turned, graph } from './src/script.js';
 import { build, random, set, reroll, brood, normalise, codex, picks, pangram, showcase, traits, dialsOf, pace, route, written, layout, apart, Rng } from './src/index.js';
 const N = +(process.env.N || 60), t0 = performance.now(); let n = 0;
 const test = (name, f) => { const t = performance.now(); f(); n++; console.log(`ok  ${name}  (${(performance.now() - t).toFixed(0)} ms)`); };
@@ -17,7 +17,7 @@ test('grammar edits leave every letter and root alone', () => { for (let i = 0; 
 test('hue edits leave everything but colour alone', () => { const g = random('hue'), a = build(g), b = build(set(g, 'culture.hue', (g.genes['culture.hue'] + 90) % 360)); assert.deepEqual(shapes(a), shapes(b)); assert.deepEqual(a.samples, b.samples); assert.notEqual(a.I.flag, b.I.flag); });
 test('redrawing a letter changes that letter and nothing else, in any order', () => {
   const at = (c, id) => JSON.stringify(c.S.glyphs.get(id).strokes), bit = q => 'letters:' + itemName(q.id, q.kind), quick = g => build(g, { checks: false }); let n = 0, still = 0;
-  for (let i = 0; i < 40; i++) for (const extra of [{}, { 'script.thrift': 1 }, { 'script.pairs': 'alike' }]) {
+  for (let i = 0; i < 40; i++) for (const extra of [{}, { 'script.thrift': 1 }, { 'script.pairs': 'alike' }, { 'script.pairs': 'families' }]) {
     const g = Object.entries(extra).reduce((q, [k, v]) => set(q, k, v), random((i % 8 ? 'kin-' : 'mol-') + 'one' + i)), a = quick(g), L = [...a.S.glyphs.values()], x = L[i % L.length], y = L[(i * 7 + 3) % L.length], pair = id => a.S.twins.find(t => t.includes(id)) || [id];
     const b = quick(reroll(g, bit(x))); if (b.redrawn.length === a.redrawn.length) for (const q of L) if (!pair(x.id).includes(q.id)) assert.equal(at(b, q.id), at(a, q.id), `${g.seed}: ${x.id} moved ${q.id}`);
     n++; if (at(b, x.id) === at(a, x.id)) still++;
@@ -132,6 +132,17 @@ test('pairs kept alike: a voiced consonant is its partner plus a mark, whatever 
     for (const q of c.L.consonants) assert.equal(c.S.glyphs.get(q.id).strokes.some(sign), q.voiced, 'the mark means voiced, always'); assert.equal(c.S.glyphs.size, build(random(g.seed), { checks: false }).S.glyphs.size);
   }
   assert.ok(n > 150); assert.equal(random('kin-x').genes['script.pairs'], 'loose');
+});
+test('families share one shape, turned or at exactly half size, with exceptions', () => {
+  const v = [{ a: [0, .5], b: [1, 2.5], bend: .35 }, { a: [1, 2.5], b: [2, 1.5], bend: 0 }], J = JSON.stringify;
+  for (const t in TURNS) { const u = turned(v, t); assert.equal(graph(u), graph(v)); assert.ok(u.every((s, i) => Math.abs(Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]) - Math.hypot(v[i].b[0] - v[i].a[0], v[i].b[1] - v[i].a[1])) < 1e-5)); if (!t.startsWith('turned')) assert.equal(J(turned(u, t)), J(turned(v, 'upright')), t + ' twice is nothing'); }
+  assert.equal(new Set(Object.keys(TURNS).map(t => J(turned(v, t)))).size, 8);
+  let kept = 0, own = 0, small = 0; for (let i = 0; i < 60; i++) {
+    const g = set(random((i % 5 ? 'kin-' : '') + 'fam' + i), 'script.pairs', 'families'), c = build(g), at = id => c.S.glyphs.get(id).strokes, plain = id => at(id).filter(s => !s.dot && !s.small); assert.ok(c.valid, g.seed);
+    for (const f of c.S.families) { kept += f.members.length; own += f.own.length; for (const m of f.members) { small += m.small; assert.equal(J(plain(m.id)), J(turned(f.strokes, m.turn, m.small)), `${g.seed} ${m.id}`); const c1 = c.L.consonants.find(q => q.id === m.id); assert.equal(c1.place, f.place); if (m.usual) assert.deepEqual([m.turn, m.small], f.means[c1.manner], 'a turn means the same in every family'); } }
+    assert.deepEqual([...c.S.glyphs.keys()], [...build(random(g.seed), { checks: false }).S.glyphs.keys()]);
+  }
+  console.log(`      ${(own / (own + kept) * 100).toFixed(0)}% of letters break away from their family, ${(small / kept * 100).toFixed(0)}% of the rest are small`); assert.ok(own / (own + kept) < .2 && small > 0);
 });
 test('ease makes everyday speech easier without changing which sounds exist', () => {
   let a = 0, b = 0; for (let i = 0; i < 60; i++) { const g = random((i % 4 ? 'kin-' : '') + 'ease' + i), x = build(g, { checks: false }), y = build(set(g, 'sound.ease', 1)); assert.equal(g.genes['sound.ease'], 0); assert.ok(y.valid, g.seed); assert.deepEqual(y.L.consonants.map(q => q.id), x.L.consonants.map(q => q.id)); a += mouth(x.S, x.L); b += mouth(y.S, y.L); }

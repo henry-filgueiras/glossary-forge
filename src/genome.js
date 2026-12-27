@@ -38,7 +38,7 @@ export const SCHEMA = [
   N('script.curve', 0, 1, .05, 'share of curved strokes, where the medium allows them'),
   N('script.strokes', 2, 4.5, .25, 'average strokes per letter'),
   { ...N('script.pace', 0, 1.2, .1, 'seconds to draw a letter by hand; 0 leaves it to the other genes, and under .3 letters cannot stay distinct; stroke letters top out near .9, molecules near 1.2'), still: 0, hand: true },
-  { ...E('script.pairs', ['loose', 'alike'], 'alike: a voiced consonant is always its partner plus a mark, as g to k'), still: 'loose', hand: true },
+  { ...E('script.pairs', ['loose', 'alike', 'families'], 'alike: a voiced consonant is always its partner plus a mark, as g to k; families: sounds made in the same place also share one shape, turned'), still: 'loose', hand: true },
   { ...N('script.thrift', 0, 1, .1, 'how far the most used letters get the quickest shapes; 0 leaves shapes where they fell'), still: 0, hand: true },
   N('script.weight', .05, .13, .005, 'stroke thickness, in em'),
   N('script.contrast', 0, 1, .05, 'thick-to-thin variation'),

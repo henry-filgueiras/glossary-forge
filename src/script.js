@@ -156,7 +156,7 @@ function letter(r, p, motif, n) {
 function voiceMark(strokes, medium) {
   const pts = strokes.flatMap(s => sample(s, 12)); let best, bd = -1;
   for (const x of [0, .5, 1, 1.5, 2]) for (const y of [.5, 1, 1.5, 2, 2.5]) {
-    const d = Math.min(...pts.map(q => Math.hypot(q[0] - x, q[1] - y)));
+    let d = Infinity; for (const q of pts) { d = Math.min(d, Math.hypot(q[0] - x, q[1] - y)); if (d <= bd) break; }
     if (d > bd + 1e-9) { bd = d; best = [x, y]; }
   }
   return medium === 'carved' ? { a: [best[0], best[1] - .3], b: [best[0], best[1] + .3], bend: 0, small: 1 } : { dot: best };
@@ -190,6 +190,22 @@ export function bare(strokes) {
 export const dist = (a, b) => { let d = 0; for (let i = 0; i < a.length; i++) d += a[i] * b[i]; return 1 - d; };
 
 export const itemName = (id, kind) => kind === 'carrier' ? 'carrier' : kind === 'digit' ? 'digit' + id.slice(1) : kind === 'mark' ? 'mark:' + id : id; // the X in reroll letters:X
+// Eight ways to turn a shape on its centre, and two sizes, one exactly twice the other. Nothing in between: a shape seen
+// at some third size or angle would look like a mistake, not a different letter.
+export const TURNS = { upright: [1, 0, 0, 1], 'upside down': [1, 0, 0, -1], mirrored: [-1, 0, 0, 1], 'half turned': [-1, 0, 0, -1], 'turned right': [0, -1, 1, 0], 'turned left': [0, 1, -1, 0], 'tipped over': [0, 1, 1, 0], 'tipped back': [0, -1, -1, 0] };
+export function turned(strokes, name, small = false) { // small letters stand on the same line as large ones. A joining bar runs clear of both: letters moved onto it lost their flat strokes in it
+  const [a, b, c, d] = TURNS[name], k = small ? .5 : 1, y0 = small ? 2 : 1.5, r = v => Math.round(v * 1e6) / 1e6 || 0, f = ([x, y]) => [r(1 + (a * (x - 1) + b * (y - 1.5)) * k), r(y0 + (c * (x - 1) + d * (y - 1.5)) * k)], sign = a * d - b * c;
+  return strokes.map(s => s.dot ? { ...s, dot: f(s.dot) } : { ...s, a: f(s.a), b: f(s.b), bend: s.bend * sign || 0 });
+}
+// A letter as a bare graph: which strokes meet at which ends, whatever their angles and lengths. Every V has one graph, and
+// so has every trident. The answer lists each stroke by how many strokes meet at its two ends.
+export function graph(strokes) {
+  const L = strokes.filter(s => !s.dot && !s.small), k = q => q.map(v => v.toFixed(2)).join(), deg = {}; for (const s of L) for (const e of [s.a, s.b]) deg[k(e)] = (deg[k(e)] || 0) + 1;
+  return L.map(s => [deg[k(s.a)], deg[k(s.b)]].sort().join('')).sort().join(' ');
+}
+const SAME_GRAPH = 3; // two unrelated letters with one graph must look this many times further apart than others. Set by eye
+const middled = st => { const P = st.flatMap(s => [s.a, s.b]), mid = i => (Math.min(...P.map(q => q[i])) + Math.max(...P.map(q => q[i]))) / 2, x = mid(0) - 1, y = mid(1) - 1.5, f = q => [q[0] - x, q[1] - y]; return st.map(s => ({ ...s, a: f(s.a), b: f(s.b) })); };
+const boxed = st => { const P = st.flatMap(s => [s.a, s.b]), w = i => Math.max(...P.map(q => q[i])) - Math.min(...P.map(q => q[i])); return w(0) <= 2 && w(1) <= 2 && w(0) + w(1) >= 3; }; // fits a square, so it can turn
 export const TWIN = { b: 'p', d: 't', g: 'k', v: 'f', đ: 'þ', z: 's', ž: 'š', ğ: 'x', j: 'č' }; // said the same way, with and without the voice
 // `steer` counts redraws made by the program itself, to dodge famous molecules. They are part of how a seed is born.
 // Redraws a person asked for (g.salts) come last of all: only the letters they touched change, whatever order they came in.
@@ -202,15 +218,24 @@ export function makeScript(genome, p, inv, steer = {}) {
   const queue = [], redrawn = q => steer['letters:' + itemName(q[0], q[1])] ? 1 : 0;
   const add = (...a) => queue.push(a);
   // Two letters must differ where they stand and also as bare shapes. The second distance is put on the first one's scale.
-  const apart = (a, b) => Math.min(dist(a.ra, b.ra), dist(a.ba, b.ba) * floor / bareFloor);
+  // With families, two letters of one family may be the same shape at the two sizes, and no unrelated letter may be any
+  // turn of another: a trident is one family's trident, whichever way it faces.
+  const fam = p['script.pairs'] === 'families' && !mol, turnsOf = q => q.turns ||= Object.keys(TURNS).map(t => bare(turned(q.st, t)));
+  const twinly = (P, q) => fam && P.some(o => !o.digit && !(o.fam && o.fam === q.fam) && (o.graph ||= graph(o.st)) === (q.graph ||= graph(q.st)) && turnsOf(o).some(t => dist(t, q.ba) < bareFloor * SAME_GRAPH));
+  const apart = (a, b) => {
+    const ra = dist(a.ra, b.ra), kin = a.fam && a.fam === b.fam; if (kin && a.small !== b.small) return ra;
+    const d = Math.min(ra, dist(a.ba, b.ba) * floor / bareFloor); if (!fam || kin || a.digit || b.digit || d < floor) return d;
+    return Math.min(d, ...turnsOf(a).map(t => dist(t, b.ba) * floor / bareFloor));
+  };
   // Alike: a voiced consonant is its partner plus the voicing mark, always. Then every shape, with or without a mark, must
   // differ from every other shape, so that any letter can take any shape later. A pair itself differs by its mark alone.
-  const alike = p['script.pairs'] === 'alike' && !mol, look = st => ({ st, ra: raster(st), ba: bare(st) }), voice = st => [...st, voiceMark(st, medium)];
+  const alike = p['script.pairs'] !== 'loose' && !mol, look = st => ({ st, ra: raster(st), ba: bare(st) }), voice = st => [...st, voiceMark(st, medium)];
   const partner = {}; if (alike) for (const c of inv.consonants) if (c.voiced) { const u = inv.consonants.find(x => x.id === TWIN[c.id]); if (u) partner[c.id] = u.id; }
   const markFits = st => { const m = voiceMark(st, medium), at = m.dot || [m.a[0], (m.a[1] + m.b[1]) / 2], w = p['script.weight'] / U; return st.every(s => fine(s).every(q => Math.hypot(q[0] - at[0], q[1] - at[1]) >= w * 1.35 + .2)) && (p['script.terminal'] === 'plain' || st.every(s => [s.a, s.b].every(e => Math.hypot(e[0] - at[0], e[1] - at[1]) >= w * 1.8 + .3))); }; // clear of lines, and of balls and serifs
   const gapTo = (P, q, digit) => { // 1 is nothing alike
-    const all = P.flatMap(o => o.twin ? [o, o.twin] : [o]); let d = Math.min(1, ...all.map(o => apart(o, q)));
-    if (alike && !digit && P !== markPool && d >= floor) { q.twin = look(voice(q.st)); d = Math.min(d, ...all.map(o => apart(o, q.twin))); } return d; };
+    q.digit = digit;
+    const all = P.flatMap(o => o.twin ? [o, o.twin] : [o]), nearest = (x, d) => { for (const o of all) { d = Math.min(d, apart(o, x)); if (fam && d < floor) return d; } return d; }; let d = nearest(q, 1);
+    if (alike && !digit && P !== markPool && d >= floor) { q.twin = { ...look(voice(q.st)), fam: q.fam, small: q.small }; d = nearest(q.twin, d); } return d; };
   // Clear strokes are wanted, but telling letters apart matters more, so the limits give way if nothing else is left.
   const clear = (st, t, twin = false) => { if (mol) return true; if (twin && t < 400 && !markFits(st)) return false; const slack = Math.max(0, aim ? (t - 120) / 40 : (t - 200) / 100); const most = TREAD + slack * .2; return (slack > 1 || !bumps(st, p)) && tread(st, p['script.weight'], most) <= most && pinch(st, p) >= 1 - slack * .5; };
   const find = (make, P, kind) => {
@@ -226,14 +251,16 @@ export function makeScript(genome, p, inv, steer = {}) {
     } else for (; tries < (alike ? 2400 : 600); tries++) {
       const st = make(tries, tries - clots); if (!st.length) continue; if (!clear(st, tries, twin)) { clots++; continue; }
       const q = look(st), d = gapTo(P, q, digit);
+      if (fam && !digit && P !== markPool && tries < 400 && d >= floor && twinly(P, q)) continue;
       if (d > bd) { bd = d; best = q; }
       if (d >= floor) break;
     }
     return { ...best, gap: bd, tries: Math.max(0, tries - clots) };
   };
   const place = (id, kind, make, extra = {}, P = pool) => {
-    const { st, ra, ba, twin, tries } = find(make, P, kind);
-    P.push({ id, ra, ba, twin }); glyphs.set(id, { id, kind, strokes: st, tries, ...extra });
+    if (glyphs.has(id)) return; // a family already gave it a shape
+    const { st, ra, ba, twin, digit, tries } = find(make, P, kind);
+    P.push({ id, st, ra, ba, twin, digit }); glyphs.set(id, { id, kind, strokes: st, tries, ...extra });
   };
   const extra = t => Math.max(0, Math.round((aim ? aim / 330 - 1.2 : p['script.strokes'] - 2)) + (t > 6 ? t % 4 - 1 : 0));
   // More strokes are for letters that keep coming out too alike (close). A muddy try earns another draw, never more ink.
@@ -246,7 +273,7 @@ export function makeScript(genome, p, inv, steer = {}) {
     add(c.id, 'consonant', (t, close = t) => { // close: how many tries were too like another letter, not merely muddy
       // the ring comes from where the sound is made, its first side group from how; voiced sounds carry double bonds
       if (mol) return ring(t || !derived || g.salts['letters:' + c.id] ? keyed(g, 'letters', c.id, t) : keyed(g, 'skeletons', 'manner:' + c.manner, 0), { place: c.place, voiced: c.voiced, sides: extra(t), loose: t });
-      if (!derived || close > 15 || t > 60) return free(c.id, 0)(t, close);
+      if (fam || !derived || close > 15 || t > 60) return free(c.id, 0)(t, close);
       const base = skeleton(c.place), r = again ? keyed(g, 'letters', c.id, t) : keyed(g, 'skeletons', 'manner:' + c.manner, t); // a redrawn letter stays in its family
       const st = c.manner === 'stop' && !t && !again ? [...base] : walk(r, p, motif, 1 + (close > 8 ? 1 : 0), base);
       return c.voiced && !alike ? voice(st) : st;
@@ -269,17 +296,46 @@ export function makeScript(genome, p, inv, steer = {}) {
   if (marks || p['script.type'] === 'block') add('∅', 'carrier', free('carrier', -1));
   if (inherent) mark('×', { below: true });
   for (let i = 0; i < p['grammar.base']; i++) add('#' + i, 'digit', free('digit' + i, -.75));
+  // Families: one shape for each place in the mouth, turned to show how the sound is made. Stops stand upright; which turn
+  // means what is the culture's choice, but it means the same in every family. Where a turn is not clear, a letter takes
+  // another turn or the small size, and where none is, it breaks away and gets a shape of its own.
+  const families = [], thrift = p['script.thrift'], pairOf = Object.fromEntries(Object.entries(partner).map(([v, u]) => [u, v])), use = thrift ? usage({ type: p['script.type'], inherent }, inv) : new Map(), work = id => (use.get(id) || 0) + (use.get(pairOf[id]) || 0);
+  if (fam) {
+    const r = stream(g, 'turns'), all = Object.keys(TURNS), plain = all.slice(1, 6).map(t => [r.f(), t]).sort((a, b) => a[0] - b[0]).map(q => [q[1], false]);
+    const means = { stop: ['upright', false], nasal: plain[0], hiss: plain[1], liquid: plain[2], burst: plain[3], trill: plain[4], glide: ['upright', true], catch: ['tipped over', false], side: ['tipped back', false] };
+    const heads = inv.consonants.filter(c => !partner[c.id]), places = [...new Set(heads.map(c => c.place))].map(pl => [pl, heads.filter(c => c.place === pl)]).filter(q => q[1].length > 1), need = [...new Set(places.flatMap(q => q[1].map(c => c.manner)))];
+    const legalTurn = st => !illegalStrokes(medium, st).length && markFits(st), ok = st => legalTurn(st) && !bumps(st, p) && tread(st, p['script.weight'], TREAD) <= TREAD && pinch(st, p) >= 1;
+    places.forEach(([pl, own]) => { // the shape that survives the most turns, and does not share its graph with another family
+      const mine = new Set(own.map(c => c.manner)), worth = m => thrift || mine.has(m) ? 1 : .4, want = [...need].sort((a, b) => worth(b) - worth(a)), full = want.reduce((a, m) => a + worth(m), 0), rest = families.map(f => f.q); let best, bs = -9; // spare turns are worth something too: they give a letter somewhere to go. With thrift, families may trade shapes, so each must suit them all
+      for (let t = 0; t < 320 && bs < full - .01; t++) {
+        const st = letter(keyed(g, 'skeletons', 'family:' + pl, t), p, motif, Math.max(2, n(t % 4 - 1))); if (!st.length || !boxed(st)) continue; const mid = middled(st); if (!ok(mid)) continue;
+        const cost = rest.some(o => (o.graph ||= graph(o.st)) === graph(mid)) ? 1.5 : 0; if (full - cost <= bs) continue;
+        const q = Object.assign(look(mid), { fam: pl, small: false }); if (gapTo(rest, q) < floor || cost && twinly(rest, q)) continue;
+        const set = []; let got = 0, left = full; for (const m of want) { if (got + left - cost <= bs) break; left -= worth(m); const s = turned(mid, ...means[m]); if (!(means[m][1] ? ok : legalTurn)(s)) continue; const v = Object.assign(look(s), { fam: pl, small: means[m][1] }); if (gapTo(set, v) >= floor) { set.push(v); got += worth(m); } } // turning changes neither clots nor holes, so only small copies need the full check
+        if (got - cost > bs) { bs = got - cost; best = q; }
+      }
+      if (best) families.push({ place: pl, q: best, members: [], own: [], means });
+    });
+    const live = families.map(f => places.find(q => q[0] === f.place)), to = deal(live.length, families.map(f => route(f.q.st).ms), live.map(q => q[1].reduce((t, c) => t + work(c.id), 0)), thrift), Q = families.map(f => f.q);
+    families.forEach((f, i) => { f.q = Q[to[i]]; }); const taken = families.map(f => ({ ...f.q, fam: f.place, twin: undefined })); // unrelated letters keep clear of every family's shape
+    families.forEach((f, i) => {
+      const left = [], others = () => [...pool, ...taken.filter((_, j) => j !== i)];
+      const take = (c, [t, small], usual) => { const st = turned(f.q.st, t, small); if (!ok(st)) return false; const q = Object.assign(look(st), { fam: f.place, small }); if (gapTo(others(), q) < floor) return false; pool.push({ id: c.id, ...q }); glyphs.set(c.id, { id: c.id, kind: 'consonant', strokes: st, tries: 0, derived: true, sound: c }); f.members.push({ id: c.id, turn: t, small, usual }); return true; };
+      const used = new Set(); for (const c of live[i][1]) { if (used.has(c.manner) || !take(c, means[c.manner], true)) left.push(c); used.add(c.manner); }
+      for (const c of left) { const m = means[c.manner]; if (![[m[0], !m[1]], ...all.map(t => [t, false]), ...all.map(t => [t, true])].some(x => take(c, x, false))) f.own.push(c.id); }
+    });
+  }
   for (const q of [...queue].sort((a, b) => redrawn(a) - redrawn(b))) place(...q);
   // With thrift, letters trade shapes, so clarity, distinctness and the look of a page stay exactly as they were.
   // A pair kept alike queues as one letter, with the work of both. Otherwise the price is that related sounds stop looking
   // alike, and letters with the voicing sign trade only with each other, so it stays true.
   // In molecules a ring shows how its consonant is said, so only vowels trade.
-  const thrift = p['script.thrift'], pairOf = Object.fromEntries(Object.entries(partner).map(([v, u]) => [u, v]));
+  // Families have already queued as whole families by now, so only the letters outside them trade here.
   if (thrift) {
-    const use = usage({ type: p['script.type'], inherent }, inv), work = id => (use.get(id) || 0) + (use.get(pairOf[id]) || 0), signed = q => q.strokes.some(s => s.dot || s.small);
+    const signed = q => q.strokes.some(s => s.dot || s.small);
     for (const [P, ok] of [[pool, q => mol ? q.kind === 'vowel' : q.kind !== 'digit' && !signed(q)], [pool, q => !mol && q.kind === 'consonant' && signed(q)], [markPool, () => true]]) {
-      const A = P.filter(e => ok(glyphs.get(e.id))), was = A.map(e => ({ ...e, strokes: glyphs.get(e.id).strokes, tries: glyphs.get(e.id).tries })), to = deal(A.length, was.map(e => route(e.strokes, P === markPool ? MARK : 1).ms), A.map(e => work(e.id)), thrift);
-      A.forEach((e, i) => { const { ra, ba, twin, strokes, tries } = was[to[i]]; Object.assign(e, { ra, ba, twin }); Object.assign(glyphs.get(e.id), { strokes, tries }); });
+      const A = P.filter(e => !e.fam && ok(glyphs.get(e.id))), was = A.map(e => ({ ...e, strokes: glyphs.get(e.id).strokes, tries: glyphs.get(e.id).tries })), to = deal(A.length, was.map(e => route(e.strokes, P === markPool ? MARK : 1).ms), A.map(e => work(e.id)), thrift);
+      A.forEach((e, i) => { const { st, ra, ba, twin, turns, strokes, tries } = was[to[i]]; Object.assign(e, { st, ra, ba, twin, turns }); Object.assign(glyphs.get(e.id), { strokes, tries }); });
     }
   }
   // Letters a person redrew. Each keeps clear of every shape the script was born with, its own included, so a tap always
@@ -290,7 +346,8 @@ export function makeScript(genome, p, inv, steer = {}) {
     const retired = new Set(touched.map(q => q[0]));
     for (const [id, kind, make, , P = pool] of touched) {
       let q = find(make, P, kind); if (q.gap < floor) q = find(make, P.filter(e => !retired.has(e.id)), kind); // too full to avoid the old shapes as well
-      P.push({ id: id + '+', ra: q.ra, ba: q.ba, twin: q.twin }); Object.assign(glyphs.get(id), { strokes: q.st, tries: q.tries });
+      P.push({ id: id + '+', st: q.st, ra: q.ra, ba: q.ba, twin: q.twin, digit: q.digit }); Object.assign(glyphs.get(id), { strokes: q.st, tries: q.tries });
+      for (const f of families) { const i = f.members.findIndex(m => m.id === id); if (i >= 0) { f.members.splice(i, 1); f.own.push(id); } } // a redrawn letter leaves its family
     }
     for (const P of [pool, markPool]) { const fresh = new Map(P.filter(e => e.id.endsWith('+')).map(e => [e.id.slice(0, -1), e])), keep = P.filter(e => !e.id.endsWith('+')).map(e => fresh.has(e.id) ? { ...fresh.get(e.id), id: e.id } : e); P.length = 0; P.push(...keep); }
   }
@@ -298,12 +355,12 @@ export function makeScript(genome, p, inv, steer = {}) {
   const twins = [];
   if (alike) for (const c of inv.consonants) if (c.voiced) {
     const u = partner[c.id], from = glyphs.get(u || c.id), e = pool.find(q => q.id === (u || c.id)), v = look(voice(from.strokes));
-    if (u) { glyphs.set(c.id, { id: c.id, kind: 'consonant', strokes: v.st, tries: 0, derived: true, sound: c }); pool.push({ id: c.id, ra: v.ra, ba: v.ba }); twins.push([u, c.id]); } else { from.strokes = v.st; Object.assign(e, { ra: v.ra, ba: v.ba }); }
+    if (u) { glyphs.set(c.id, { id: c.id, kind: 'consonant', strokes: v.st, tries: 0, derived: true, sound: c }); pool.push({ id: c.id, ...v, fam: e.fam, small: e.small }); twins.push([u, c.id]); } else { from.strokes = v.st; Object.assign(e, { ...v, turns: undefined }); }
   }
   const order = [...inv.consonants.map(c => c.id), ...queue.filter(q => q[1] !== 'consonant').map(q => q[0])], inOrder = order.map(id => glyphs.get(id)); glyphs.clear(); for (const q of inOrder) glyphs.set(q.id, q);
   const sorted = []; for (const P of [pool, markPool]) for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) if (partner[P[i].id] !== P[j].id && partner[P[j].id] !== P[i].id) sorted.push([apart(P[i], P[j]), P[j].id, P[i].id]);
   sorted.sort((a, b) => a[0] - b[0]);
-  const S = { seed: born.seed, type: p['script.type'], dir: p['script.direction'], p, motif, glyphs, pairs: sorted, twins, inherent, pool, interpunct: medium === 'carved' };
+  const S = { seed: born.seed, type: p['script.type'], dir: p['script.direction'], p, motif, glyphs, pairs: sorted, twins, families: families.map(({ place, q, members, own, means }) => ({ place, strokes: q.st, members, own, means })), inherent, pool, interpunct: medium === 'carved' };
   for (const gl of glyphs.values()) finish(gl, p);
   S.stop = { d: outline(motif, p) };
   return S;

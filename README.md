@@ -49,6 +49,13 @@ One genome (seed, genes, salts) in; a script, sounds, lexicon, grammar, translat
 
 `script.pairs=alike` makes each voiced consonant its partner plus a mark, always: g is k with a dot. The pair then queues as one letter with the work of both, and redrawing either redraws both. Left `loose`, pairs only sometimes share a skeleton. A pair differs by its mark alone, so it is exempt from the usual distance check; the mark must instead keep clear of the letter.
 
+`script.pairs=families` goes further: sounds made in the same place in the mouth share one shape, and the turn shows how each is made. In one culture stops might stand upright, nasals upside down and hisses a quarter turned, in every family alike. There are eight turns and two sizes, one exactly half the other. Three rules keep it readable:
+- Two families should not be the same graph of strokes. If both would be a V, one looks for another shape, and if it must stay a V it has to look very different.
+- No unrelated letter may be any turn of a family's shape, so there is only ever one trident.
+- Exceptions are fine. A letter whose usual turn is unclear takes another turn or the small size, and if none works it breaks away and gets its own shape. About one in seven does, more in carved scripts, because a blade cannot cut every turn. Redrawing a letter makes it break away too.
+
+Canadian Aboriginal syllabics turn letters like this, though there the turn gives the vowel. Mirrored letters are known to be hard for new readers, as b and d are, so this is a trade. With `script.thrift`, whole families queue for the quick shapes.
+
 `sound.ease`, 0 to 1, does the same for the mouth: common words lean toward sounds that are little work (`WORK` in `src/language.js`, a ranking by hand, not a measurement) and toward simple syllables. At 1 everyday speech takes a little over half the work. The set of sounds stays, but the words change, names included.
 
 All three are off for every seed until a person sets them. The workbench has them at the top, under "Shape the language".
