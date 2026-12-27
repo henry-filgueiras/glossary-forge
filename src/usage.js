@@ -2,7 +2,7 @@
 // Which words are common is a fixed assumption: the word list runs from common to rare, and the nth word is used about
 // 1/n as often as the first, as in real languages. What each word sounds like, and so which letters it needs, is the culture's.
 import { Rng, hash } from './genome.js';
-import { VERBS, NOUNS, ADJS } from './language.js';
+import { VERBS, NOUNS, ADJS, WORK } from './language.js';
 import { encode } from './script.js';
 import { timeOf } from './hand.js';
 const SENTENCES = 500, tail = l => l.map((_, i) => 1 / (i + 2)), W = new Map(); // i + 2 keeps the first word from drowning the rest
@@ -22,6 +22,8 @@ export function usage(S, L) {
 }
 // Seconds a letter takes on average in running text, which is not the plain average: common letters count for more.
 export const effort = (S, L) => { let s = 0; for (const [id, k] of usage(S, L)) s += k * timeOf(S.glyphs.get(id)).ms / 1000; return s; };
+// The same for the mouth: average work per sound in running text, 0 to 1. Marks and holders that stand for no sound are left out.
+export const mouth = (S, L) => { let s = 0, n = 0; for (const [id, k] of usage(S, L)) if (id in WORK) { s += k * WORK[id]; n += k; } return s / n; };
 // Who gets which shape? Both lists are ranked, and `thrift` slides each letter from the rank its own shape has (0: nothing
 // moves) to the rank its usage earns (1: the most used letter gets the quickest shape). Returns the shapes, in letter order.
 export function deal(n, ms, use, thrift) {
