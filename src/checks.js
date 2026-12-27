@@ -20,7 +20,7 @@ export function check(c) {
   const ink = [6, 8, 10, 12, 14, 18, 24].find(h => { const R = S.pool.map(q => raster(S.glyphs.get(q.id).strokes, Math.round(h * .78), h)); const twin = (i, j) => S.twins.some(t => t.includes(S.pool[i].id) && t.includes(S.pool[j].id)); return R.every((a, i) => R.slice(0, i).every((b, j) => twin(i, j) || dist(a, b) > MIN / 2)); }) || 32, dot = S.twins.length ? Math.ceil(1.5 / (1.7 * p['script.weight'])) : 0, px = Math.max(ink, dot); N.minpx = px; // a pair told apart by its mark needs that mark to be about 1.5 pixels wide
   soft('readable when small', band(px, 0, 10, 14), `letters stay distinct down to about ${px} pixels tall`);
   const mir = []; const flip = st => st.map(s => s.dot ? { dot: [2 - s.dot[0], s.dot[1]] } : { ...s, a: [2 - s.a[0], s.a[1]], b: [2 - s.b[0], s.b[1]], bend: -s.bend });
-  S.pool.forEach((a, i) => { const m = raster(flip(S.glyphs.get(a.id).strokes)); S.pool.slice(0, i).forEach(b => { if (dist(m, b.ra) < .1) mir.push(`${b.id}/${a.id}`); }); }); N.mirror = mir;
+  S.pool.forEach((a, i) => { const m = raster(flip(S.glyphs.get(a.id).strokes)); S.pool.slice(0, i).forEach(b => { if (!(a.fam && a.fam === b.fam) && dist(m, b.ra) < .1) mir.push(`${b.id}/${a.id}`); }); }); N.mirror = mir;
   soft('few mirror twins', band(mir.length, 0, 1, 4), mir.length ? `mirror pairs like b and d: ${mir.slice(0, 5).join(', ')}` : 'no letter is another one reversed');
   const redo = [...S.glyphs.values()].reduce((s, q) => s + q.tries, 0) / S.glyphs.size;
   soft('room for more letters', band(redo, 0, 3, 12), `${redo.toFixed(1)} redraws per letter to keep them distinct`);
